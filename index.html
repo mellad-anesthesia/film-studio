@@ -504,6 +504,14 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border:0;border-radiu
       <p class="note" data-i18n="batchPickNote">المعاينة على أول صورة اخترتها. نفس المزاج ينطبق على كل الصور.</p>
       <canvas id="batchPrev" class="batchprev"></canvas>
       <div class="lookgrid" id="batchLooks"></div>
+      <div class="mrow">
+        <div class="mlab"><span data-i18n="batchHow">طريقة التنزيل</span></div>
+        <div class="seg" id="batchOutSeg">
+          <button data-out="files" class="on" data-i18n="batchFiles">صور منفصلة</button>
+          <button data-out="zip" data-i18n="batchZip">ملف ZIP</button>
+        </div>
+      </div>
+      <p class="note" id="batchMultiNote" hidden data-i18n="batchMultiNote">المتصفح راح يسألك إذا تسمح بتنزيل أكثر من ملف — اضغط سماح، وبعدها ينزّل الكل.</p>
       <div class="bar" id="batchBar" hidden><i id="batchFill"></i></div>
       <p class="note" id="batchStatus" hidden></p>
       <div class="mfoot">
@@ -613,6 +621,8 @@ const T={
   rawPrev:"معاينة الكاميرا · ملف RAW",lutImport:"استيراد LUT",lutAdded:"أضفنا الـLUT",lutBad:"ما قدرنا نقرأ ملف الـLUT",
   cropTitle:"قص وتدوير",angle:"الزاوية",zoom:"التكبير",offX:"إزاحة أفقية",offY:"إزاحة رأسية",
   curveTitle:"منحنى الألوان",curveReset:"إعادة ضبط",curveOn:"مفعّل",curveOff:"مغلق",
+  batchHow:"طريقة التنزيل",batchFiles:"صور منفصلة",batchZip:"ملف ZIP",
+  batchMultiNote:"المتصفح راح يسألك إذا تسمح بتنزيل أكثر من ملف — اضغط سماح، وبعدها ينزّل الكل.",
   batchNext:"متابعة",batchBack:"رجوع",batchPickLook:"اختر المزاج",batchDownload:"تنزيل",
   batchPickNote:"المعاينة على أول صورة اخترتها. نفس المزاج ينطبق على كل الصور.",
   fbTitle:"شنو رأيك؟",fbHint:"اكتب ملاحظتك — تفيدنا نطوّر الاستوديو.",fbPh:"رأيك…",fbSend:"إرسال",
@@ -655,6 +665,8 @@ const T={
   rawPrev:"Camera preview · RAW file",lutImport:"Import LUT",lutAdded:"LUT added",lutBad:"Could not read that LUT file",
   cropTitle:"Crop & rotate",angle:"Angle",zoom:"Zoom",offX:"Shift X",offY:"Shift Y",
   curveTitle:"Tone curve",curveReset:"Reset",curveOn:"On",curveOff:"Off",
+  batchHow:"Download as",batchFiles:"Separate photos",batchZip:"One ZIP file",
+  batchMultiNote:"Your browser will ask permission to download multiple files — allow it and they all download.",
   batchNext:"Next",batchBack:"Back",batchPickLook:"Choose the look",batchDownload:"Download",
   batchPickNote:"The preview is your first chosen photo. The same look applies to every photo.",
   fbTitle:"What do you think?",fbHint:"Tell us — it helps us improve the studio.",fbPh:"Your thoughts…",fbSend:"Send",
@@ -1438,7 +1450,7 @@ async function buildThumbs(){
 
 /* ---------------- export ---------------- */
 let expFmt="jpeg",expQ=92,expPreset="full",estTimer=0;
-let batchStep=1,batchLookId=null,batchBmp0=null,batchThumbCache={};
+let batchStep=1,batchLookId=null,batchBmp0=null,batchThumbCache={},batchOut="files";
 const frame=()=>new Promise(r=>requestAnimationFrame(()=>r()));
 const fmtSize=b=>b>=1048576?(b/1048576).toFixed(1)+" MB":Math.max(1,Math.round(b/1024))+" KB";
 const RATIO={full:0,ig:1080/1350,story:1080/1920,square:1};
@@ -1717,6 +1729,10 @@ function wire(){
     batchSize=b.dataset.size;
     $$("#batchSeg button").forEach(x=>x.classList.toggle("on",x===b));
   });
+  $$("#batchOutSeg button").forEach(b=>b.onclick=()=>{
+    batchOut=b.dataset.out;
+    $$("#batchOutSeg button").forEach(x=>x.classList.toggle("on",x===b));
+  });
   $("#batchNext").onclick=enterBatchStep2;
   $("#batchBack").onclick=()=>{batchStep=1;$("#batchStep2").hidden=true;$("#batchStep1").hidden=false;};
   $("#batchGo").onclick=runBatch;
@@ -1961,12 +1977,35 @@ async function runBatch(){
   }
   $("#batchFill").style.width="100%";
   if(!entries.length){$("#batchStatus").textContent=t("fail");$("#batchGo").disabled=false;return;}
-  const zip=makeZip(entries);
-  const a=document.createElement("a");
-  a.href=URL.createObjectURL(zip);
-  a.download="film-studio-batch-"+Date.now()+".zip";
-  document.body.append(a);a.click();a.remove();
-  setTimeout(()=>URL.revokeObjectURL(a.href),30000);
+  const L2=LOOKS.find(x=>x.id===(batchLookId||look))||LOOKS[0];
+  const slug=(L2.nm||L2[LANG]||"look").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"").slice(0,28)||"look";
+  if(batchOut==="files"){
+    let firstTime=false;
+    try{firstTime=localStorage.getItem("fs_batch_multi")!=="1";}catch(e){}
+    if(firstTime){
+      const note=$("#batchMultiNote");if(note)note.hidden=false;
+      toast(t("batchMultiNote"),6000);
+      try{localStorage.setItem("fs_batch_multi","1");}catch(e){}
+    }
+    for(let i=0;i<entries.length;i++){
+      const blob=new Blob([entries[i].data],{type:"image/jpeg"});
+      const a=document.createElement("a");
+      a.href=URL.createObjectURL(blob);
+      a.download="film-studio-"+slug+"-"+String(i+1).padStart(2,"0")+".jpg";
+      document.body.append(a);a.click();a.remove();
+      const href=a.href;
+      setTimeout(()=>URL.revokeObjectURL(href),60000);
+      $("#batchStatus").textContent=tpl("batchWorking",{i:i+1,n:entries.length});
+      await new Promise(r=>setTimeout(r,420));
+    }
+  }else{
+    const zip=makeZip(entries);
+    const a=document.createElement("a");
+    a.href=URL.createObjectURL(zip);
+    a.download="film-studio-batch-"+Date.now()+".zip";
+    document.body.append(a);a.click();a.remove();
+    setTimeout(()=>URL.revokeObjectURL(a.href),30000);
+  }
   $("#batchStatus").textContent=tpl("batchDone",{n:entries.length});
   $("#batchGo").disabled=false;
   toast(tpl("batchDone",{n:entries.length}),4000);
