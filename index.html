@@ -157,7 +157,8 @@ body.has-photo .landing{display:none}
 .lookcard.on span{color:var(--gold2);font-weight:600}
 .prov{margin-top:6px;border:1px solid rgba(226,177,104,.18);border-radius:14px;padding:11px 13px;
   background:linear-gradient(160deg,rgba(226,177,104,.07),rgba(255,255,255,.012));font-size:12px;color:var(--dim);line-height:1.6}
-.prov b{color:var(--ink);font-weight:600;display:block;margin-bottom:2px;font-size:12.5px}
+.prov b{color:var(--ink);font-weight:600;display:block;margin-bottom:1px;font-size:13px}
+.prov .sub{color:var(--dim);font-size:11.5px;display:block;margin-bottom:3px}
 .prov .src{color:var(--gold);font-size:11.5px}
 
 /* sliders */
@@ -208,6 +209,7 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border:0;border-radiu
 .toast.show{opacity:1;transform:none}
 .footer{margin:30px auto 10px;text-align:center;font-size:11.5px;color:var(--dim2);line-height:1.9}
 .footer a{color:var(--dim);text-decoration:none;border-bottom:1px solid rgba(226,177,104,.35)}
+.tm{display:inline-block;max-width:520px;font-size:10.5px;color:var(--dim2);line-height:1.6;margin-top:6px}
 @media(min-width:900px){
   .stage{min-height:auto;padding:14px}
   #gl{max-height:74vh}
@@ -345,6 +347,7 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border:0;border-radiu
       <a href="https://github.com/MatthewGreenberg/fujilab" target="_blank" rel="noopener">Matt Greenberg · fujilab</a>
       · <a href="https://instagram.com/just_mela" target="_blank" rel="noopener">@just_mela</a>
       · <a href="#" id="btnAbout" data-i18n="about">حول التطبيق</a>
+      <br><span class="tm" data-i18n="disclaimer"></span>
     </p>
   </section>
 </div>
@@ -468,53 +471,53 @@ const CATS=[
 ];
 const LOOKS=[
  {id:"none",cat:"",ar:"أصلي",en:"Original",sw:"#8a8a8a",g:0,p:null,ins:["الصورة كما هي","The photo untouched"]},
- {id:"portra",cat:"portrait",ar:"بورتريه دافئ",en:"Warm Portrait",sw:"#d8a37f",g:25,ins:["بورتريه ملوّن ٤٠٠ ISO","400-speed colour portrait film"],p:{contrast:.94,temp:.2,sat:.97,lift:.025,highTint:[.03,.02,0],gamma:.99}},
- {id:"portra160",cat:"portrait",ar:"بورتريه ناعم",en:"Soft Portrait",sw:"#e6c3ab",g:14,ins:["بورتريه ملوّن ١٦٠ ISO","160-speed portrait film"],p:{contrast:.84,temp:.32,sat:.92,lift:.06,highTint:[.042,.026,.02],gamma:1.06}},
- {id:"gold",cat:"portrait",ar:"صيف ذهبي",en:"Golden Summer",sw:"#e3b25c",g:30,ins:["فيلم شعبي ٢٠٠ ISO","consumer 200-speed colour film"],p:{contrast:1.02,temp:.38,sat:1.06,highTint:[.06,.04,-.01],lift:.01}},
- {id:"ultramax",cat:"portrait",ar:"حياة حيوية",en:"Vivid Life",sw:"#cf7a4a",g:36,ins:["فيلم شعبي ٤٠٠ ISO","consumer 400-speed film"],p:{contrast:1.02,temp:.12,sat:1.26,tint:-.08,shadowTint:[-.018,.006,.026],highTint:[.026,.008,.01]}},
- {id:"colorplus",cat:"portrait",ar:"صيف باهت",en:"Faded Summer",sw:"#c9ad78",g:40,ins:["فيلم شعبي رخيص","budget consumer colour film"],p:{contrast:.88,temp:.42,sat:.8,lift:.07,highTint:[.065,.05,-.02],gamma:1.07,shadowTint:[-.018,.024,.002]}},
- {id:"ektar",cat:"portrait",ar:"ألوان صافية",en:"Clean Color",sw:"#d9584a",g:12,ins:["فيلم ١٠٠ ISO عالي التشبع","saturated 100-speed colour film"],p:{contrast:1.12,sat:1.22,temp:.05,shadowTint:[-.01,0,.03]}},
- {id:"proimage",cat:"portrait",ar:"بشرة طبيعية",en:"Natural Skin",sw:"#e0bda1",g:16,ins:["فيلم بورتريه للاستوديو","studio portrait film"],p:{contrast:1.05,temp:.18,sat:1.1,gamma:.92,highTint:[.022,.016,.002],satHi:.5}},
- {id:"portra800",cat:"portrait",ar:"ليل دافئ",en:"Warm Night",sw:"#c98d6b",g:55,ins:["فيلم بورتريه ٨٠٠ ISO","800-speed portrait film"],p:{contrast:.96,temp:.3,sat:1,lift:.045}},
- {id:"kodachrome",cat:"classic",ar:"أحمر عميق",en:"Deep Red",sw:"#b23a2e",g:18,ins:["سلايد كلاسيكي ٦٤ ISO","classic 64-speed slide film"],p:{contrast:1.24,sat:1.12,shadowTint:[-.02,0,.02],gamma:.97}},
- {id:"kodachrome200",cat:"classic",ar:"أحمر ناعم",en:"Soft Red",sw:"#b8583c",g:42,ins:["سلايد كلاسيكي ٢٠٠ ISO","200-speed classic slide"],p:{contrast:1.12,sat:1.1,temp:.2,shadowTint:[-.014,0,.02],highTint:[.042,.004,-.006],lift:.02,gamma:.99}},
- {id:"vision250d",cat:"cine",ar:"نهار سينمائي",en:"Cine Daylight",sw:"#7f9a9e",g:22,ins:["نيجاتيف سينمائي للنهار","daylight motion-picture negative"],p:{contrast:1.0,temp:-.2,sat:.94,lift:.022,shadowTint:[-.034,.004,.04],highTint:[.002,.012,.018],satHi:.2}},
- {id:"print2383",cat:"cine",ar:"طبع سينما",en:"Film Print",sw:"#a8672f",g:20,ins:["طبع سينمائي ورقّي","motion-picture print stock"],p:{contrast:1.26,sat:1.06,lift:.004,bp:.02,highTint:[.055,.02,-.014],shadowTint:[-.016,-.006,.01],gamma:.95,satHi:.15}},
- {id:"ekta64t",cat:"slide",ar:"سلايد بارد",en:"Cool Slide",sw:"#4f7aa8",g:12,ins:["سلايد تنجستن ٦٤ ISO","tungsten-balanced 64-speed slide"],p:{contrast:1.2,sat:1.14,temp:-.46,shadowTint:[-.022,0,.055],highTint:[0,.012,.032],gamma:.985}},
- {id:"provia",cat:"slide",ar:"معياري",en:"Standard",sw:"#7f9fb5",g:12,ins:["سلايد معياري ١٠٠ ISO","standard 100-speed slide film"],p:{contrast:1.07,sat:1.09}},
- {id:"velvia",cat:"slide",ar:"ألوان قوية",en:"Vivid",sw:"#2f7f5f",g:12,ins:["سلايد طبيعة عالي التشبع","saturated landscape slide film"],p:{contrast:1.18,sat:1.34,shadowTint:[-.02,0,.04],highTint:[.02,0,.02]}},
- {id:"astia",cat:"slide",ar:"بشرة ناعمة",en:"Soft Skin",sw:"#e8b9a8",g:12,ins:["سلايد بورتريه ناعم","soft portrait slide film"],p:{contrast:.92,sat:1.03,temp:.06}},
- {id:"reala",cat:"classic",ar:"بشرة باردة",en:"Cool Skin",sw:"#bcc9c6",g:15,ins:["نيجاتيف ١٠٠ ISO محايد","neutral 100-speed negative"],p:{contrast:1.11,sat:1.06,temp:-.06,shadowTint:[-.02,.008,.026],highTint:[.006,.01,.012],gamma:.975,satHi:.1}},
- {id:"proneghi",cat:"classic",ar:"بورتريه حاد",en:"Crisp Portrait",sw:"#c99a86",g:18,ins:["نيجاتيف بورتريه تباين عالي","high-contrast portrait negative"],p:{contrast:1.16,sat:.9,temp:.18,highTint:[.026,.012,0],satHi:.3,gamma:.975}},
- {id:"chrome",cat:"classic",ar:"هادئ",en:"Muted",sw:"#7d8a86",g:18,ins:["نيجاتيف ألوان هادئة","muted-colour negative"],p:{contrast:1.09,sat:.76,shadowTint:[-.02,.02,.04],highTint:[.01,.01,-.01]}},
- {id:"classicneg",cat:"classic",ar:"ألوان الخريف",en:"Autumn Colors",sw:"#8f7d45",g:24,ins:["نيجاتيف حديث بظلال زيتونية","modern negative with olive shadows"],p:{contrast:1.08,sat:.86,temp:.2,shadowTint:[-.024,.05,.002],highTint:[.024,.006,-.014],gamma:.985,hue:-7}},
- {id:"superia1600",cat:"street",ar:"ليل حبيبات",en:"Grainy Night",sw:"#63705c",g:62,ins:["نيجاتيف سريع ١٦٠٠ ISO","1600-speed fast negative"],p:{contrast:1.03,sat:.84,temp:-.02,shadowTint:[-.008,.036,.014],lift:.055,gamma:1.05}},
- {id:"acros",cat:"bw",ar:"أسود عميق",en:"Deep Mono",sw:"#f2f2f2",g:22,ins:["أبيض وأسود ناعم التدرج","fine-grain mono with smooth roll-off"],p:{mono:1,contrast:1.3,gamma:.96}},
- {id:"teal",cat:"cine",ar:"سينمائي أزرق",en:"Cinematic Teal",sw:"#2e6f73",g:30,ins:["نيجاتيف سينمائي بإضاءة تنجستن","tungsten cinema negative"],p:{contrast:1.12,sat:.92,shadowTint:[-.03,.02,.06],highTint:[.05,.02,-.01],lift:.03}},
- {id:"eterna",cat:"cine",ar:"سينما هادئة",en:"Cinema Flat",sw:"#6f7b78",g:22,ins:["سجل سينمائي مسطّح","flat cinema log look"],p:{contrast:.87,sat:.82,lift:.05,gamma:1.02}},
- {id:"bleach",cat:"cine",ar:"تباين عالي",en:"Bleach Bypass",sw:"#9aa0a6",g:20,ins:["تجاوز التبييض","bleach-bypass print"],p:{contrast:1.32,sat:.45,gamma:1.05}},
- {id:"nightday",cat:"cine",ar:"نهار كليل",en:"Night for Day",sw:"#33465e",g:40,ins:["تصوير ليلي نهاري","day-for-night photography"],p:{contrast:1.2,sat:.72,temp:-.6,shadowTint:[-.02,0,.07],lift:.02}},
- {id:"matrixgreen",cat:"cine",ar:"أخضر سينمائي",en:"Cinematic Green",sw:"#5a7a45",g:26,ins:["طبع سينمائي مخضرّ","green-tinted motion-picture print"],p:{contrast:1.19,sat:.7,hue:-9,shadowTint:[-.028,.045,-.004],highTint:[-.012,.02,.004],gamma:1.02}},
- {id:"ambercine",cat:"cine",ar:"عسل سينمائي",en:"Cinematic Amber",sw:"#b4743a",g:24,ins:["فيلم تنجستن بالنهار","tungsten film shot in daylight"],p:{contrast:1.14,sat:1.0,temp:.44,highTint:[.07,.034,-.03],shadowTint:[.004,0,.008],lift:.012}},
- {id:"fincher",cat:"cine",ar:"سينما باردة",en:"Cold Cinema",sw:"#5b6670",g:28,ins:["تدرّج سينمائي منزوع اللون","desaturated digital cinema grade"],p:{contrast:1.3,sat:.4,temp:-.16,shadowTint:[-.026,.006,.02],lift:.004,gamma:.94}},
- {id:"dream",cat:"cine",ar:"حلم",en:"Dream",sw:"#c9b6c4",g:30,ins:["سينما باستيل ناعمة","soft-focus pastel cinema"],p:{contrast:.84,sat:.86,temp:.06,lift:.11,highTint:[.04,.008,.05],gamma:1.05,satHi:.3,hue:4}},
- {id:"slide",cat:"slide",ar:"سلايد كلاسيكي",en:"Classic Slide",sw:"#4f7fa8",g:12,ins:["سلايد ١٠٠ ISO نظيف","clean 100-speed slide"],p:{contrast:1.15,sat:1.13,temp:-.12}},
- {id:"slidewarm",cat:"slide",ar:"سلايد دافئ",en:"Warm Slide",sw:"#d0a06a",g:14,ins:["سلايد دافئ عالي التشبع","warm saturated slide"],p:{contrast:1.13,sat:1.16,temp:.22}},
- {id:"slidefade",cat:"slide",ar:"سلايد باهت",en:"Faded Slide",sw:"#b7a98c",g:18,ins:["سلايد منتهي الصلاحية","expired slide film"],p:{contrast:1.04,sat:.82,lift:.085,temp:.1,highTint:[.03,.02,0]}},
- {id:"streetpunch",cat:"street",ar:"شارع حاد",en:"Street Punch",sw:"#6d7f4a",g:42,ins:["نيجاتيف شارع ٤٠٠ ISO","400-speed street negative"],p:{contrast:1.26,sat:1.04,temp:-.1,shadowTint:[-.01,0,.02]}},
- {id:"streetmuted",cat:"street",ar:"شارع هادئ",en:"Street Muted",sw:"#8a8d84",g:26,ins:["نيجاتيف بورتريه مسطّح","flat portrait negative"],p:{contrast:1.1,sat:.84,temp:.05,lift:.02}},
- {id:"streetcold",cat:"street",ar:"شارع بارد",en:"Cold Street",sw:"#63768a",g:30,ins:["نهار غائم بارد","cool overcast daylight"],p:{contrast:1.14,sat:.84,temp:-.16,shadowTint:[-.018,.006,.03],lift:.028,gamma:1.0}},
- {id:"streetgold",cat:"street",ar:"شارع ذهبي",en:"Golden Street",sw:"#c08a4e",g:34,ins:["ضوء عصر ذهبي","late-afternoon golden light"],p:{contrast:1.2,sat:.98,temp:.3,highTint:[.05,.03,-.012],shadowTint:[-.026,.004,.038],gamma:.975}},
- {id:"streetnight",cat:"street",ar:"شارع ليلي",en:"Street Night",sw:"#4a3550",g:48,ins:["ليل نيون","neon night street"],p:{contrast:1.22,sat:.95,temp:-.35,shadowTint:[-.04,0,.06],highTint:[.04,0,.03]}},
- {id:"vista",cat:"vintage",ar:"ألوان مرحة",en:"Playful Color",sw:"#c2683f",g:30,ins:["نيجاتيف شعبي أرجواني","magenta-leaning consumer negative"],p:{contrast:1.08,sat:1.14,temp:.16,tint:.16,shadowTint:[.026,-.018,.044],highTint:[.034,-.006,.012],gamma:1.0}},
- {id:"ultra",cat:"vintage",ar:"ألوان صارخة",en:"Loud Color",sw:"#3f7f4a",g:20,ins:["نيجاتيف تشبّع شديد","ultra-saturated negative"],p:{contrast:1.16,sat:1.48,temp:-.08,hue:5,shadowTint:[-.024,.042,.012],highTint:[.02,.024,-.016],gamma:.985}},
- {id:"seventies",cat:"vintage",ar:"سبعينات",en:"Seventies",sw:"#b39452",g:30,ins:["فيلم مستهلك من السبعينات","1970s consumer colour film"],p:{lift:.12,sat:.72,temp:.32,highTint:[.05,.04,0],gamma:1.02}},
- {id:"eighties",cat:"vintage",ar:"ثمانينات",en:"Eighties",sw:"#9c6f8a",g:34,ins:["فيلم مستهلك من الثمانينات","1980s consumer colour film"],p:{contrast:1.14,sat:1.06,temp:-.24,shadowTint:[-.04,.002,.062],highTint:[.055,-.012,.04],lift:.035}},
- {id:"faded",cat:"vintage",ar:"بهتان",en:"Faded",sw:"#a9a49a",g:24,ins:["فيلم منتهي الصلاحية","expired consumer film"],p:{lift:.14,sat:.62,contrast:.9,temp:.1}},
- {id:"instant",cat:"vintage",ar:"فوري",en:"Instant",sw:"#c9ad84",g:26,ins:["فيلم فوري مطبوع","instant print film"],p:{contrast:.94,sat:.86,temp:.3,lift:.1,highTint:[.03,.028,.014],shadowTint:[-.024,.014,.026],gamma:1.03}},
- {id:"sepia",cat:"vintage",ar:"سيبيا",en:"Sepia",sw:"#a9763f",g:30,ins:["تحميض سيبيا","darkroom sepia toning"],p:{mono:1,contrast:1.02,lift:.05,gamma:1.02,tone:[1.06,.96,.78]}},
- {id:"monohard",cat:"bw",ar:"أبيض وأسود حاد",en:"Mono Hard",sw:"#efefef",g:45,ins:["أبيض وأسود ٤٠٠ ISO حبيبي","grainy 400-speed black and white"],p:{mono:1,contrast:1.45,gamma:.95}},
- {id:"monosoft",cat:"bw",ar:"أبيض وأسود ناعم",en:"Mono Soft",sw:"#c9c9c9",g:18,ins:["أبيض وأسود ١٠٠ ISO ناعم","smooth 100-speed black and white"],p:{mono:1,contrast:.9,lift:.05}}
+ {id:"portra",nm:"Kodak Portra 400",cat:"portrait",ar:"بورتريه دافئ",en:"Warm Portrait",sw:"#d8a37f",g:25,ins:["بورتريه ملوّن ٤٠٠ ISO","400-speed colour portrait film"],p:{contrast:.94,temp:.2,sat:.97,lift:.025,highTint:[.03,.02,0],gamma:.99}},
+ {id:"portra160",nm:"Kodak Portra 160",cat:"portrait",ar:"بورتريه ناعم",en:"Soft Portrait",sw:"#e6c3ab",g:14,ins:["بورتريه ملوّن ١٦٠ ISO","160-speed portrait film"],p:{contrast:.84,temp:.32,sat:.92,lift:.06,highTint:[.042,.026,.02],gamma:1.06}},
+ {id:"gold",nm:"Kodak Gold 200",cat:"portrait",ar:"صيف ذهبي",en:"Golden Summer",sw:"#e3b25c",g:30,ins:["فيلم شعبي ٢٠٠ ISO","consumer 200-speed colour film"],p:{contrast:1.02,temp:.38,sat:1.06,highTint:[.06,.04,-.01],lift:.01}},
+ {id:"ultramax",nm:"Kodak UltraMax 400",cat:"portrait",ar:"حياة حيوية",en:"Vivid Life",sw:"#cf7a4a",g:36,ins:["فيلم شعبي ٤٠٠ ISO","consumer 400-speed film"],p:{contrast:1.02,temp:.12,sat:1.26,tint:-.08,shadowTint:[-.018,.006,.026],highTint:[.026,.008,.01]}},
+ {id:"colorplus",nm:"Kodak ColorPlus 200",cat:"portrait",ar:"صيف باهت",en:"Faded Summer",sw:"#c9ad78",g:40,ins:["فيلم شعبي رخيص","budget consumer colour film"],p:{contrast:.88,temp:.42,sat:.8,lift:.07,highTint:[.065,.05,-.02],gamma:1.07,shadowTint:[-.018,.024,.002]}},
+ {id:"ektar",nm:"Kodak Ektar 100",cat:"portrait",ar:"ألوان صافية",en:"Clean Color",sw:"#d9584a",g:12,ins:["فيلم ١٠٠ ISO عالي التشبع","saturated 100-speed colour film"],p:{contrast:1.12,sat:1.22,temp:.05,shadowTint:[-.01,0,.03]}},
+ {id:"proimage",nm:"Kodak Pro Image 100",cat:"portrait",ar:"بشرة طبيعية",en:"Natural Skin",sw:"#e0bda1",g:16,ins:["فيلم بورتريه للاستوديو","studio portrait film"],p:{contrast:1.05,temp:.18,sat:1.1,gamma:.92,highTint:[.022,.016,.002],satHi:.5}},
+ {id:"portra800",nm:"Kodak Portra 800",cat:"portrait",ar:"ليل دافئ",en:"Warm Night",sw:"#c98d6b",g:55,ins:["فيلم بورتريه ٨٠٠ ISO","800-speed portrait film"],p:{contrast:.96,temp:.3,sat:1,lift:.045}},
+ {id:"kodachrome",nm:"Kodak Kodachrome 64",cat:"classic",ar:"أحمر عميق",en:"Deep Red",sw:"#b23a2e",g:18,ins:["سلايد كلاسيكي ٦٤ ISO","classic 64-speed slide film"],p:{contrast:1.24,sat:1.12,shadowTint:[-.02,0,.02],gamma:.97}},
+ {id:"kodachrome200",nm:"Kodak Kodachrome 200",cat:"classic",ar:"أحمر ناعم",en:"Soft Red",sw:"#b8583c",g:42,ins:["سلايد كلاسيكي ٢٠٠ ISO","200-speed classic slide"],p:{contrast:1.12,sat:1.1,temp:.2,shadowTint:[-.014,0,.02],highTint:[.042,.004,-.006],lift:.02,gamma:.99}},
+ {id:"vision250d",nm:"Kodak Vision3 250D",cat:"cine",ar:"نهار سينمائي",en:"Cine Daylight",sw:"#7f9a9e",g:22,ins:["نيجاتيف سينمائي للنهار","daylight motion-picture negative"],p:{contrast:1.0,temp:-.2,sat:.94,lift:.022,shadowTint:[-.034,.004,.04],highTint:[.002,.012,.018],satHi:.2}},
+ {id:"print2383",nm:"Kodak 2383 Print",cat:"cine",ar:"طبع سينما",en:"Film Print",sw:"#a8672f",g:20,ins:["طبع سينمائي ورقّي","motion-picture print stock"],p:{contrast:1.26,sat:1.06,lift:.004,bp:.02,highTint:[.055,.02,-.014],shadowTint:[-.016,-.006,.01],gamma:.95,satHi:.15}},
+ {id:"ekta64t",nm:"Kodak Ektachrome 64T",cat:"slide",ar:"سلايد بارد",en:"Cool Slide",sw:"#4f7aa8",g:12,ins:["سلايد تنجستن ٦٤ ISO","tungsten-balanced 64-speed slide"],p:{contrast:1.2,sat:1.14,temp:-.46,shadowTint:[-.022,0,.055],highTint:[0,.012,.032],gamma:.985}},
+ {id:"provia",nm:"Fujifilm Provia 100F",cat:"slide",ar:"معياري",en:"Standard",sw:"#7f9fb5",g:12,ins:["سلايد معياري ١٠٠ ISO","standard 100-speed slide film"],p:{contrast:1.07,sat:1.09}},
+ {id:"velvia",nm:"Fujifilm Velvia 50",cat:"slide",ar:"ألوان قوية",en:"Vivid",sw:"#2f7f5f",g:12,ins:["سلايد طبيعة عالي التشبع","saturated landscape slide film"],p:{contrast:1.18,sat:1.34,shadowTint:[-.02,0,.04],highTint:[.02,0,.02]}},
+ {id:"astia",nm:"Fujifilm Astia 100F",cat:"slide",ar:"بشرة ناعمة",en:"Soft Skin",sw:"#e8b9a8",g:12,ins:["سلايد بورتريه ناعم","soft portrait slide film"],p:{contrast:.92,sat:1.03,temp:.06}},
+ {id:"reala",nm:"Fujifilm Reala 100",cat:"classic",ar:"بشرة باردة",en:"Cool Skin",sw:"#bcc9c6",g:15,ins:["نيجاتيف ١٠٠ ISO محايد","neutral 100-speed negative"],p:{contrast:1.11,sat:1.06,temp:-.06,shadowTint:[-.02,.008,.026],highTint:[.006,.01,.012],gamma:.975,satHi:.1}},
+ {id:"proneghi",nm:"Fujifilm Pro Neg Hi",cat:"classic",ar:"بورتريه حاد",en:"Crisp Portrait",sw:"#c99a86",g:18,ins:["نيجاتيف بورتريه تباين عالي","high-contrast portrait negative"],p:{contrast:1.16,sat:.9,temp:.18,highTint:[.026,.012,0],satHi:.3,gamma:.975}},
+ {id:"chrome",nm:"Fujifilm Classic Chrome",cat:"classic",ar:"هادئ",en:"Muted",sw:"#7d8a86",g:18,ins:["نيجاتيف ألوان هادئة","muted-colour negative"],p:{contrast:1.09,sat:.76,shadowTint:[-.02,.02,.04],highTint:[.01,.01,-.01]}},
+ {id:"classicneg",nm:"Fujifilm Classic Negative",cat:"classic",ar:"ألوان الخريف",en:"Autumn Colors",sw:"#8f7d45",g:24,ins:["نيجاتيف حديث بظلال زيتونية","modern negative with olive shadows"],p:{contrast:1.08,sat:.86,temp:.2,shadowTint:[-.024,.05,.002],highTint:[.024,.006,-.014],gamma:.985,hue:-7}},
+ {id:"superia1600",nm:"Fujifilm Superia 1600",cat:"street",ar:"ليل حبيبات",en:"Grainy Night",sw:"#63705c",g:62,ins:["نيجاتيف سريع ١٦٠٠ ISO","1600-speed fast negative"],p:{contrast:1.03,sat:.84,temp:-.02,shadowTint:[-.008,.036,.014],lift:.055,gamma:1.05}},
+ {id:"acros",nm:"Fujifilm Acros 100",cat:"bw",ar:"أسود عميق",en:"Deep Mono",sw:"#f2f2f2",g:22,ins:["أبيض وأسود ناعم التدرج","fine-grain mono with smooth roll-off"],p:{mono:1,contrast:1.3,gamma:.96}},
+ {id:"teal",nm:"CineStill 800T",cat:"cine",ar:"سينمائي أزرق",en:"Cinematic Teal",sw:"#2e6f73",g:30,ins:["نيجاتيف سينمائي بإضاءة تنجستن","tungsten cinema negative"],p:{contrast:1.12,sat:.92,shadowTint:[-.03,.02,.06],highTint:[.05,.02,-.01],lift:.03}},
+ {id:"eterna",nm:"Fujifilm Eterna",cat:"cine",ar:"سينما هادئة",en:"Cinema Flat",sw:"#6f7b78",g:22,ins:["سجل سينمائي مسطّح","flat cinema log look"],p:{contrast:.87,sat:.82,lift:.05,gamma:1.02}},
+ {id:"bleach",nm:"Bleach Bypass",cat:"cine",ar:"تباين عالي",en:"Bleach Bypass",sw:"#9aa0a6",g:20,ins:["تجاوز التبييض","bleach-bypass print"],p:{contrast:1.32,sat:.45,gamma:1.05}},
+ {id:"nightday",nm:"Day for Night",cat:"cine",ar:"نهار كليل",en:"Night for Day",sw:"#33465e",g:40,ins:["تصوير ليلي نهاري","day-for-night photography"],p:{contrast:1.2,sat:.72,temp:-.6,shadowTint:[-.02,0,.07],lift:.02}},
+ {id:"matrixgreen",nm:"Green Print",cat:"cine",ar:"أخضر سينمائي",en:"Cinematic Green",sw:"#5a7a45",g:26,ins:["طبع سينمائي مخضرّ","green-tinted motion-picture print"],p:{contrast:1.19,sat:.7,hue:-9,shadowTint:[-.028,.045,-.004],highTint:[-.012,.02,.004],gamma:1.02}},
+ {id:"ambercine",nm:"Tungsten Daylight",cat:"cine",ar:"عسل سينمائي",en:"Cinematic Amber",sw:"#b4743a",g:24,ins:["فيلم تنجستن بالنهار","tungsten film shot in daylight"],p:{contrast:1.14,sat:1.0,temp:.44,highTint:[.07,.034,-.03],shadowTint:[.004,0,.008],lift:.012}},
+ {id:"fincher",nm:"Cold Cinema",cat:"cine",ar:"سينما باردة",en:"Cold Cinema",sw:"#5b6670",g:28,ins:["تدرّج سينمائي منزوع اللون","desaturated digital cinema grade"],p:{contrast:1.3,sat:.4,temp:-.16,shadowTint:[-.026,.006,.02],lift:.004,gamma:.94}},
+ {id:"dream",nm:"Pastel Dream",cat:"cine",ar:"حلم",en:"Dream",sw:"#c9b6c4",g:30,ins:["سينما باستيل ناعمة","soft-focus pastel cinema"],p:{contrast:.84,sat:.86,temp:.06,lift:.11,highTint:[.04,.008,.05],gamma:1.05,satHi:.3,hue:4}},
+ {id:"slide",nm:"Kodak Ektachrome E100",cat:"slide",ar:"سلايد كلاسيكي",en:"Classic Slide",sw:"#4f7fa8",g:12,ins:["سلايد ١٠٠ ISO نظيف","clean 100-speed slide"],p:{contrast:1.15,sat:1.13,temp:-.12}},
+ {id:"slidewarm",nm:"Agfa CT Precisa 100",cat:"slide",ar:"سلايد دافئ",en:"Warm Slide",sw:"#d0a06a",g:14,ins:["سلايد دافئ عالي التشبع","warm saturated slide"],p:{contrast:1.13,sat:1.16,temp:.22}},
+ {id:"slidefade",nm:"Expired Slide",cat:"slide",ar:"سلايد باهت",en:"Faded Slide",sw:"#b7a98c",g:18,ins:["سلايد منتهي الصلاحية","expired slide film"],p:{contrast:1.04,sat:.82,lift:.085,temp:.1,highTint:[.03,.02,0]}},
+ {id:"streetpunch",nm:"Fujifilm Superia X-Tra 400",cat:"street",ar:"شارع حاد",en:"Street Punch",sw:"#6d7f4a",g:42,ins:["نيجاتيف شارع ٤٠٠ ISO","400-speed street negative"],p:{contrast:1.26,sat:1.04,temp:-.1,shadowTint:[-.01,0,.02]}},
+ {id:"streetmuted",nm:"Fujifilm Pro 400H",cat:"street",ar:"شارع هادئ",en:"Street Muted",sw:"#8a8d84",g:26,ins:["نيجاتيف بورتريه مسطّح","flat portrait negative"],p:{contrast:1.1,sat:.84,temp:.05,lift:.02}},
+ {id:"streetcold",nm:"Overcast City",cat:"street",ar:"شارع بارد",en:"Cold Street",sw:"#63768a",g:30,ins:["نهار غائم بارد","cool overcast daylight"],p:{contrast:1.14,sat:.84,temp:-.16,shadowTint:[-.018,.006,.03],lift:.028,gamma:1.0}},
+ {id:"streetgold",nm:"Golden Hour",cat:"street",ar:"شارع ذهبي",en:"Golden Street",sw:"#c08a4e",g:34,ins:["ضوء عصر ذهبي","late-afternoon golden light"],p:{contrast:1.2,sat:.98,temp:.3,highTint:[.05,.03,-.012],shadowTint:[-.026,.004,.038],gamma:.975}},
+ {id:"streetnight",nm:"Neon Night",cat:"street",ar:"شارع ليلي",en:"Street Night",sw:"#4a3550",g:48,ins:["ليل نيون","neon night street"],p:{contrast:1.22,sat:.95,temp:-.35,shadowTint:[-.04,0,.06],highTint:[.04,0,.03]}},
+ {id:"vista",nm:"Agfa Vista 200",cat:"vintage",ar:"ألوان مرحة",en:"Playful Color",sw:"#c2683f",g:30,ins:["نيجاتيف شعبي أرجواني","magenta-leaning consumer negative"],p:{contrast:1.08,sat:1.14,temp:.16,tint:.16,shadowTint:[.026,-.018,.044],highTint:[.034,-.006,.012],gamma:1.0}},
+ {id:"ultra",nm:"Agfa Ultra 100",cat:"vintage",ar:"ألوان صارخة",en:"Loud Color",sw:"#3f7f4a",g:20,ins:["نيجاتيف تشبّع شديد","ultra-saturated negative"],p:{contrast:1.16,sat:1.48,temp:-.08,hue:5,shadowTint:[-.024,.042,.012],highTint:[.02,.024,-.016],gamma:.985}},
+ {id:"seventies",nm:"1970s Colour",cat:"vintage",ar:"سبعينات",en:"Seventies",sw:"#b39452",g:30,ins:["فيلم مستهلك من السبعينات","1970s consumer colour film"],p:{lift:.12,sat:.72,temp:.32,highTint:[.05,.04,0],gamma:1.02}},
+ {id:"eighties",nm:"1980s Colour",cat:"vintage",ar:"ثمانينات",en:"Eighties",sw:"#9c6f8a",g:34,ins:["فيلم مستهلك من الثمانينات","1980s consumer colour film"],p:{contrast:1.14,sat:1.06,temp:-.24,shadowTint:[-.04,.002,.062],highTint:[.055,-.012,.04],lift:.035}},
+ {id:"faded",nm:"Expired Film",cat:"vintage",ar:"بهتان",en:"Faded",sw:"#a9a49a",g:24,ins:["فيلم منتهي الصلاحية","expired consumer film"],p:{lift:.14,sat:.62,contrast:.9,temp:.1}},
+ {id:"instant",nm:"Polaroid Instant",cat:"vintage",ar:"فوري",en:"Instant",sw:"#c9ad84",g:26,ins:["فيلم فوري مطبوع","instant print film"],p:{contrast:.94,sat:.86,temp:.3,lift:.1,highTint:[.03,.028,.014],shadowTint:[-.024,.014,.026],gamma:1.03}},
+ {id:"sepia",nm:"Darkroom Sepia",cat:"vintage",ar:"سيبيا",en:"Sepia",sw:"#a9763f",g:30,ins:["تحميض سيبيا","darkroom sepia toning"],p:{mono:1,contrast:1.02,lift:.05,gamma:1.02,tone:[1.06,.96,.78]}},
+ {id:"monohard",nm:"Kodak Tri-X 400",cat:"bw",ar:"أبيض وأسود حاد",en:"Mono Hard",sw:"#efefef",g:45,ins:["أبيض وأسود ٤٠٠ ISO حبيبي","grainy 400-speed black and white"],p:{mono:1,contrast:1.45,gamma:.95}},
+ {id:"monosoft",nm:"Ilford Delta 100",cat:"bw",ar:"أبيض وأسود ناعم",en:"Mono Soft",sw:"#c9c9c9",g:18,ins:["أبيض وأسود ١٠٠ ISO ناعم","smooth 100-speed black and white"],p:{mono:1,contrast:.9,lift:.05}}
 ];
 
 /* ---------------- i18n ---------------- */
@@ -535,6 +538,7 @@ const T={
   format:"الصيغة",quality:"الجودة",dims:"مقاس الملف",est:"الحجم التقريبي",
   cropNote:"نقص خفيف من الأطراف ليطابق النسبة.",cancel:"إلغاء",download:"تنزيل",
   aboutTitle:"حول الاستوديو والمصادر",close:"إغلاق",all:"الكل",orig:"أصلي",
+  disclaimer:"أسماء الأفلام المذكورة علامات تجارية لأصحابها. هذه محاكاة غير رسمية، وما أكو أي ارتباط أو رعاية من أي شركة أفلام.",
   srcLine:"المصدر: {s} · إعداد أصلي داخل التطبيق",srcNone:"الصورة كما هي، بدون أي مزاج",
   prep:"جاري التجهيز…",exporting:"جاري التصدير…",done:"تم التنزيل",loading:"جاري فتح الصورة…",
   fail:"ما قدرنا نفتح هذه الصورة. جرّب JPG أو PNG.",webgl:"متصفحك ما يدعم WebGL2.",
@@ -569,6 +573,7 @@ const T={
   format:"Format",quality:"Quality",dims:"Output size",est:"Approx. file size",
   cropNote:"A slight edge crop to match the ratio.",cancel:"Cancel",download:"Download",
   aboutTitle:"About the studio and sources",close:"Close",all:"All",orig:"Original",
+  disclaimer:"The film names above are trademarks of their owners. These are unofficial simulations, with no affiliation or endorsement by any film company.",
   srcLine:"Source: {s} · built in code, in the browser",srcNone:"The photo untouched, no mood",
   prep:"Preparing…",exporting:"Exporting…",done:"Downloaded",loading:"Opening the photo…",
   fail:"Could not open that image. Try a JPG or PNG.",webgl:"This browser has no WebGL2.",
@@ -758,11 +763,12 @@ function makeRenderer(canvas){
 .lookgrid::-webkit-scrollbar-thumb{background:rgba(226,177,104,.35);border-radius:3px}
 .lookcard{display:flex;flex-direction:column;gap:5px;text-align:start;padding:0;border-radius:14px;min-width:0}
 .lookcard .thumb{width:100%;height:auto;aspect-ratio:1;border-radius:12px}
-.lookcard .nm{font-size:11.5px;color:var(--dim);line-height:1.25;font-weight:500;
-  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
-.lookcard .src{font-size:9.5px;color:var(--dim2);line-height:1.35;display:-webkit-box;
+.lookcard .nm{font-size:10.5px;color:var(--ink);line-height:1.22;font-weight:600;letter-spacing:.1px;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;max-width:100%}
+.lookcard .sub{font-size:9.5px;color:var(--dim);line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.lookcard .src{font-size:9px;color:var(--dim2);line-height:1.3;display:-webkit-box;
   -webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.lookcard.on .nm{color:var(--gold2);font-weight:600}
+.lookcard.on .nm{color:var(--gold2)}
 .lookcard.on .src{color:#9a8f7c}
 .favdot{position:absolute;inset-block-start:5px;inset-inline-end:5px;width:16px;height:16px;border-radius:50%;
   background:rgba(8,8,10,.7);color:var(--gold);font-size:9px;display:none;place-items:center}
@@ -944,7 +950,9 @@ function renderGrid(){
     b.innerHTML='<span class="thumb"><img alt="" hidden><span class="none">'+
       (L.p?"":"<span>"+t("orig")+"</span>")+'</span><span class="favdot">★</span>'+
       '<span class="infodot" role="button" aria-label="look page">i</span></span>'+
-      '<span class="nm">'+L[LANG]+'</span><span class="src">'+srcLine(L)+'</span>';
+      '<span class="nm">'+(L.nm||L[LANG])+'</span>'+
+      (L.p?'<span class="sub">'+L[LANG]+'</span>':'')+
+      '<span class="src">'+srcLine(L)+'</span>';
     b.onclick=()=>setLook(L.id);
     const info=b.querySelector(".infodot");
     if(info)info.addEventListener("click",ev=>{ev.stopPropagation();openLookPage(L.id);});
@@ -957,7 +965,8 @@ function renderGrid(){
 }
 function updateProv(){
   const L=LOOKS.find(x=>x.id===look)||LOOKS[0],el=$("#prov");
-  el.innerHTML="<b>"+L[LANG]+"</b>"+srcLine(L)+(L.p?"<br><span class=\"src\">"+
+  el.innerHTML="<b>"+(L.nm||L[LANG])+"</b>"+(L.p?'<span class="sub">'+L[LANG]+'</span>':'')+srcLine(L)+
+    (L.p?"<br><span class=\"src\">"+
     (LANG==="ar"?"مبني بالكود داخل الصفحة — بدون ملف LUT جاهز":"Generated in code in this page — no ready-made LUT file")+"</span>":"");
 }
 function setLook(id,silent){
@@ -966,9 +975,9 @@ function setLook(id,silent){
   const L=LOOKS.find(x=>x.id===id);
   if(L&&L.g!==undefined&&els.grain){adj.grain=L.g;els.grain.inp.value=L.g;els.grain.val.textContent=els.grain.c.f(L.g);}
   if(renderer)renderer.setLUT(lutFor(id));
-  $("#badgeLook").textContent=L?L[LANG]:"—";
+  $("#badgeLook").textContent=L?(L.nm||L[LANG]):"—";
   updateProv();queue();
-  if(!silent)toast(tpl("applyLook",{n:L?L[LANG]:""}),1500);
+  if(!silent)toast(tpl("applyLook",{n:L?(L.nm||L[LANG]):""}),1500);
 }
 function toggleFav(id){
   const L=LOOKS.find(x=>x.id===id);
@@ -1030,7 +1039,7 @@ async function openFile(file){
     catch(e){thumbBmp=bmp;}
     document.body.classList.add("has-photo");
     LOOKS.forEach(L=>L.thumbSrc=null);
-    $("#badgeLook").textContent=(LOOKS.find(x=>x.id===look)||LOOKS[0])[LANG];
+    const BL=LOOKS.find(x=>x.id===look)||LOOKS[0];$("#badgeLook").textContent=BL.nm||BL[LANG];
     draw();renderGrid();buildThumbs();
   }catch(e){toast(t("fail"),4000);}
 }
@@ -1134,12 +1143,12 @@ async function doExport(){
 
 /* ---------------- about / sources ---------------- */
 function buildAbout(){
-  $("#aboutHead").innerHTML='<p>'+t("aboutHead")+'</p><p>'+t("aboutCredit")+
+  $("#aboutHead").innerHTML='<p>'+t("aboutHead")+'</p><p class="tm">'+t("disclaimer")+'</p><p>'+t("aboutCredit")+
     ' <a href="https://github.com/MatthewGreenberg/fujilab" target="_blank" rel="noopener" style="color:var(--gold)">github.com/MatthewGreenberg/fujilab</a></p>';
   const body=$("#srcBody");body.innerHTML="";
   for(const L of LOOKS){
     const d=document.createElement("div");d.className="srcitem";
-    d.innerHTML="<b>"+L[LANG]+"</b><span>"+srcLine(L)+"</span>";
+    d.innerHTML="<b>"+(L.nm||L[LANG])+"</b>"+(L.p?"<span>"+L[LANG]+"</span>":"")+"<span>"+srcLine(L)+"</span>";
     body.append(d);
   }
   const f=document.createElement("p");f.className="srchead";f.style.marginTop="14px";f.textContent=t("srcFoot");
@@ -1153,7 +1162,7 @@ function applyLang(){
   $$("[data-i18n]").forEach(el=>{el.textContent=t(el.dataset.i18n);});
   $("#btnLang").textContent=LANG==="ar"?"EN":"ع";
   const L=LOOKS.find(x=>x.id===look)||LOOKS[0];
-  $("#badgeLook").textContent=L[LANG];
+  $("#badgeLook").textContent=L.nm||L[LANG];
   const si=$("#lookSearch");if(si)si.placeholder=t("search");
   buildCats();buildSliders();renderGrid();buildAbout();
   try{localStorage.setItem("fs_lang",LANG);}catch(e){}
@@ -1305,7 +1314,7 @@ function camChips(){
   for(const L of LOOKS){
     const b=document.createElement("button");
     b.className="cat"+(L.id===look?" on":"");
-    b.textContent=L[LANG];
+    b.textContent=L.nm||L[LANG];
     b.onclick=()=>{
       look=L.id;
       if(camR)camR.setLUT(lutFor(L.id));
@@ -1425,7 +1434,7 @@ function makeZip(files){
 function openBatch(){
   $("#batchModal").hidden=false;
   const L=LOOKS.find(x=>x.id===look)||LOOKS[0];
-  $("#batchLook").textContent=L[LANG];
+  $("#batchLook").textContent=L.nm||L[LANG];
   $("#batchCount").textContent=String(batchFiles.length);
   $("#batchGo").disabled=!batchFiles.length;
   $("#batchBar").hidden=true;$("#batchStatus").hidden=true;
@@ -1471,8 +1480,8 @@ function openLookPage(id){
   if(!bitmap){setLook(id);toast(t("needPhoto"),2800);return;}
   lpId=id;lpPos=.5;
   const L=LOOKS.find(x=>x.id===id)||LOOKS[0];
-  $("#lpName").textContent=L[LANG];
-  $("#lpSrc").textContent=srcLine(L);
+  $("#lpName").textContent=L.nm||L[LANG];
+  $("#lpSrc").textContent=(L.p?L[LANG]+" · ":"")+srcLine(L);
   $("#lookModal").hidden=false;
   drawLookPage();
 }
