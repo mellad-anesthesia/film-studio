@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0a0a0b">
 <title>استوديو الأفلام — Film Studio</title>
-<meta name="description" content="استوديو صور عربي داخل المتصفح: ٤٧ مزاج فيلم، مقارنة قبل/بعد، تصدير بالحجم الكامل.">
+<meta name="description" content="استوديو صور عربي داخل المتصفح: ١١٠ مزاج فيلم، مقارنة قبل/بعد، تصدير بالحجم الكامل.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230a0a0b'/%3E%3Ccircle cx='16' cy='16' r='8' fill='none' stroke='%23e0b060' stroke-width='2'/%3E%3Ccircle cx='16' cy='16' r='2.6' fill='%23e0b060'/%3E%3C/svg%3E">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -128,6 +128,24 @@ body.has-photo .landing{display:none}
   background:var(--stagebg);box-shadow:var(--sh)}
 .stage{position:relative;display:flex;align-items:center;justify-content:center;min-height:38vh;padding:8px}
 #gl{max-width:100%;max-height:min(62vh,720px);display:block;border-radius:12px;touch-action:pan-y;cursor:crosshair}
+/* --- editor: the photo stays pinned while the looks scroll down the page --- */
+body.has-photo .stage-card{position:sticky;top:56px;z-index:30}
+body.has-photo .stage{min-height:0;padding:6px}
+body.has-photo #gl{max-height:min(46vh,520px)}
+body.has-photo #looks{max-height:none;overflow:visible;padding-bottom:2px}
+body.has-photo #fujiSections{max-height:none;overflow:visible}
+@media(max-width:760px){
+  body.has-photo .stage-card{top:52px}
+  body.has-photo #gl{max-height:30vh}
+  body.has-photo .stage{padding:4px}
+  body.has-photo .toolbar{flex-wrap:nowrap;overflow-x:auto;gap:6px;padding:7px 8px;scrollbar-width:none}
+  body.has-photo .toolbar::-webkit-scrollbar{display:none}
+  body.has-photo .toolbar .tbtn{flex:0 0 auto;min-height:34px;padding:0 11px;font-size:12px}
+  body.has-photo .toolbar .spacer{flex:0 0 2px}
+}
+@media(max-width:430px){
+  body.has-photo #gl{max-height:26vh}
+}
 .stage-badge{position:absolute;inset-block-start:12px;inset-inline-start:12px;display:flex;align-items:center;gap:8px;
   background:rgba(8,8,10,.62);backdrop-filter:blur(10px);border:1px solid var(--line2);border-radius:999px;
   padding:6px 12px;font-size:12px;color:var(--gold2);z-index:3}
@@ -314,7 +332,7 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border:0;border-radiu
         <b>Matt Greenberg</b><span class="sep">·</span><span>fujilab</span>
       </span></div>
       <h1><span data-i18n="h1a">صورك، بمزاج</span> <em data-i18n="h1b">الفيلم</em></h1>
-      <p class="lede" data-i18n="lede">٤٧ مزاج فيلم، إعداد يدوي كامل، مقارنة قبل/بعد بالسحب، وتصدير بالحجم الكامل. صورتك ما تطلع من جهازك.</p>
+      <p class="lede" data-i18n="lede">١١٠ مزاج فيلم، إعداد يدوي كامل، مقارنة قبل/بعد بالسحب، وتصدير بالحجم الكامل. صورتك ما تطلع من جهازك.</p>
       <div class="drop" id="dropZone">
         <div class="ic">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
@@ -344,7 +362,7 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border:0;border-radiu
       </div>
       <div class="strip-preview" id="stripPreview" aria-hidden="true"></div>
       <div class="feats">
-        <div class="feat"><b data-i18n="f1t">٤٧ مزاج فيلم</b><span data-i18n="f1s">كل مزاج ببطاقة مستقلة، بمعاينة حقيقية لصورتك ومصدره مكتوب</span></div>
+        <div class="feat"><b data-i18n="f1t">١١٠ مزاج فيلم</b><span data-i18n="f1s">كل مزاج ببطاقة مستقلة، بمعاينة حقيقية لصورتك ومصدره مكتوب</span></div>
         <div class="feat"><b data-i18n="f2t">تحكم بسيط</b><span data-i18n="f2s">شريط واحد لكل إعداد — بلا قوائم متداخلة</span></div>
         <div class="feat"><b data-i18n="f3t">قبل / بعد</b><span data-i18n="f3s">اسحب الفاصل على الصورة، أو اضغط مطوّلاً لترى الأصل</span></div>
         <div class="feat"><b data-i18n="f4t">تصدير كامل</b><span data-i18n="f4s">بالحجم الكامل افتراضياً مع تقدير الحجم، ومقاس إنستقرام ١٠٨٠×١٣٥٠</span></div>
@@ -386,7 +404,7 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border:0;border-radiu
     <div class="panel">
       <div class="phead">
         <h2 data-i18n="looksTitle">المزاجات</h2>
-        <span class="sub" id="lookCount">٤٧</span>
+        <span class="sub" id="lookCount">٤٨</span>
         <span class="spacer"></span>
         <button class="tbtn" id="btnBatch2" style="min-height:34px;padding:0 12px;font-size:12px" data-i18n="batchShort">دفعة</button>
         <button class="tbtn" id="btnLut" style="min-height:34px;padding:0 12px;font-size:12px" data-i18n="lutImport">استيراد LUT</button>
@@ -398,9 +416,9 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border:0;border-radiu
       </label>
       <div class="chiprow" id="cats"></div>
       <div class="lookgrid" id="looks"></div>
-      <div class="fjhead"><span class="fjdot"></span><span class="fjname">Fujilab</span><span class="fjwho" data-i18n="fujiWho">Matthew Greenberg · ١٥ ملف LUT</span></div>
-      <div class="lookgrid" id="looksFuji"></div>
-      <p class="fjnote" data-i18n="fujiNote">هذي الـ١٥ ملف LUT مال Matt Greenberg (fujilab)، مستخدمة بإذنه. الباقي محاكاة من عندنا.</p>
+      <div class="fjhead"><span class="fjdot"></span><span class="fjname">Fujilab</span><span class="fjwho" data-i18n="fujiWho">Matthew Greenberg · ٤٧ وصفة + ١٥ ملف LUT</span></div>
+      <div id="fujiSections"></div>
+      <p class="fjnote" data-i18n="fujiNote">هذي ٤٧ وصفة و١٥ ملف LUT مال Matt Greenberg (fujilab)، مستخدمة بإذنه — الوصفات بإعداداته هو، والملفات ملفاته. والباقي محاكاة من عندنا.</p>
       <div class="prov" id="prov"></div>
     </div>
 
@@ -653,6 +671,62 @@ FUJI.forEach(f=>{
   LOOKS.push({id:f.id,cat:"fujilab",nm:f.en,ar:f.ar,en:f.en,sw:f.sw,g:0,p:null,lut:null,file:f.f,
     ins:["ملف LUT من fujilab — Matthew Greenberg","LUT file from fujilab — Matthew Greenberg"]});
 });
+/* ---- Fujilab: Matt Greenberg's 47 recipes, his settings, used with his permission ---- */
+const FJRECIPES=[
+ {id:"fjr-reggie-s-portra",n:"Reggie's Portra",c:"Kodak",ar:"بورتـرا ريجي",sim:"Classic Chrome",d:"#1 FujiXWeekly recipe of 2025",a:{intensity:95,exposure:0.3,highlights:-20,shadows:-20,temperature:12,tint:3,saturation:10,vibrance:8,highlightRolloff:20,colorChrome:70,grain:15,grainSize:20}},
+ {id:"fjr-kodachrome-64",n:"Kodachrome 64",c:"Kodak",ar:"كوداكروم ٦٤",sim:"Classic Chrome",d:"Vivid vintage slide film",a:{intensity:95,exposure:0.2,contrast:8,temperature:14,tint:2,saturation:10,vibrance:8,highlightRolloff:25,colorChrome:70,colorChromeFxBlue:35,grain:15,grainSize:20}},
+ {id:"fjr-kodak-gold-200",n:"Kodak Gold 200",c:"Kodak",ar:"كوداك جولد ٢٠٠",sim:"Classic Chrome",d:"Warm consumer film tones",a:{intensity:95,exposure:0.5,contrast:-3,highlights:-30,shadows:10,temperature:18,tint:4,saturation:15,vibrance:12,highlightRolloff:40,colorChrome:35,grain:35,grainSize:20}},
+ {id:"fjr-portra-400",n:"Portra 400",c:"Kodak",ar:"بورتـرا ٤٠٠",sim:"Classic Chrome",d:"The portrait film king",a:{intensity:95,exposure:0.35,highlights:0,shadows:-40,temperature:10,saturation:10,vibrance:8,highlightRolloff:40,colorChrome:70,grain:35,grainSize:20}},
+ {id:"fjr-portra-800",n:"Portra 800",c:"Kodak",ar:"بورتـرا ٨٠٠",sim:"Classic Chrome",d:"Warm grainy high-speed film",a:{intensity:95,exposure:0.5,contrast:-5,highlights:-40,shadows:-10,temperature:22,tint:-3,saturation:15,vibrance:12,highlightRolloff:40,colorChrome:70,grain:35,grainSize:75}},
+ {id:"fjr-mccurry-kodachrome",n:"McCurry Kodachrome",c:"Kodak",ar:"كوداكروم مكّاري",sim:"Classic Chrome",d:"National Geographic colors",a:{intensity:95,temperature:3,tint:5,saturation:10,vibrance:8,highlightRolloff:10,colorChrome:70,grain:15,grainSize:20}},
+ {id:"fjr-kodak-ultramax-400",n:"Kodak Ultramax 400",c:"Kodak",ar:"ألتراماكس ٤٠٠",sim:"Classic Chrome",d:"Punchy consumer color · heavy grain",a:{highlights:10,shadows:10,saturation:30,grain:50,grainSize:75,colorChrome:35,colorChromeFxBlue:35,temperature:26,tint:2}},
+ {id:"fjr-kodak-ektar-100",n:"Kodak Ektar 100",c:"Kodak",ar:"إكتار ١٠٠",sim:"Classic Chrome",d:"Ultra-vivid fine grain color neg",a:{highlights:10,shadows:-20,saturation:30,colorChrome:70,colorChromeFxBlue:35,temperature:13,tint:7}},
+ {id:"fjr-portra-160",n:"Portra 160",c:"Kodak",ar:"بورتـرا ١٦٠",sim:"Classic Chrome",d:"Fine grain low-speed portrait film",a:{exposure:0.6,highlights:-40,shadows:-20,colorChrome:70,colorChromeFxBlue:70,grain:25,grainSize:20,temperature:44,tint:9}},
+ {id:"fjr-kodak-max-800",n:"Kodak Max 800",c:"Kodak",ar:"كوداك ماكس ٨٠٠",sim:"Classic Chrome",d:"Grainy high-speed drugstore film",a:{exposure:0.6,highlights:-50,shadows:10,saturation:-8,grain:50,grainSize:20,colorChrome:70,temperature:-13,tint:-11}},
+ {id:"fjr-old-kodak",n:"Old Kodak",c:"Kodak",ar:"كوداك قديم",sim:"Classic Chrome",d:"Faded vintage Kodak look",a:{exposure:0.6,highlights:5,shadows:-5,saturation:23,grain:50,grainSize:20,colorChrome:70,colorChromeFxBlue:70,temperature:31,tint:2}},
+ {id:"fjr-elite-chrome-200",n:"Elite Chrome 200",c:"Kodak",ar:"إيليت كروم ٢٠٠",sim:"Classic Chrome",d:"Cool-toned consumer slide film",a:{exposure:0.6,highlights:-40,shadows:10,saturation:-8,grain:50,grainSize:75,colorChrome:70,colorChromeFxBlue:35,temperature:9,tint:-2}},
+ {id:"fjr-kodak-vision3-250d",n:"Kodak Vision3 250D",c:"Kodak",ar:"فيجن ٢٥٠D",sim:"Pro Neg Std",d:"Daylight cinema negative stock",a:{highlights:30,shadows:40,saturation:23,grain:50,grainSize:20,colorChrome:70,temperature:-9,tint:-7}},
+ {id:"fjr-fujifilm-negative",n:"Fujifilm Negative",c:"Fuji",ar:"فوجي نيجاتيف",sim:"Provia",d:"Clean natural film tones",a:{intensity:90,exposure:0.35,contrast:-3,highlights:-20,shadows:-10,temperature:1,saturation:10,vibrance:8,highlightRolloff:40,colorChrome:70,grain:15,grainSize:20}},
+ {id:"fjr-california-summer",n:"California Summer",c:"Fuji",ar:"صيف كاليفورنيا",sim:"Astia",d:"Golden warm nostalgia",a:{intensity:90,exposure:0.6,contrast:-8,highlights:-40,shadows:-20,temperature:28,tint:-2,saturation:20,vibrance:15,highlightRolloff:40,colorChrome:70,colorChromeFxBlue:35,grain:15,grainSize:20}},
+ {id:"fjr-soft-portrait",n:"Soft Portrait",c:"Fuji",ar:"بورتريه ناعم",sim:"Pro Neg Hi",d:"Flattering skin, gentle tones",a:{intensity:90,exposure:0.15,contrast:-8,highlights:-15,shadows:10,temperature:6,tint:3,vibrance:-8,highlightRolloff:50,grain:5,grainSize:15}},
+ {id:"fjr-fujicolor-reala-100",n:"Fujicolor Reala 100",c:"Fuji",ar:"ريالا ١٠٠",sim:"Classic Chrome",d:"Natural color, faithful reproduction",a:{exposure:0.6,highlights:-40,shadows:-10,colorChrome:70,colorChromeFxBlue:70,grain:25,grainSize:20}},
+ {id:"fjr-superia-100",n:"Superia 100",c:"Fuji",ar:"سوبيريا ١٠٠",sim:"Classic Chrome",d:"Classic consumer daylight film",a:{highlights:-10,shadows:-20,saturation:8,colorChrome:70,colorChromeFxBlue:35,grain:25,grainSize:20,temperature:4,tint:0}},
+ {id:"fjr-superia-xtra-400",n:"Superia Xtra 400",c:"Fuji",ar:"سوبيريا إكسترا ٤٠٠",sim:"Classic Chrome",d:"Saturated everyday color",a:{exposure:0.6,highlights:-30,shadows:-10,saturation:30,colorChromeFxBlue:70,grain:50,grainSize:20,temperature:35,tint:7}},
+ {id:"fjr-natura-1600",n:"Natura 1600",c:"Fuji",ar:"ناتورا ١٦٠٠",sim:"Classic Chrome",d:"Low-light ambient film · soft grain",a:{highlights:-15,shadows:15,saturation:-15,grain:50,grainSize:75,colorChrome:70,colorChromeFxBlue:70,temperature:4,tint:-2}},
+ {id:"fjr-pro-400h",n:"Pro 400H",c:"Fuji",ar:"برو ٤٠٠H",sim:"Classic Chrome",d:"Smooth pastel wedding film",a:{exposure:0.6,highlights:-50,shadows:40,saturation:30,grain:50,grainSize:20,colorChrome:70,colorChromeFxBlue:35,temperature:18}},
+ {id:"fjr-standard-provia",n:"Standard Provia",c:"Fuji",ar:"بروفيا معياري",sim:"Provia",d:"Faithful slide film baseline",a:{exposure:0.6,highlights:-10,shadows:10,saturation:15,grain:25,grainSize:20,colorChrome:70,colorChromeFxBlue:35,temperature:-13,tint:-7}},
+ {id:"fjr-cinestill-800t",n:"CineStill 800T",c:"Cinematic",ar:"سينستيل ٨٠٠T",sim:"Pro Neg Std",d:"Tungsten cinema film · cool blue cast",a:{intensity:90,exposure:0.1,contrast:-10,highlights:-15,shadows:30,temperature:-12,tint:-4,saturation:12,vibrance:10,highlightRolloff:55,colorChrome:50,colorChromeFxBlue:35,grain:35,grainSize:75}},
+ {id:"fjr-vibrant-arizona",n:"Vibrant Arizona",c:"Cinematic",ar:"أريزونا مشبع",sim:"Classic Chrome",d:"Wes Anderson palette",a:{intensity:95,exposure:0.5,contrast:-5,temperature:18,tint:8,saturation:20,vibrance:15,highlightRolloff:55,colorChromeFxBlue:35,grain:15,grainSize:20}},
+ {id:"fjr-cinematic-teal",n:"Cinematic Teal",c:"Cinematic",ar:"سينمائي أزرق",sim:"Pro Neg Std",d:"Teal shadows, warm highlights",a:{intensity:90,contrast:8,highlights:-20,shadows:10,temperature:-8,tint:-3,saturation:-15,highlightRolloff:60,colorChrome:35,vignette:20,fade:4}},
+ {id:"fjr-cinestill-50d",n:"CineStill 50D",c:"Cinematic",ar:"سينستيل ٥٠D",sim:"Astia",d:"Daylight cinema stock · cool tones",a:{exposure:0.3,highlights:-25,saturation:-30,grain:25,grainSize:20,colorChrome:70,temperature:-9,tint:-11}},
+ {id:"fjr-eterna-cinema",n:"Eterna Cinema",c:"Cinematic",ar:"إيتيرنا سينما",sim:"Pro Neg Std",d:"Fuji's own cinema stock emulation",a:{exposure:0.6,highlights:0,shadows:20,saturation:23,grain:50,grainSize:20,colorChrome:70,colorChromeFxBlue:70,temperature:48,tint:9}},
+ {id:"fjr-eterna-summer",n:"Eterna Summer",c:"Cinematic",ar:"إيتيرنا صيفي",sim:"Pro Neg Std",d:"Warm cinema look for golden hour",a:{exposure:0.3,highlights:10,saturation:30,grain:50,grainSize:20,colorChrome:70,colorChromeFxBlue:70,temperature:44,tint:7}},
+ {id:"fjr-lomochrome-metropolis",n:"LomoChrome Metropolis",c:"Cinematic",ar:"متروبوليس",sim:"Classic Chrome",d:"Desaturated urban cinema look",a:{exposure:0.3,highlights:-5,shadows:25,saturation:-15,grain:50,grainSize:20,colorChrome:70,colorChromeFxBlue:70,temperature:35,tint:2}},
+ {id:"fjr-bleach-bypass",n:"Bleach Bypass",c:"Cinematic",ar:"تجاوز التبييض",sim:"Classic Chrome",d:"High-contrast desaturated look",a:{highlights:20,shadows:40,saturation:-30,grain:50,grainSize:75,colorChrome:35,colorChromeFxBlue:70,temperature:-9}},
+ {id:"fjr-rockwell-velvia",n:"Rockwell Velvia",c:"Slide",ar:"فيلفيا روكويل",sim:"Velvia",d:"Hyper-vivid landscape slide film",a:{exposure:0.3,highlights:-25,shadows:-10,saturation:30,grain:25,grainSize:20,colorChrome:70,colorChromeFxBlue:70,temperature:9,tint:2}},
+ {id:"fjr-agfachrome-rs-100",n:"AgfaChrome RS 100",c:"Slide",ar:"أغفاكروم ١٠٠",sim:"Classic Chrome",d:"Cool-shifted vivid slide film",a:{exposure:0.6,highlights:-20,shadows:-10,saturation:15,grain:50,grainSize:20,colorChrome:70,colorChromeFxBlue:70,temperature:-35,tint:-7}},
+ {id:"fjr-chrome-slide",n:"Chrome Slide",c:"Slide",ar:"سلايد كروم",sim:"Classic Chrome",d:"Punchy daylight transparency film",a:{exposure:0.6,highlights:-20,shadows:10,saturation:30,grain:25,grainSize:20,colorChrome:70,colorChromeFxBlue:70,temperature:-18,tint:-7}},
+ {id:"fjr-pacific-blues",n:"Pacific Blues",c:"Street",ar:"أزرق الهادي",sim:"Classic Chrome",d:"Punchy street color",a:{intensity:90,exposure:0.5,contrast:-5,highlights:-40,shadows:60,temperature:12,saturation:20,vibrance:15,highlightRolloff:40,colorChrome:70,colorChromeFxBlue:35,grain:40,grainSize:75}},
+ {id:"fjr-classic-color",n:"Classic Color",c:"Street",ar:"كلاسيك ملوّن",sim:"Classic Chrome",d:"Versatile everyday film",a:{intensity:95,exposure:0.3,contrast:-3,highlights:-10,shadows:-40,temperature:6,saturation:15,vibrance:12,highlightRolloff:40,colorChrome:70,colorChromeFxBlue:35,grain:35,grainSize:20}},
+ {id:"fjr-classic-negative",n:"Classic Negative",c:"Street",ar:"كلاسيك نيجاتيف",sim:"Classic Chrome",d:"FXW's most popular look",a:{exposure:0.3,highlights:-5,saturation:23,grain:25,grainSize:75,colorChrome:35,colorChromeFxBlue:35,temperature:35,tint:9}},
+ {id:"fjr-nature-neon",n:"Nature Neon",c:"Street",ar:"نيون الطبيعة",sim:"Classic Chrome",d:"Vivid greens, cool shadows",a:{exposure:0.6,highlights:-30,shadows:20,saturation:23,grain:25,grainSize:20,colorChrome:35,colorChromeFxBlue:35,temperature:31,tint:4}},
+ {id:"fjr-nostalgic-negative",n:"Nostalgic Negative",c:"Street",ar:"نيجاتيف حنيني",sim:"Classic Chrome",d:"Warm faded vintage tones",a:{exposure:0.3,highlights:-25,saturation:30,grain:25,grainSize:75,colorChrome:70,colorChromeFxBlue:70,temperature:35,tint:7}},
+ {id:"fjr-agfa-vista-100",n:"Agfa Vista 100",c:"Agfa",ar:"أغفا فيستا ١٠٠",sim:"Classic Chrome",d:"Warm consumer print film",a:{exposure:0.3,highlights:-5,shadows:-20,saturation:15,grain:50,grainSize:20,colorChrome:35,colorChromeFxBlue:35,temperature:4,tint:-9}},
+ {id:"fjr-agfa-ultra-100",n:"Agfa Ultra 100",c:"Agfa",ar:"أغفا ألترا ١٠٠",sim:"Classic Chrome",d:"Ultra-saturated vivid color",a:{exposure:0.6,highlights:-10,shadows:-20,saturation:15,grain:25,grainSize:75,colorChrome:70,colorChromeFxBlue:70,temperature:-22,tint:-4}},
+ {id:"fjr-nostalgia-color",n:"Nostalgia Color",c:"Vintage",ar:"ألوان الحنين",sim:"Classic Chrome",d:"Faded warm memory tones",a:{exposure:0.6,highlights:-40,shadows:30,saturation:-15,grain:50,grainSize:75,colorChrome:70,colorChromeFxBlue:35,temperature:-13,tint:-9}},
+ {id:"fjr-vintage-negative",n:"Vintage Negative",c:"Vintage",ar:"نيجاتيف فينتاج",sim:"Classic Chrome",d:"Deeply faded color negative",a:{exposure:0.6,highlights:-20,shadows:20,saturation:-23,grain:50,grainSize:75,colorChrome:70,colorChromeFxBlue:70,temperature:-18,tint:-13}},
+ {id:"fjr-vintage-analog",n:"Vintage Analog",c:"Vintage",ar:"أنالوج قديم",sim:"Classic Chrome",d:"Desaturated expired film look",a:{exposure:0.3,highlights:5,saturation:-30,grain:50,grainSize:20,colorChromeFxBlue:35,temperature:0,tint:-9}},
+ {id:"fjr-faded-negative",n:"Faded Negative",c:"Vintage",ar:"نيجاتيف باهت",sim:"Classic Chrome",d:"Light-leaked expired color neg",a:{exposure:0.6,highlights:0,shadows:40,saturation:-15,grain:25,grainSize:75,colorChrome:70,colorChromeFxBlue:70,temperature:44,tint:9}},
+ {id:"fjr-timeless-negative",n:"Timeless Negative",c:"Vintage",ar:"نيجاتيف بلا زمن",sim:"Pro Neg Std",d:"Muted warm cinematic nostalgia",a:{exposure:0.3,highlights:-5,shadows:-10,saturation:23,grain:25,grainSize:20,colorChrome:70,colorChromeFxBlue:35,temperature:40,tint:9}},
+ {id:"fjr-tri-x-400",n:"Tri-X 400",c:"B&W",ar:"تري-إكس ٤٠٠",sim:"Acros",d:"Classic gritty photojournalism",a:{intensity:100,exposure:0.35,contrast:12,shadows:60,temperature:25,tint:10,highlightRolloff:25,colorChrome:70,grain:40,grainSize:75}},
+ {id:"fjr-film-noir",n:"Film Noir",c:"B&W",ar:"فيلم نوار",sim:"Mono+R",d:"Deep shadows, high drama",a:{intensity:100,contrast:15,highlights:10,shadows:-20,blacks:-25,highlightRolloff:30,grain:30,grainSize:50,vignette:25}},
+];
+FJRECIPES.forEach(r=>{
+  const gs=Math.max(.8,Math.min(4,1.6*((r.a.grainSize||30)/30)));
+  LOOKS.push({id:r.id,cat:"fujilab",fjcat:r.c,fjp:r.a,sim:r.sim,nm:r.n,ar:r.ar,en:r.d||r.c,
+    sw:"#8a8f96",g:r.a.grain||0,gs:+(gs.toFixed(1)),vg:r.a.vignette||0,p:null,lut:null,
+    ins:["وصفة من fujilab — Matthew Greenberg","Recipe from fujilab — Matthew Greenberg"]});
+});
 let fujiStarted=false;
 async function loadFuji(){
   if(fujiStarted)return;fujiStarted=true;
@@ -663,6 +737,7 @@ async function loadFuji(){
       if(!res.ok)return;
       const src=parse3dl(await res.text());
       if(!src)return;
+      FJSIM[f.en]=src;
       const data=resampleLUT(src);
       L.lut=data;lutCache.set(L.id,data);
     }catch(e){}
@@ -677,18 +752,18 @@ async function loadFuji(){
 const T={
  ar:{
   brand:"استوديو الأفلام",kicker:"مزاج فيلم لصورك · داخل المتصفح",h1a:"صورك، بمزاج",h1b:"الفيلم",
-  lede:"٤٧ مزاج فيلم، إعداد يدوي كامل، مقارنة قبل/بعد بالسحب، وتصدير بالحجم الكامل. صورتك ما تطلع من جهازك.",
+  lede:"١١٠ مزاج فيلم، إعداد يدوي كامل، مقارنة قبل/بعد بالسحب، وتصدير بالحجم الكامل. صورتك ما تطلع من جهازك.",
   dropTitle:"اسحب صورة هنا",pick:"اختر صورة",camera:"الكاميرا",
-  f1t:"٤٧ مزاج فيلم",f1s:"كل مزاج ببطاقة مستقلة، بمعاينة حقيقية لصورتك ومصدره مكتوب",
+  f1t:"١١٠ مزاج فيلم",f1s:"كل مزاج ببطاقة مستقلة، بمعاينة حقيقية لصورتك ومصدره مكتوب",
   f2t:"تحكم بسيط",f2s:"شريط واحد لكل إعداد — بلا قوائم متداخلة",
   f3t:"قبل / بعد",f3s:"اسحب الفاصل على الصورة، أو اضغط مطوّلاً لترى الأصل",
   f4t:"تصدير كامل",f4s:"بالحجم الكامل افتراضياً مع تقدير الحجم، ومقاس إنستقرام ١٠٨٠×١٣٥٠",
-  collab:"هذا العمل تم بالتعاون مع",collab2:"— صاحب fujilab، وملفاته الـ١٥ مستخدمة بإذنه.",
+  collab:"هذا العمل تم بالتعاون مع",collab2:"— صاحب fujilab؛ وصفاته الـ٤٧ وملفاته الـ١٥ مستخدمة بإذنه.",
   cmp:"قبل / بعد",hold:"الأصل",reset:"إعادة ضبط",newPhoto:"صورة جديدة",export:"تصدير",
   looksTitle:"المزاجات",favs:"المفضلة",tuneTitle:"التحكم",tuneSub:"شريط لكل إعداد",
   share:"نسخ رابط الوصفة",footCollab:"بالتعاون مع",about:"حول التطبيق",
-  fujiWho:"Matthew Greenberg · ١٥ ملف LUT",fujiSrc:"ملف LUT · fujilab",
-  fujiNote:"هذي الـ١٥ ملف LUT مال Matt Greenberg (fujilab)، مستخدمة بإذنه. الباقي محاكاة من عندنا.",
+  fujiWho:"Matthew Greenberg · ٤٧ وصفة + ١٥ ملف LUT",fujiSrc:"ملف LUT · fujilab",fjRecipeSrc:"وصفة · fujilab",
+  fujiNote:"هذي ٤٧ وصفة و١٥ ملف LUT مال Matt Greenberg (fujilab)، مستخدمة بإذنه — الوصفات بإعداداته هو، والملفات ملفاته. والباقي محاكاة من عندنا.",
   install:"تثبيت",installTitle:"ثبّت استوديو الأفلام",installBtn:"تثبيت التطبيق",installNo:"مو هسه",installNever:"لا تعرضها مرة ثانية",
   installAndroid:"اضغط «تثبيت التطبيق» تحت وراح يسألك المتصفح تأكيد. بعدها الأيقونة تصير على شاشتك، وتفتح بملء الشاشة بدون شريط المتصفح.",
   installIOS:"من سفاري: اضغط زر المشاركة (المربع الي بيه سهم) تحت، انزل بالقائمة واختار «إضافة إلى الشاشة الرئيسية»، وبعدها «إضافة».",
@@ -713,9 +788,9 @@ const T={
   capped:"الجهاز يحد أقصى حجم: {w}×{h}",copied:"تم نسخ رابط الوصفة",copyFail:"ما قدرنا ننسخ الرابط",
   noFav:"ما عندك مزاجات مفضلة بعد — اضغط ★ على أي مزاج.",
   favOn:"أضفنا {n} للمفضلة",favOff:"شلنا {n} من المفضلة",applyLook:"المزاج: {n}",
-  aboutHead:"كل مزاج في هذا الاستوديو مولَّد بالكود داخل الصفحة من وصف سلوك الفيلم — ما عدا الـ١٥ ملف LUT مال fujilab (تحت)، مستخدمة بإذن Matt. وما أكو أي انتماء لشركات الأفلام. الأسماء المذكورة تحت هي وصف لنوع المظهر فقط.",
-  aboutCredit:"تم بناء هذا الاستوديو بالتعاون مع Matt Greenberg، صاحب fujilab — ملفاته الـ١٥ مستخدمة بإذنه، والباقي شغلنا.",
-  srcFoot:"٤٧ مزاج + الأصل، كل واحد ببطاقة مستقلة ومعاينة حقيقية من صورتك.",
+  aboutHead:"كل مزاج في هذا الاستوديو مولَّد بالكود داخل الصفحة من وصف سلوك الفيلم — ما عدا الـ٤٧ وصفة والـ١٥ ملف LUT مال fujilab (تحت)، مستخدمة بإذن Matt. وما أكو أي انتماء لشركات الأفلام. الأسماء المذكورة تحت هي وصف لنوع المظهر فقط.",
+  aboutCredit:"تم بناء هذا الاستوديو بالتعاون مع Matt Greenberg، صاحب fujilab — وصفاته الـ٤٧ وملفاته الـ١٥ مستخدمة بإذنه، والباقي شغلنا.",
+  srcFoot:"٤٧ مزاج من عندنا + الأصل، و٦٢ من fujilab — كل واحد ببطاقة مستقلة ومعاينة حقيقية من صورتك.",
   holdTip:"اضغط مطوّلاً على الصورة لترى الأصل",search:"دوّر على مزاج…",theme:"الوضع",
   liveCam:"كاميرا مباشرة",batch:"دفعة صور",batchShort:"دفعة",camTitle:"كاميرا مباشرة",
   camHint:"شوف المزاج على المشهد قبل ما تصوّر",shoot:"التقاط",
@@ -727,18 +802,18 @@ const T={
  },
  en:{
   brand:"Film Studio",kicker:"a film mood for your photos · in the browser",h1a:"Your photos, in a",h1b:"film mood",
-  lede:"47 film moods, full manual control, drag-to-compare before and after, and full-resolution export. Your photo never leaves your device.",
+  lede:"110 film moods, full manual control, drag-to-compare before and after, and full-resolution export. Your photo never leaves your device.",
   dropTitle:"Drop a photo here",pick:"Choose photo",camera:"Camera",
-  f1t:"47 film moods",f1s:"One card per mood, previewed on your own photo, with its source written on it",
+  f1t:"110 film moods",f1s:"One card per mood, previewed on your own photo, with its source written on it",
   f2t:"Simple controls",f2s:"One slider per control, nothing nested",
   f3t:"Before / after",f3s:"Drag the divider on the photo, or press and hold to see the original",
   f4t:"Full export",f4s:"Full resolution by default with a size estimate, plus Instagram 1080×1350",
-  collab:"Made in collaboration with",collab2:"— author of fujilab; his 15 LUT files are used with his permission.",
+  collab:"Made in collaboration with",collab2:"— author of fujilab; his 47 recipes and 15 LUT files are used with his permission.",
   cmp:"Before / after",hold:"Original",reset:"Reset",newPhoto:"New photo",export:"Export",
   looksTitle:"Moods",favs:"Favourites",tuneTitle:"Controls",tuneSub:"One slider each",
   share:"Copy recipe link",footCollab:"In collaboration with",about:"About",
-  fujiWho:"Matthew Greenberg · 15 LUT files",fujiSrc:"LUT file · fujilab",
-  fujiNote:"These 15 LUT files are Matt Greenberg's (fujilab), used with his permission. Everything else is our own simulation.",
+  fujiWho:"Matthew Greenberg · 47 recipes + 15 LUT files",fujiSrc:"LUT file · fujilab",fjRecipeSrc:"Recipe · fujilab",
+  fujiNote:"These are Matt Greenberg's (fujilab) 47 recipes and 15 LUT files, used with his permission — his settings, his files. Everything else is our own simulation.",
   install:"Install",installTitle:"Install Film Studio",installBtn:"Install app",installNo:"Not now",installNever:"Don't show again",
   installAndroid:"Tap Install app below and confirm in the browser prompt. The icon lands on your home screen and opens full screen, without the browser bar.",
   installIOS:"In Safari: tap the Share button at the bottom, scroll down, choose Add to Home Screen, then Add.",
@@ -763,9 +838,9 @@ const T={
   capped:"This device caps it at {w}×{h}",copied:"Recipe link copied",copyFail:"Could not copy the link",
   noFav:"No favourites yet — tap ★ on any mood.",
   favOn:"Added {n} to favourites",favOff:"Removed {n} from favourites",applyLook:"Mood: {n}",
-  aboutHead:"Every mood here is generated in code in this page from a description of how that kind of film behaves — except Matt Greenberg's 15 LUT files in the Fujilab group, used with his permission. There is no affiliation with any film company. The names below describe the kind of look only.",
-  aboutCredit:"This studio was built in collaboration with Matt Greenberg, author of fujilab. His 15 LUT files are used with his permission; the rest is our own work.",
-  srcFoot:"47 moods plus Original, each on its own card with a real preview of your photo.",
+  aboutHead:"Every mood here is generated in code in this page from a description of how that kind of film behaves — except Matt Greenberg's 47 recipes and 15 LUT files in the Fujilab group, used with his permission. There is no affiliation with any film company. The names below describe the kind of look only.",
+  aboutCredit:"This studio was built in collaboration with Matt Greenberg, author of fujilab. His 47 recipes and 15 LUT files are used with his permission; the rest is our own work.",
+  srcFoot:"47 of our own moods plus Original, and 62 from fujilab — each on its own card with a real preview of your photo.",
   holdTip:"Press and hold the photo to see the original",search:"Search a mood…",theme:"Theme",
   liveCam:"Live camera",batch:"Batch",batchShort:"Batch",camTitle:"Live camera",
   camHint:"See the mood on the scene before you shoot",shoot:"Capture",
@@ -844,8 +919,101 @@ function lutFor(id){
   if(lutCache.has(id))return lutCache.get(id);
   const L=LOOKS.find(x=>x.id===id);
   if(L&&L.lut){lutCache.set(id,L.lut);return L.lut;}
+  if(L&&L.fjp){
+    const src=FJSIM[L.sim];
+    if(src){L.lut=bakeRecipe(src,L.fjp);lutCache.set(id,L.lut);return L.lut;}
+    return buildLUT({});
+  }
   const data=L&&L.p?buildLUT(L.p):buildLUT({});
   lutCache.set(id,data);return data;
+}
+/* Matt Greenberg's own per-pixel pipeline (fujilab renderer.js + App.jsx curve
+   tables), baked onto a 33³ grid so a recipe behaves like any other look here:
+   base film-simulation LUT, then his tone table, chrome, high/shadow, temp/tint,
+   saturation/vibrance and highlight desaturation. Grain and vignette stay in the
+   shader, as they do in his app. */
+const FJSIM={};
+function sampleSim(src,r,g,b){
+  const n=src.n,vals=src.vals;
+  const fr=r*(n-1),fg=g*(n-1),fb=b*(n-1);
+  const r0=Math.min(n-1,Math.floor(fr)),g0=Math.min(n-1,Math.floor(fg)),b0=Math.min(n-1,Math.floor(fb));
+  const r1=Math.min(n-1,r0+1),g1=Math.min(n-1,g0+1),b1=Math.min(n-1,b0+1);
+  const dr=fr-r0,dg=fg-g0,db=fb-b0;
+  const w=[(1-dr)*(1-dg)*(1-db),dr*(1-dg)*(1-db),(1-dr)*dg*(1-db),dr*dg*(1-db),
+           (1-dr)*(1-dg)*db,dr*(1-dg)*db,(1-dr)*dg*db,dr*dg*db];
+  const ix=(rr,gg,bb)=>(bb+gg*n+rr*n*n)*3;
+  const p=[[r0,g0,b0],[r1,g0,b0],[r0,g1,b0],[r1,g1,b0],[r0,g0,b1],[r1,g0,b1],[r0,g1,b1],[r1,g1,b1]];
+  let R=0,G=0,B=0;
+  for(let k=0;k<8;k++){const i3=ix(p[k][0],p[k][1],p[k][2]);R+=vals[i3]*w[k];G+=vals[i3+1]*w[k];B+=vals[i3+2]*w[k];}
+  return [R,G,B];
+}
+function fjSmooth(a,b,x){const t=Math.max(0,Math.min(1,(x-a)/(b-a)));return t*t*(3-2*t);}
+function fjLuma(c){return .299*c[0]+.587*c[1]+.114*c[2];}
+function fjHue(c){
+  const mx=Math.max(c[0],c[1],c[2]),mn=Math.min(c[0],c[1],c[2]),d=mx-mn;
+  if(d<.03)return -1;
+  let h;if(mx===c[0])h=((c[1]-c[2])/d+6)%6;else if(mx===c[1])h=(c[2]-c[0])/d+2;else h=(c[0]-c[1])/d+4;
+  return h*60;
+}
+function bakeRecipe(src,a){
+  const A={intensity:100,exposure:0,contrast:0,highlights:0,shadows:0,whites:0,blacks:0,temperature:0,
+    tint:0,vibrance:0,saturation:0,grain:0,grainSize:30,vignette:0,highlightRolloff:0,colorChrome:0,
+    colorChromeFxBlue:0,fade:0};
+  for(const k in a)A[k]=a[k];
+  const expMul=Math.pow(2,A.exposure),contrastF=1+A.contrast/100,wt=A.whites/100,bt=A.blacks/100,
+    rolloff=A.highlightRolloff/100,fadeAmt=A.fade/100*.18;
+  const tbl=new Uint8Array(256);
+  for(let i=0;i<256;i++){
+    let v=i/255;v*=expMul;v=.5+(v-.5)*contrastF;
+    if(rolloff>0&&v>.5){const th=1-rolloff*.5;if(v>th){const ex=v-th,so=rolloff*.4;v=th+so*(1-Math.exp(-ex/so));}}
+    v+=wt*.4*v*v;v+=bt*.4*(1-v)*(1-v);if(fadeAmt>0)v=fadeAmt+v*(1-fadeAmt);
+    tbl[i]=Math.round(cl(v)*255);
+  }
+  const inten=A.intensity/100,n=LS,out=new Uint8Array(n*n*n*4);let o=0;
+  for(let bi=0;bi<n;bi++)for(let gi=0;gi<n;gi++)for(let ri=0;ri<n;ri++){
+    const sr=ri/(n-1),sg=gi/(n-1),sb=bi/(n-1);
+    const g0=sampleSim(src,sr,sg,sb);
+    let c=[sr+(g0[0]-sr)*inten,sg+(g0[1]-sg)*inten,sb+(g0[2]-sb)*inten];
+    c=[tbl[Math.round(cl(c[0])*255)]/255,tbl[Math.round(cl(c[1])*255)]/255,tbl[Math.round(cl(c[2])*255)]/255];
+    if(A.colorChrome>0||A.colorChromeFxBlue>0){
+      const mx=Math.max(c[0],c[1],c[2]),mn=Math.min(c[0],c[1],c[2]);
+      const sat=mx>0?(mx-mn)/mx:0,hue=fjHue(c),l=fjLuma(c),hlA=1-fjSmooth(.6,.95,l);
+      if(A.colorChrome>0&&sat>.15&&hue>=0&&hue<200){
+        const hm=hue<140?1:Math.max(0,1-(hue-140)/60);
+        const str=sat*(A.colorChrome/100)*hm*hlA,k=1-str*.07;
+        c=[(c[0]+(c[0]-l)*str*.8)*k,(c[1]+(c[1]-l)*str*.8)*k,(c[2]+(c[2]-l)*str*.8)*k];
+      }
+      if(A.colorChromeFxBlue>0&&sat>.15&&hue>=0){
+        const dist=Math.min(Math.abs(hue-235),360-Math.abs(hue-235));
+        if(dist<55){
+          const mask=Math.cos((dist/55)*1.5707963);
+          const str=mask*sat*(A.colorChromeFxBlue/100)*hlA,k=1-str*.12;
+          c=[(c[0]+(c[0]-l)*str*.8)*k,(c[1]+(c[1]-l)*str*.8)*k,(c[2]+(c[2]-l)*str*.8)*k];
+        }
+      }
+    }
+    if(A.highlights!==0||A.shadows!==0){
+      const l=fjLuma(c);
+      if(A.highlights!==0){const hw=l>.5?(l-.5)*2:0,d=(A.highlights/100)*.5*hw*hw;c=[c[0]+d,c[1]+d,c[2]+d];}
+      if(A.shadows!==0){const sw=l<.5?(.5-l)*2:0,d=(A.shadows/100)*.5*sw*sw;c=[c[0]+d,c[1]+d,c[2]+d];}
+    }
+    if(A.temperature!==0||A.tint!==0){
+      const t=A.temperature/100,l=fjLuma(c),hlA=1-fjSmooth(.7,1,l);
+      c[0]+=t*.3*hlA;c[1]+=(A.tint/100*.25-t*.1)*hlA;c[2]-=t*.3*hlA;
+    }
+    {
+      const l=fjLuma(c),hlA=1-fjSmooth(.7,1,l);
+      if(A.saturation!==0){const avg=(c[0]+c[1]+c[2])/3,sf=1+(A.saturation/100)*hlA;
+        c=[avg+(c[0]-avg)*sf,avg+(c[1]-avg)*sf,avg+(c[2]-avg)*sf];}
+      if(A.vibrance!==0){const mx=Math.max(c[0],c[1],c[2]),mn=Math.min(c[0],c[1],c[2]);
+        const sat=mx>0?(mx-mn)/mx:0,vf=1+(A.vibrance/100)*(1-sat)*hlA,avg=(c[0]+c[1]+c[2])/3;
+        c=[avg+(c[0]-avg)*vf,avg+(c[1]-avg)*vf,avg+(c[2]-avg)*vf];}
+    }
+    const hl=fjLuma(c);
+    if(hl>.85){const ds=fjSmooth(.85,1.1,hl);c=[c[0]+(hl-c[0])*ds,c[1]+(hl-c[1])*ds,c[2]+(hl-c[2])*ds];}
+    out[o++]=Math.round(cl(c[0])*255);out[o++]=Math.round(cl(c[1])*255);out[o++]=Math.round(cl(c[2])*255);out[o++]=255;
+  }
+  return out;
 }
 
 /* ---------------- WebGL renderer ---------------- */
@@ -1004,6 +1172,15 @@ function makeRenderer(canvas){
 .fjname{font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--gold2)}
 .fjwho{font-size:11px;color:var(--dim2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .fjnote{font-size:10.5px;color:var(--dim2);line-height:1.65;margin-top:9px;max-width:600px}
+#fujiSections{max-height:min(56vh,540px);overflow-y:auto;padding:2px 2px 6px;scrollbar-width:thin;
+  scrollbar-color:rgba(226,177,104,.4) transparent}
+#fujiSections::-webkit-scrollbar{width:5px}
+#fujiSections::-webkit-scrollbar-thumb{background:rgba(226,177,104,.35);border-radius:3px}
+#fujiSections .lookgrid{max-height:none;overflow:visible;padding:0}
+.fjcat{display:flex;align-items:center;gap:8px;margin:15px 0 8px}
+.fjcat::before{content:"";width:14px;height:1px;background:rgba(226,177,104,.4);flex:0 0 auto}
+.fjcat b{font-size:10.5px;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:var(--gold2);opacity:.85}
+.fjcat i{font-size:9.5px;color:var(--dim2);font-style:normal}
 .lookcard .src{font-size:9px;color:var(--dim2);line-height:1.3;display:-webkit-box;
   -webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .lookcard.on .nm{color:var(--gold2)}
@@ -1167,24 +1344,55 @@ function saveFavs(){try{localStorage.setItem("fs_fav",JSON.stringify([...favs]))
 
 /* ---------------- looks grid ---------------- */
 function srcLine(L){
+  if(L.fjp)return t("fjRecipeSrc");
+  if(L.file)return t("fujiSrc");
   if(!L.p)return t("srcNone");
   return (LANG==="ar"?"المصدر: ":"Source: ")+L.ins[LANG==="ar"?0:1];
 }
+const FJCAT=[{k:"Kodak",ar:"كوداك",en:"Kodak"},{k:"Fuji",ar:"فوجي",en:"Fuji"},
+ {k:"Cinematic",ar:"سينمائي",en:"Cinematic"},{k:"Slide",ar:"سلايد",en:"Slide"},
+ {k:"Street",ar:"شارع",en:"Street"},{k:"Agfa",ar:"أغفا",en:"Agfa"},
+ {k:"Vintage",ar:"فينتاج",en:"Vintage"},{k:"B&W",ar:"أبيض وأسود",en:"B&W"}];
+function fujiCard(L,srcLabel){
+  const b=document.createElement("button");
+  b.className="lookcard"+(L.id===look?" on":"")+(favs.has(L.id)?" fav":"");
+  b.dataset.id=L.id;
+  if(L.fjp&&L.en)b.title=L.en;
+  b.innerHTML='<span class="thumb"><img alt="" hidden><span class="none"></span></span>'+
+    '<span class="nm">'+L.nm+'</span><span class="sub">'+L[LANG]+'</span>'+
+    '<span class="src">'+srcLabel+'</span>';
+  b.onclick=()=>setLook(L.id);
+  const img=b.querySelector("img");
+  if(L.thumbSrc){img.src=L.thumbSrc;img.hidden=false;}
+  return b;
+}
+function fujiHead(label,count){
+  const d=document.createElement("div");d.className="fjcat";
+  d.innerHTML="<b>"+label+"</b><i>"+count+"</i>";
+  return d;
+}
 function renderFuji(){
-  const box=$("#looksFuji");if(!box)return;box.innerHTML="";
-  for(const f of FUJI){
-    const L=LOOKS.find(x=>x.id===f.id);if(!L)continue;
-    const b=document.createElement("button");
-    b.className="lookcard"+(L.id===look?" on":"")+(favs.has(L.id)?" fav":"");
-    b.dataset.id=L.id;
-    b.innerHTML='<span class="thumb"><img alt="" hidden><span class="none"></span></span>'+
-      '<span class="nm">'+L.nm+'</span><span class="sub">'+L[LANG]+'</span>'+
-      '<span class="src">'+t("fujiSrc")+'</span>';
-    b.onclick=()=>setLook(L.id);
-    box.append(b);
-    const img=b.querySelector("img");
-    if(L.thumbSrc){img.src=L.thumbSrc;img.hidden=false;}
+  const box=$("#fujiSections");if(!box)return;box.innerHTML="";
+  const files=[];
+  for(const f of FUJI){const L=LOOKS.find(x=>x.id===f.id);if(L)files.push(L);}
+  if(files.length){
+    box.append(fujiHead(LANG==="ar"?"محاكاة الأفلام · ملفات LUT":"Film simulations · LUT files",arnum(files.length)));
+    const g=document.createElement("div");g.className="lookgrid";
+    files.forEach(L=>g.append(fujiCard(L,t("fujiSrc"))));
+    box.append(g);
   }
+  for(const c of FJCAT){
+    const list=LOOKS.filter(L=>L.fjp&&L.fjcat===c.k);
+    if(!list.length)continue;
+    box.append(fujiHead(c[LANG],arnum(list.length)));
+    const g=document.createElement("div");g.className="lookgrid";
+    list.forEach(L=>g.append(fujiCard(L,t("fjRecipeSrc"))));
+    box.append(g);
+  }
+}
+function arnum(n){
+  if(LANG!=="ar")return String(n);
+  return String(n).replace(/[0-9]/g,d=>"٠١٢٣٤٥٦٧٨٩"[+d]);
 }
 function buildCats(){
   const row=$("#cats");row.innerHTML="";
@@ -1237,8 +1445,8 @@ function renderGrid(){
 }
 function updateProv(){
   const L=LOOKS.find(x=>x.id===look)||LOOKS[0],el=$("#prov");
-  const custom=!!L.lut;
-  el.innerHTML="<b>"+(L.nm||L[LANG])+"</b>"+((L.p||custom)?'<span class="sub">'+L[LANG]+'</span>':'')+srcLine(L)+
+  const custom=!!L.lut&&!L.file&&!L.fjp;
+  el.innerHTML="<b>"+(L.nm||L[LANG])+"</b>"+((L.p||custom||L.file||L.fjp)?'<span class="sub">'+L[LANG]+'</span>':'')+srcLine(L)+
     (custom?"<br><span class=\"src\">"+(LANG==="ar"?"LUT من ملف استوردته أنت — يبقى على جهازك":"A LUT from a file you imported — it stays on your device")+"</span>":"")+
     (L.p&&!custom?"<br><span class=\"src\">"+
     (LANG==="ar"?"مبني بالكود داخل الصفحة — بدون ملف LUT جاهز":"Generated in code in this page — no ready-made LUT file")+"</span>":"");
@@ -1248,6 +1456,8 @@ function setLook(id,silent){
   $$(".lookcard").forEach(b=>b.classList.toggle("on",b.dataset.id===id));
   const L=LOOKS.find(x=>x.id===id);
   if(L&&L.g!==undefined&&els.grain){adj.grain=L.g;els.grain.inp.value=L.g;els.grain.val.textContent=els.grain.c.f(L.g);}
+  if(L&&L.gs&&els.grainSize){adj.grainSize=L.gs;els.grainSize.inp.value=L.gs;els.grainSize.val.textContent=els.grainSize.c.f(L.gs);}
+  if(L&&L.vg!==undefined&&els.vignette){adj.vignette=L.vg;els.vignette.inp.value=L.vg;els.vignette.val.textContent=els.vignette.c.f(L.vg);}
   if(renderer)renderer.setLUT(lutFor(id));
   $("#badgeLook").textContent=L?(L.nm||L[LANG]):"—";
   updateProv();queue();
@@ -1502,9 +1712,9 @@ function squareCrop(w,h){
   if(w>h){const cw=h/w;return [(1-cw)/2,0,cw,1];}
   const ch=w/h;return [0,(1-ch)/2,1,ch];
 }
-function baseU(grain){
+function baseU(grain,gs,vg){
   return {exposure:0,temp:0,tint:0,contrast:1,high:0,shadow:0,white:0,black:0,vibrance:0,sat:1,
-    grain:grain||0,grainSize:1.6,vignette:0,rolloff:0,chrome:0,chromeBlue:0,fade:0,intensity:1,
+    grain:grain||0,grainSize:gs||1.6,vignette:(vg||0)/100,rolloff:0,chrome:0,chromeBlue:0,fade:0,intensity:1,
     seed:7.0,split:0,splitPos:1};
 }
 async function openFile(file){
@@ -1545,14 +1755,14 @@ async function buildThumbs(){
   for(let i=0;i<list.length;i++){
     const L=list[i];
     r.setLUT(lutFor(L.id));
-    r.draw(baseU((L.g||0)/100),0,0);
+    r.draw(baseU((L.g||0)/100,L.gs,L.vg),0,0);
     try{L.thumbSrc=cv.toDataURL("image/jpeg",.72);}catch(e){L.thumbSrc=null;}
     const card=$('.lookcard[data-id="'+L.id+'"]');
     if(card&&L.thumbSrc){
       const img=card.querySelector("img");img.src=L.thumbSrc;img.hidden=false;
       const nn=card.querySelector(".none");if(nn)nn.style.display="none";
     }
-    if(i%6===5)await new Promise(res=>setTimeout(res,0));
+    if(i%3===2)await new Promise(res=>setTimeout(res,0));
   }
 }
 
@@ -2076,7 +2286,7 @@ async function renderBatchThumbs(){
   const crop=squareCrop(batchBmp0.width,batchBmp0.height);
   for(const L of LOOKS){
     r.setLUT(lutFor(L.id));
-    r.draw({...baseU((L.g||0)/100),crop},0,0);
+    r.draw({...baseU((L.g||0)/100,L.gs,L.vg),crop},0,0);
     let url=null;try{url=cv.toDataURL("image/jpeg",.7);}catch(e){}
     if(!url)continue;
     batchThumbCache[L.id]=url;
