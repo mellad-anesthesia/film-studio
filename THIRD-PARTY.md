@@ -17,11 +17,24 @@ from his repository so their origin stays traceable.
 
 If you are not Matthew Greenberg or the site owner, these files are not licensed to you.
 
+## Fujilab recipes — `FJRECIPES` in `index.html`
+
+The 47 recipes in the Fujilab group are also Matthew Greenberg's: their names, their
+categories (Kodak, Fuji, Cinematic, Slide, Street, Agfa, Vintage, B&W) and their exact
+parameter values come from `src/recipes.js` in the same repository. Each one is a set of
+adjustment values on top of one of his film-simulation LUTs, and this site applies them
+with his own pipeline maths (`src/gpu/renderer.js` and the curve tables in `src/App.jsx`),
+baked onto a 3D LUT so they behave like every other look in the app.
+
+They are included **with his written permission**, on the same basis and from the same
+source as the LUT files above, granted to the site owner on 28 December 2026. The recipe
+names are unchanged from his repository.
+
 ## Everything else
 
-The remaining looks in the app are not files. They are generated in the browser by code in
-`index.html` from parameter sets written for this project, and no third-party LUT file is
-used for them. The icons, manifest and service worker were made for this site.
+The remaining 47 looks (the ones above the Fujilab group) are not files and are not his.
+They are generated in the browser by code in `index.html` from parameter sets written for
+this project, and no third-party LUT file is used for them. The icons, manifest and service worker were made for this site.
 
 Film and film-stock names used as look labels are trademarks of their owners. The
 simulations are unofficial and imply no affiliation or endorsement.
