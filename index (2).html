@@ -1,0 +1,2212 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0a0a0b">
+<title>استوديو الأفلام — Film Studio</title>
+<meta name="description" content="استوديو صور عربي داخل المتصفح: ٤٧ مزاج فيلم، مقارنة قبل/بعد، تصدير بالحجم الكامل.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230a0a0b'/%3E%3Ccircle cx='16' cy='16' r='8' fill='none' stroke='%23e0b060' stroke-width='2'/%3E%3Ccircle cx='16' cy='16' r='2.6' fill='%23e0b060'/%3E%3C/svg%3E">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="استوديو الأفلام">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Amiri:wght@400;700&family=Inter:wght@300;400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{
+  --bg:#08080a; --bg2:#0e0e11; --card:#141418; --card2:#191920;
+  --ink:#f6f3ec; --dim:#a09a90; --dim2:#6d6862;
+  --gold:#e2b168; --gold2:#f7dfb4; --gold-dim:rgba(226,177,104,.16);
+  --line:rgba(246,243,236,.09); --line2:rgba(246,243,236,.16);
+  --ok:#7fd1a0; --r:18px; --soft:rgba(255,255,255,.03); --soft2:rgba(255,255,255,.075); --stagebg:radial-gradient(120% 120% at 50% 0%,#15151a,#0b0b0e 70%); --thumbbg:linear-gradient(150deg,#232329,#151519); --toolbarbg:rgba(10,10,12,.62); --hdr:linear-gradient(to bottom,rgba(8,8,10,.92),rgba(8,8,10,.62)); --hdrline:rgba(246,243,236,.09); --sh:0 18px 50px -22px rgba(0,0,0,.9);
+  --sans:"IBM Plex Sans Arabic",system-ui,-apple-system,"Segoe UI",Roboto,Tahoma,sans-serif;
+  --disp:"Amiri","IBM Plex Sans Arabic",system-ui,Tahoma,serif;
+}
+html,body{margin:0;min-height:100%}
+body{
+  background:
+    radial-gradient(900px 520px at 82% -8%, rgba(226,177,104,.13), transparent 62%),
+    radial-gradient(760px 620px at 6% 8%, rgba(120,150,200,.07), transparent 60%),
+    var(--bg);
+  color:var(--ink);font-family:var(--sans);font-weight:400;
+  font-size:15px;line-height:1.5;overscroll-behavior-y:none;
+  -webkit-font-smoothing:antialiased;
+}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+a{color:inherit}
+[hidden]{display:none!important}
+.wrap{max-width:1180px;margin:0 auto;padding:0 16px 40px}
+::selection{background:var(--gold);color:#12100c}
+
+/* ---------- header ---------- */
+header{
+  position:sticky;top:0;z-index:40;
+  backdrop-filter:blur(18px) saturate(140%);
+  -webkit-backdrop-filter:blur(18px) saturate(140%);
+  background:var(--hdr);
+  border-bottom:1px solid var(--hdrline);
+}
+.hrow{max-width:1180px;margin:0 auto;padding:11px 16px;display:flex;align-items:center;gap:12px}
+.brand{display:flex;align-items:center;gap:10px;margin-inline-end:auto;min-width:0}
+.mark{width:34px;height:34px;flex:0 0 auto;border-radius:11px;display:grid;place-items:center;
+  background:linear-gradient(150deg,rgba(226,177,104,.22),rgba(226,177,104,.04));
+  border:1px solid rgba(226,177,104,.34);box-shadow:inset 0 1px 0 rgba(255,255,255,.14)}
+.mark svg{width:19px;height:19px}
+.bname{display:flex;flex-direction:column;line-height:1.15;min-width:0}
+.bname b{font-family:var(--disp);font-weight:700;font-size:19px;letter-spacing:.2px;white-space:nowrap}
+.bname span{font-size:10.5px;color:var(--dim2);letter-spacing:.14em;text-transform:uppercase;white-space:nowrap}
+.ig{display:inline-flex;align-items:center;gap:7px;height:38px;padding:0 12px;border-radius:999px;
+  border:1px solid rgba(226,177,104,.3);background:rgba(226,177,104,.07);color:var(--gold2);
+  font-size:13px;font-weight:500;text-decoration:none;transition:.18s;white-space:nowrap}
+.ig:hover{background:rgba(226,177,104,.14);border-color:rgba(226,177,104,.5)}
+.ig svg{width:16px;height:16px;flex:0 0 auto}
+.iconbtn{width:40px;height:40px;border-radius:12px;border:1px solid var(--line2);display:grid;place-items:center;
+  background:var(--soft);transition:.18s;font-size:13px;font-weight:600;letter-spacing:.06em}
+.iconbtn:hover{background:rgba(255,255,255,.07)}
+.ibtn{display:inline-flex;align-items:center;justify-content:center;gap:7px;height:38px;padding:0 13px;border-radius:999px;
+  border:1px solid rgba(226,177,104,.42);background:rgba(226,177,104,.12);color:var(--gold2);
+  font-size:13px;font-weight:600;white-space:nowrap;transition:.18s}
+.ibtn:hover{background:rgba(226,177,104,.2);border-color:rgba(226,177,104,.6)}
+@media(max-width:600px){.ibtn{padding:0 10px;width:40px}.ibtn span{display:none}}
+html[data-theme="light"] .ibtn{background:rgba(160,108,38,.1);border-color:rgba(160,108,38,.36);color:#7d5520}
+
+/* ---------- hero ---------- */
+.hero{padding:34px 0 8px;text-align:center}
+.kicker{display:inline-flex;align-items:center;gap:8px;font-size:11.5px;letter-spacing:.2em;
+  color:var(--gold);text-transform:uppercase;border:1px solid rgba(226,177,104,.26);
+  background:rgba(226,177,104,.06);padding:7px 14px;border-radius:999px}
+h1{font-family:var(--disp);font-weight:600;font-size:clamp(31px,7.6vw,56px);line-height:1.4;
+  margin:18px 0 10px;letter-spacing:-.2px}
+h1 em{font-style:normal;display:inline;padding:0 .03em;color:var(--gold);
+  text-shadow:0 0 26px rgba(226,177,104,.28)}
+.lede{color:var(--dim);max-width:540px;margin:0 auto;font-size:15.5px;font-weight:300}
+.drop{margin:26px auto 0;max-width:620px;border:1px dashed rgba(226,177,104,.34);border-radius:24px;
+  padding:30px 22px;background:linear-gradient(180deg,rgba(226,177,104,.05),rgba(255,255,255,.014));
+  transition:.2s;position:relative;overflow:hidden}
+.drop:hover{border-color:rgba(226,177,104,.6);background:linear-gradient(180deg,rgba(226,177,104,.09),rgba(255,255,255,.02))}
+.drop .ic{width:52px;height:52px;margin:0 auto 12px;border-radius:16px;display:grid;place-items:center;
+  background:rgba(226,177,104,.1);border:1px solid rgba(226,177,104,.3)}
+.drop .ic svg{width:24px;height:24px;stroke:var(--gold)}
+.drop b{display:block;font-family:var(--disp);font-size:19px;font-weight:500;margin-bottom:4px}
+.drop i{font-style:normal;font-size:12px;color:var(--dim2);letter-spacing:.1em}
+.cta{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:18px}
+.btn{min-height:46px;padding:0 20px;border-radius:13px;display:inline-flex;align-items:center;gap:8px;
+  border:1px solid var(--line2);background:var(--soft);font-size:14.5px;font-weight:500;transition:.18s}
+.btn:hover{background:rgba(255,255,255,.08)}
+.btn.gold{background:linear-gradient(160deg,var(--gold2),var(--gold));color:#171208;border-color:transparent;
+  font-weight:600;box-shadow:0 10px 30px -12px rgba(226,177,104,.6)}
+.btn.gold:hover{filter:brightness(1.06)}
+.btn:disabled{opacity:.5}
+.strip-preview{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:28px auto 0;max-width:640px}
+.mini{width:44px;height:44px;border-radius:12px;border:1px solid var(--line2);position:relative;overflow:hidden;box-shadow:inset 0 0 0 1px rgba(255,255,255,.06)}
+.mini span{position:absolute;inset:0}
+.feats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin:34px 0 6px}
+.feat{border:1px solid var(--line);border-radius:16px;padding:14px 15px;background:var(--soft)}
+.feat b{display:block;font-size:13.5px;margin-bottom:3px}
+.feat span{font-size:12px;color:var(--dim2);line-height:1.5}
+.collab{display:inline-flex;align-items:center;gap:7px;margin:0 0 16px;min-height:34px;padding:0 14px;
+  border-radius:999px;border:1px solid rgba(226,177,104,.5);background:rgba(226,177,104,.1);
+  color:var(--gold2);font-size:12.5px;text-decoration:none;white-space:nowrap;transition:.16s}
+.collab:hover{background:rgba(226,177,104,.1)}
+.collab b{font-weight:700;letter-spacing:.2px}
+.collab .sep{opacity:.5;margin:0 1px}
+.collab svg{flex:0 0 auto;opacity:.85}
+@media(max-width:420px){.collab{font-size:11.5px;padding:0 11px;gap:6px}.collab .pfx{display:none}}
+.credit{margin:26px auto 0;font-size:12px;color:var(--dim2);text-align:center;line-height:1.7}
+.credit a{color:var(--dim);text-decoration:underline;text-decoration-color:rgba(226,177,104,.4);text-underline-offset:3px}
+
+/* ---------- editor ---------- */
+#app{display:none}
+body.has-photo #app{display:block}
+body.has-photo .landing{display:none}
+.stage-card{position:relative;margin-top:14px;border:1px solid var(--line);border-radius:22px;overflow:hidden;
+  background:var(--stagebg);box-shadow:var(--sh)}
+.stage{position:relative;display:flex;align-items:center;justify-content:center;min-height:38vh;padding:8px}
+#gl{max-width:100%;max-height:min(62vh,720px);display:block;border-radius:12px;touch-action:pan-y;cursor:crosshair}
+.stage-badge{position:absolute;inset-block-start:12px;inset-inline-start:12px;display:flex;align-items:center;gap:8px;
+  background:rgba(8,8,10,.62);backdrop-filter:blur(10px);border:1px solid var(--line2);border-radius:999px;
+  padding:6px 12px;font-size:12px;color:var(--gold2);z-index:3}
+.stage-badge b{font-weight:600}
+.rawbadge{position:absolute;inset-block-start:12px;inset-inline-end:12px;background:rgba(8,8,10,.62);
+  backdrop-filter:blur(10px);border:1px solid rgba(226,177,104,.45);border-radius:999px;padding:5px 11px;
+  font-size:11px;color:var(--gold2);z-index:3;max-width:60%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+html[data-theme="light"] .rawbadge{background:rgba(255,253,248,.86);color:#7d5520;border-color:rgba(160,108,38,.35)}
+.cropbar{display:grid;grid-template-columns:1fr;gap:2px;padding-bottom:8px;border-bottom:1px solid var(--line);margin-bottom:8px}
+@media(min-width:760px){.cropbar{grid-template-columns:1fr 1fr;gap:0 26px}.cropbar .croptitle,.cropbar .seg{grid-column:1/-1}}
+.croptitle{font-size:12.5px;color:var(--dim);margin:2px 0 4px}
+.curvewrap{margin-bottom:10px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+.cbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.cbar .croptitle{margin:0}
+.cseg{display:flex;gap:4px}
+.cseg button{min-height:28px;padding:0 9px;border-radius:8px;border:1px solid var(--line2);background:var(--soft);font-size:11.5px}
+.cseg button.on{background:linear-gradient(160deg,var(--gold2),var(--gold));color:#171208;border-color:transparent;font-weight:700}
+.tbtn.tiny{min-height:28px;padding:0 10px;font-size:11.5px;border-radius:8px}
+.mcard-wide{width:min(620px,96vw)}
+.batchprev{display:block;width:100%;max-height:240px;border-radius:12px;border:1px solid var(--line2);
+  background:var(--thumbbg);margin:8px 0 10px;object-fit:contain}
+#batchLooks{max-height:min(38vh,300px);grid-template-columns:repeat(auto-fill,minmax(78px,1fr))}
+.fbcard{position:fixed;inset-inline-end:18px;bottom:78px;width:min(330px,92vw);z-index:80;
+  background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line2);border-radius:18px;
+  padding:15px 15px 13px;box-shadow:0 22px 60px -18px #000;display:flex;flex-direction:column;gap:8px;
+  animation:fbin .24s ease-out}
+.fbcard[hidden]{display:none}
+.fbcard b{font-family:var(--disp);font-size:15px;font-weight:500;color:var(--ink);padding-inline-end:22px}
+.fbcard span{font-size:11.5px;color:var(--dim);line-height:1.55}
+.fbcard textarea{min-height:66px;resize:vertical;border-radius:11px;border:1px solid var(--line2);background:var(--soft);
+  color:var(--ink);font:inherit;font-size:13px;padding:9px 10px;line-height:1.5}
+.fbcard textarea:focus{outline:none;border-color:rgba(226,177,104,.55)}
+.fbcard .fbx{position:absolute;inset-inline-end:9px;inset-block-start:7px;background:none;border:0;color:var(--dim2);
+  font-size:14px;line-height:1;padding:6px;border-radius:8px}
+.fbcard .fbx:hover{color:var(--ink)}
+.fbnote{font-size:11.5px;line-height:1.5;color:var(--gold2)}
+.fbnote.bad{color:#e0917f}
+.fbcard .send{min-height:42px;border-radius:11px;background:linear-gradient(160deg,var(--gold2),var(--gold));
+  color:#171208;font-weight:700;font-size:13.5px;border:0}
+@keyframes fbin{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.curvecv{display:block;width:100%;max-width:280px;aspect-ratio:1;border-radius:12px;border:1px solid var(--line2);
+  background:var(--soft2);touch-action:none;cursor:crosshair}
+.splitline{position:absolute;top:0;bottom:0;width:2px;background:rgba(247,223,180,.9);
+  box-shadow:0 0 14px rgba(226,177,104,.5);pointer-events:none;display:none;z-index:2}
+.splith{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:38px;height:38px;border-radius:50%;
+  background:linear-gradient(160deg,var(--gold2),var(--gold));color:#171208;display:grid;place-items:center;
+  font-size:13px;font-weight:700;box-shadow:0 6px 18px rgba(0,0,0,.55)}
+.toolbar{display:flex;gap:8px;align-items:center;padding:10px 12px;border-top:1px solid var(--line);
+  background:var(--toolbarbg);flex-wrap:wrap}
+.tbtn{min-height:40px;padding:0 14px;border-radius:11px;border:1px solid var(--line2);background:var(--soft);
+  font-size:13px;display:inline-flex;align-items:center;gap:7px;transition:.16s}
+.tbtn:hover{background:rgba(255,255,255,.08)}
+.tbtn.on{background:rgba(226,177,104,.16);border-color:rgba(226,177,104,.5);color:var(--gold2)}
+.tbtn.gold{background:linear-gradient(160deg,var(--gold2),var(--gold));color:#171208;border-color:transparent;font-weight:600}
+.spacer{flex:1}
+.hint{font-size:11.5px;color:var(--dim2)}
+
+/* ---------- panels ---------- */
+.panel{margin-top:16px;border:1px solid var(--line);border-radius:20px;background:linear-gradient(180deg,var(--soft2),var(--soft));
+  padding:14px}
+.phead{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.phead h2{font-family:var(--disp);font-size:15px;font-weight:500;margin:0;letter-spacing:.2px}
+.phead .sub{font-size:11.5px;color:var(--dim2)}
+.phead .spacer{flex:1}
+.chiprow{display:flex;gap:6px;overflow-x:auto;padding-bottom:8px;scrollbar-width:none;-ms-overflow-style:none}
+.chiprow::-webkit-scrollbar{display:none}
+.cat{flex:0 0 auto;height:32px;padding:0 13px;border-radius:999px;border:1px solid var(--line2);
+  font-size:12.5px;color:var(--dim);background:var(--soft);transition:.16s;white-space:nowrap}
+.cat:hover{color:var(--ink)}
+.cat.on{background:var(--ink);color:#111;border-color:var(--ink);font-weight:600}
+.looks{display:flex;gap:10px;overflow-x:auto;padding:4px 2px 10px;scroll-snap-type:x proximity;
+  scrollbar-width:thin;scrollbar-color:rgba(226,177,104,.4) transparent}
+.looks::-webkit-scrollbar{height:5px}
+.looks::-webkit-scrollbar-thumb{background:rgba(226,177,104,.35);border-radius:3px}
+.lookcard{flex:0 0 auto;width:82px;scroll-snap-align:start;display:flex;flex-direction:column;gap:5px;align-items:center;
+  padding:0;transition:transform .16s}
+.lookcard:active{transform:scale(.96)}
+.thumb{width:82px;height:82px;border-radius:14px;overflow:hidden;position:relative;border:2px solid transparent;
+  background:#1b1b20;box-shadow:inset 0 0 0 1px rgba(255,255,255,.05);transition:.16s}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.thumb .none{position:absolute;inset:0;display:grid;place-items:center;font-size:10px;color:var(--dim2);
+  background:var(--thumbbg)}
+.lookcard.on .thumb{border-color:var(--gold);box-shadow:0 0 0 3px rgba(226,177,104,.18),0 8px 22px -12px rgba(226,177,104,.7)}
+.lookcard span{font-size:11.5px;color:var(--dim);text-align:center;line-height:1.25;max-width:82px}
+.lookcard.on span{color:var(--gold2);font-weight:600}
+.prov{margin-top:6px;border:1px solid rgba(226,177,104,.18);border-radius:14px;padding:11px 13px;
+  background:linear-gradient(160deg,rgba(226,177,104,.07),rgba(255,255,255,.012));font-size:12px;color:var(--dim);line-height:1.6}
+.prov b{color:var(--ink);font-weight:600;display:block;margin-bottom:1px;font-size:13px}
+.prov .sub{color:var(--dim);font-size:11.5px;display:block;margin-bottom:3px}
+.prov .src{color:var(--gold);font-size:11.5px}
+
+/* sliders */
+.sliders{display:grid;grid-template-columns:1fr;gap:2px}
+@media(min-width:760px){.sliders{grid-template-columns:1fr 1fr;gap:0 26px}}
+.row{padding:9px 2px}
+.rlab{display:flex;justify-content:space-between;align-items:baseline;font-size:13px;color:#cfc9c0;margin-bottom:1px}
+.rlab var{font-style:normal;color:var(--gold);font-size:12px;font-variant-numeric:tabular-nums;font-weight:500;direction:ltr;unicode-bidi:isolate}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:38px;background:transparent;
+  direction:ltr;margin:0;display:block;touch-action:pan-y}
+input[type=range]::-webkit-slider-runnable-track{height:3px;border-radius:2px;background:rgba(255,255,255,.14)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;border-radius:50%;
+  background:linear-gradient(160deg,#fff,var(--gold2));margin-top:-10.5px;border:0;box-shadow:0 2px 8px rgba(0,0,0,.6)}
+input[type=range]::-moz-range-track{height:3px;border-radius:2px;background:rgba(255,255,255,.14)}
+input[type=range]::-moz-range-thumb{width:22px;height:22px;border:0;border-radius:50%;background:var(--gold2)}
+
+/* modal + sheet */
+.modal{position:fixed;inset:0;background:rgba(4,4,6,.76);backdrop-filter:blur(6px);display:flex;align-items:center;
+  justify-content:center;padding:16px;z-index:70}
+.mcard{width:min(440px,96vw);max-height:88vh;overflow:auto;border-radius:22px;border:1px solid var(--line2);
+  background:linear-gradient(180deg,var(--card2),var(--card));padding:20px;box-shadow:0 30px 80px -20px #000}
+.mcard h2{font-family:var(--disp);font-size:18px;margin:0 0 14px;font-weight:500}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg button{flex:1;min-height:42px;border:1px solid var(--line2);border-radius:11px;background:var(--soft);
+  font-size:12.5px;padding:0 8px;transition:.16s}
+.seg button.on{background:linear-gradient(160deg,var(--gold2),var(--gold));color:#171208;border-color:transparent;font-weight:600}
+.mrow{margin:16px 0}
+.mlab{font-size:12.5px;color:var(--dim);margin-bottom:6px;display:flex;justify-content:space-between;align-items:baseline}
+.mlab var{font-style:normal;color:var(--gold2);font-variant-numeric:tabular-nums}
+.kv{display:flex;justify-content:space-between;font-size:12.5px;color:var(--dim);margin-top:8px}
+.kv var{font-style:normal;color:var(--ink);font-variant-numeric:tabular-nums;direction:ltr;unicode-bidi:isolate;display:inline-block}
+.bar{height:5px;background:rgba(255,255,255,.1);border-radius:3px;overflow:hidden;margin-top:12px}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--gold2));transition:width .15s}
+.mfoot{display:flex;gap:8px;margin-top:18px}
+.mfoot button{flex:1;min-height:48px;border-radius:13px;font-size:15px}
+.mfoot .cancel{border:1px solid var(--line2);background:var(--soft)}
+.mfoot .go{background:linear-gradient(160deg,var(--gold2),var(--gold));color:#171208;font-weight:700}
+.note{font-size:11.5px;color:var(--dim2);margin-top:8px;line-height:1.55}
+.srcitem{border-top:1px solid var(--line);padding:9px 0;font-size:12.5px}
+.srcitem b{display:block;color:var(--ink);font-size:13px;font-weight:600}
+.srcitem span{color:var(--dim);display:block;margin-top:2px;line-height:1.55}
+.srchead{font-size:12.5px;color:var(--dim);line-height:1.7}
+.srchead p{margin:0 0 8px}
+.toast{position:fixed;inset-inline:0;bottom:22px;margin:auto;width:max-content;max-width:92vw;
+  background:linear-gradient(160deg,var(--gold2),var(--gold));color:#171208;font-size:13px;font-weight:600;
+  padding:11px 18px;border-radius:999px;box-shadow:0 12px 34px -10px rgba(0,0,0,.8);z-index:90;
+  opacity:0;transform:translateY(10px);transition:.22s;pointer-events:none;text-align:center}
+.toast.show{opacity:1;transform:none}
+.footer{margin:30px auto 10px;text-align:center;font-size:11.5px;color:var(--dim2);line-height:1.9}
+.footer a{color:var(--dim);text-decoration:none;border-bottom:1px solid rgba(226,177,104,.35)}
+.tm{display:inline-block;max-width:520px;font-size:10.5px;color:var(--dim2);line-height:1.6;margin-top:6px}
+@media(min-width:900px){
+  .stage{min-height:auto;padding:14px}
+  #gl{max-height:74vh}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="hrow">
+    <div class="brand">
+      <span class="mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#e2b168" stroke-width="1.7" stroke-linecap="round">
+          <circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.4"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/>
+        </svg>
+      </span>
+      <span class="bname"><b data-i18n="brand">استوديو الأفلام</b><span>FILM STUDIO</span></span>
+    </div>
+    <a class="ig" href="https://instagram.com/just_mela" target="_blank" rel="noopener" aria-label="Instagram @just_mela">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+        <rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none"/>
+      </svg>
+      <span>@just_mela</span>
+    </a>
+    <button class="ibtn" id="btnInstall" hidden aria-label="install">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6.4" y="2.4" width="11.2" height="19.2" rx="2.6"/><path d="M12 7v6.2"/><path d="m9.2 10.4 2.8 2.8 2.8-2.8"/></svg>
+      <span data-i18n="install">تثبيت</span>
+    </button>
+    <button class="iconbtn" id="btnTheme" aria-label="theme">
+      <svg class="sun" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg>
+      <svg class="moon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/></svg>
+    </button>
+    <button class="iconbtn" id="btnLang" aria-label="language">EN</button>
+  </div>
+</header>
+
+<div class="wrap">
+  <!-- ============ landing ============ -->
+  <section class="landing">
+    <div class="hero">
+      <span class="kicker" data-i18n="kicker">مزاج فيلم لصورك · داخل المتصفح</span>
+      <div><span class="collab">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="5.5" r="2.2"/><circle cx="18" cy="5.5" r="2.2"/><circle cx="12" cy="18.5" r="2.2"/><path d="M6 7.7v2.3a3.5 3.5 0 0 0 3.5 3.5h5A3.5 3.5 0 0 0 18 10V7.7"/><path d="M12 13.5v2.8"/></svg>
+        <span class="pfx" data-i18n="footCollab">بالتعاون مع</span>
+        <b>Matt Greenberg</b><span class="sep">·</span><span>fujilab</span>
+      </span></div>
+      <h1><span data-i18n="h1a">صورك، بمزاج</span> <em data-i18n="h1b">الفيلم</em></h1>
+      <p class="lede" data-i18n="lede">٤٧ مزاج فيلم، إعداد يدوي كامل، مقارنة قبل/بعد بالسحب، وتصدير بالحجم الكامل. صورتك ما تطلع من جهازك.</p>
+      <div class="drop" id="dropZone">
+        <div class="ic">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="2"/><path d="m4 18 5.5-5 4 3.5L17 13l3 3.5"/>
+          </svg>
+        </div>
+        <b data-i18n="dropTitle">اسحب صورة هنا</b>
+        <i>JPG · PNG · WEBP · CR3 · NEF · ARW · DNG</i>
+        <div class="cta">
+          <button class="btn gold" id="btnPick">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 16V4m0 0L7.5 8.5M12 4l4.5 4.5"/><path d="M4 15v3.5A2.5 2.5 0 0 0 6.5 21h11a2.5 2.5 0 0 0 2.5-2.5V15"/></svg>
+            <span data-i18n="pick">اختر صورة</span>
+          </button>
+          <button class="btn" id="btnCam">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 8h3l1.5-2h7L17 8h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1Z"/><circle cx="12" cy="13" r="3.4"/></svg>
+            <span data-i18n="camera">الكاميرا</span>
+          </button>
+          <button class="btn" id="btnLiveCam">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="m15 10 5-3v10l-5-3"/><rect x="3" y="6" width="12" height="12" rx="2.5"/></svg>
+            <span data-i18n="liveCam">كاميرا مباشرة</span>
+          </button>
+          <button class="btn" id="btnBatch">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="3" y="3" width="12" height="12" rx="2.5"/><path d="M9 21h9a3 3 0 0 0 3-3V9"/></svg>
+            <span data-i18n="batch">دفعة صور</span>
+          </button>
+        </div>
+      </div>
+      <div class="strip-preview" id="stripPreview" aria-hidden="true"></div>
+      <div class="feats">
+        <div class="feat"><b data-i18n="f1t">٤٧ مزاج فيلم</b><span data-i18n="f1s">كل مزاج ببطاقة مستقلة، بمعاينة حقيقية لصورتك ومصدره مكتوب</span></div>
+        <div class="feat"><b data-i18n="f2t">تحكم بسيط</b><span data-i18n="f2s">شريط واحد لكل إعداد — بلا قوائم متداخلة</span></div>
+        <div class="feat"><b data-i18n="f3t">قبل / بعد</b><span data-i18n="f3s">اسحب الفاصل على الصورة، أو اضغط مطوّلاً لترى الأصل</span></div>
+        <div class="feat"><b data-i18n="f4t">تصدير كامل</b><span data-i18n="f4s">بالحجم الكامل افتراضياً مع تقدير الحجم، ومقاس إنستقرام ١٠٨٠×١٣٥٠</span></div>
+      </div>
+      <p class="credit">
+        <span data-i18n="collab">هذا العمل تم بالتعاون مع</span>
+        <b style="color:var(--ink);font-weight:600">Matt Greenberg</b>
+        <span data-i18n="collab2">— صاحب fujilab، ومصدر الفلاتر والأساس الذي بُني عليه الاستوديو.</span><br>
+        <a href="https://instagram.com/just_mela" target="_blank" rel="noopener">@just_mela</a>
+      </p>
+    </div>
+  </section>
+
+  <!-- ============ editor ============ -->
+  <section id="app">
+    <div class="stage-card">
+      <div class="stage" id="stage">
+        <canvas id="gl" hidden></canvas>
+        <div class="stage-badge" id="stageBadge"><b id="badgeLook">—</b></div>
+        <div class="rawbadge" id="rawBadge" hidden></div>
+        <div class="splitline" id="splitLine"><div class="splith">◀ ▶</div></div>
+      </div>
+      <div class="toolbar">
+        <button class="tbtn" id="btnCmp" aria-pressed="false">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 3v18"/><path d="M7 8 3 12l4 4M17 8l4 4-4 4"/></svg>
+          <span data-i18n="cmp">قبل / بعد</span>
+        </button>
+        <button class="tbtn" id="btnHold">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12Z"/><circle cx="12" cy="12" r="2.8"/></svg>
+          <span data-i18n="hold">الأصل</span>
+        </button>
+        <button class="tbtn" id="btnReset" data-i18n="reset">إعادة ضبط</button>
+        <span class="spacer"></span>
+        <button class="tbtn" id="btnNew" data-i18n="newPhoto">صورة جديدة</button>
+        <button class="tbtn gold" id="btnExport" data-i18n="export">تصدير</button>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="phead">
+        <h2 data-i18n="looksTitle">المزاجات</h2>
+        <span class="sub" id="lookCount">٤٧</span>
+        <span class="spacer"></span>
+        <button class="tbtn" id="btnBatch2" style="min-height:34px;padding:0 12px;font-size:12px" data-i18n="batchShort">دفعة</button>
+        <button class="tbtn" id="btnLut" style="min-height:34px;padding:0 12px;font-size:12px" data-i18n="lutImport">استيراد LUT</button>
+        <button class="tbtn" id="btnFav" style="min-height:34px;padding:0 12px;font-size:12px">★ <span data-i18n="favs">المفضلة</span></button>
+      </div>
+      <label class="search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg>
+        <input id="lookSearch" type="search" autocomplete="off" placeholder="دوّر على مزاج">
+      </label>
+      <div class="chiprow" id="cats"></div>
+      <div class="lookgrid" id="looks"></div>
+      <div class="fjhead"><span class="fjdot"></span><span class="fjname">Fujilab</span><span class="fjwho" data-i18n="fujiWho">Matthew Greenberg · ١٥ ملف LUT</span></div>
+      <div class="lookgrid" id="looksFuji"></div>
+      <p class="fjnote" data-i18n="fujiNote">هذي الـ١٥ ملف LUT مال Matt Greenberg (fujilab)، مستخدمة بإذنه. الباقي محاكاة من عندنا.</p>
+      <div class="prov" id="prov"></div>
+    </div>
+
+    <div class="panel">
+      <div class="phead">
+        <h2 data-i18n="tuneTitle">التحكم</h2>
+        <span class="sub" data-i18n="tuneSub">شريط لكل إعداد</span>
+        <span class="spacer"></span>
+        <button class="tbtn" id="btnShare" style="min-height:34px;padding:0 12px;font-size:12px" data-i18n="share">نسخ رابط الوصفة</button>
+      </div>
+      <div class="curvewrap" id="curvewrap"></div>
+      <div class="cropbar" id="cropbar"></div>
+      <div class="sliders" id="sliders"></div>
+    </div>
+
+    <p class="footer">
+      <span data-i18n="footCollab">بالتعاون مع</span>
+      <span>Matt Greenberg · fujilab</span>
+      · <a href="https://instagram.com/just_mela" target="_blank" rel="noopener">@just_mela</a>
+      · <a href="#" id="btnAbout" data-i18n="about">حول التطبيق</a>
+      <br><span class="tm" data-i18n="disclaimer"></span>
+    </p>
+  </section>
+</div>
+
+<input type="file" id="filePick" accept="image/*,.cr3,.CR3,.nef,.NEF,.arw,.ARW,.dng,.DNG,.raf,.RAF,.rw2,.RW2" hidden>
+<input type="file" id="fileCam" accept="image/*" capture="environment" hidden>
+<input type="file" id="batchInput" accept="image/*" multiple hidden>
+<input type="file" id="lutInput" accept=".cube,.CUBE,.3dl,.3DL" hidden>
+
+<div class="modal" id="expModal" hidden>
+  <div class="mcard">
+    <h2 data-i18n="expTitle">تصدير</h2>
+    <div class="mrow">
+      <div class="mlab"><span data-i18n="preset">المقاس</span></div>
+      <div class="seg" id="presetSeg">
+        <button data-preset="full" class="on" data-i18n="pFull">كامل</button>
+        <button data-preset="ig" data-i18n="pIG">إنستقرام ٤:٥</button>
+        <button data-preset="story" data-i18n="pStory">ستوري ٩:١٦</button>
+        <button data-preset="square" data-i18n="pSquare">مربع</button>
+      </div>
+    </div>
+    <div class="mrow">
+      <div class="mlab"><span data-i18n="format">الصيغة</span></div>
+      <div class="seg" id="fmtSeg">
+        <button data-fmt="jpeg" class="on">JPEG</button>
+        <button data-fmt="png">PNG</button>
+      </div>
+    </div>
+    <div class="mrow" id="qWrap">
+      <div class="mlab"><span data-i18n="quality">الجودة</span><var id="qVal">92%</var></div>
+      <input type="range" id="qRange" min="60" max="100" step="1" value="92">
+    </div>
+    <div class="kv"><span data-i18n="dims">مقاس الملف</span><var id="dimOut">—</var></div>
+    <div class="kv"><span data-i18n="est">الحجم التقريبي</span><var id="estOut">—</var></div>
+    <p class="note" id="cropNote" hidden data-i18n="cropNote">نقص خفيف من الأطراف ليطابق النسبة.</p>
+    <p class="note" id="capNote" hidden></p>
+    <div class="bar" id="expBar" hidden><i id="barFill"></i></div>
+    <div class="mfoot">
+      <button class="cancel" id="expCancel" data-i18n="cancel">إلغاء</button>
+      <button class="go" id="expGo" data-i18n="download">تنزيل</button>
+    </div>
+  </div>
+</div>
+
+<div class="fbcard" id="fbCard" hidden>
+  <button class="fbx" id="fbClose" aria-label="close">✕</button>
+  <b data-i18n="fbTitle">شنو رأيك؟</b>
+  <span data-i18n="fbHint">اكتب ملاحظتك — تفيدنا نطوّر الاستوديو.</span>
+  <textarea id="fbText" placeholder="رأيك…"></textarea>
+  <div class="fbnote" id="fbNote" hidden></div>
+  <button class="send" id="fbSend" data-i18n="fbSend">إرسال</button>
+</div>
+
+<div class="modal" id="installModal" hidden>
+  <div class="mcard">
+    <h2 data-i18n="installTitle">ثبّت استوديو الأفلام</h2>
+    <div class="srchead" id="installBody"></div>
+    <p class="tm" style="text-align:center"><a href="#" id="installNever" data-i18n="installNever" style="color:var(--dim2)">لا تعرضها مرة ثانية</a></p>
+    <div class="mfoot"><button class="cancel" id="installNo" data-i18n="installNo">مو هسه</button><button class="go" id="installGo" data-i18n="installBtn">تثبيت</button></div>
+  </div>
+</div>
+
+<div class="modal" id="aboutModal" hidden>
+  <div class="mcard">
+    <h2 data-i18n="aboutTitle">حول الاستوديو والمصادر</h2>
+    <div class="srchead" id="aboutHead"></div>
+    <div id="srcBody"></div>
+    <div class="mfoot"><button class="cancel" id="aboutClose" data-i18n="close">إغلاق</button></div>
+  </div>
+</div>
+
+
+<div class="modal" id="camModal" hidden>
+  <div class="mcard wide">
+    <h2 data-i18n="camTitle">كاميرا مباشرة</h2>
+    <div class="camstage"><canvas id="camCanvas"></canvas><span class="camhint" id="camHint"></span></div>
+    <div class="chiprow" id="camLooks"></div>
+    <div class="mfoot">
+      <button class="cancel" id="camClose" data-i18n="close">إغلاق</button>
+      <button class="go" id="camShot" data-i18n="shoot">التقاط</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="batchModal" hidden>
+  <div class="mcard mcard-wide">
+    <div id="batchStep1">
+      <h2 data-i18n="batchTitle">دفعة صور</h2>
+      <p class="note" data-i18n="batchNote">تختار صور، بعدها تختار المزاج وتشوفه على صورتك، وبعدها تنزلهن بملف واحد.</p>
+      <div class="mrow">
+        <button class="btn" id="batchPick" style="width:100%;justify-content:center" data-i18n="batchChoose">اختر الصور</button>
+        <div class="kv"><span data-i18n="batchCount">عدد الصور</span><var id="batchCount">0</var></div>
+      </div>
+      <div class="mrow">
+        <div class="mlab"><span data-i18n="preset">المقاس</span></div>
+        <div class="seg" id="batchSeg">
+          <button data-size="full" class="on" data-i18n="pFull">كامل</button>
+          <button data-size="ig" data-i18n="pIG">إنستقرام ٤:٥</button>
+        </div>
+      </div>
+      <div class="mfoot">
+        <button class="cancel" id="batchClose" data-i18n="cancel">إلغاء</button>
+        <button class="go" id="batchNext" disabled data-i18n="batchNext">متابعة</button>
+      </div>
+    </div>
+    <div id="batchStep2" hidden>
+      <h2 data-i18n="batchPickLook">اختر المزاج</h2>
+      <p class="note" data-i18n="batchPickNote">المعاينة على أول صورة اخترتها. نفس المزاج ينطبق على كل الصور.</p>
+      <canvas id="batchPrev" class="batchprev"></canvas>
+      <div class="lookgrid" id="batchLooks"></div>
+      <div class="mrow">
+        <div class="mlab"><span data-i18n="batchHow">طريقة التنزيل</span></div>
+        <div class="seg" id="batchOutSeg">
+          <button data-out="files" class="on" data-i18n="batchFiles">صور منفصلة</button>
+          <button data-out="zip" data-i18n="batchZip">ملف ZIP</button>
+        </div>
+      </div>
+      <p class="note" id="batchMultiNote" hidden data-i18n="batchMultiNote">المتصفح راح يسألك إذا تسمح بتنزيل أكثر من ملف — اضغط سماح، وبعدها ينزّل الكل.</p>
+      <div class="bar" id="batchBar" hidden><i id="batchFill"></i></div>
+      <p class="note" id="batchStatus" hidden></p>
+      <div class="mfoot">
+        <button class="cancel" id="batchBack" data-i18n="batchBack">رجوع</button>
+        <button class="go" id="batchGo" data-i18n="batchDownload">تنزيل</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="lookModal" hidden>
+  <div class="mcard wide">
+    <h2 id="lpName">—</h2>
+    <div class="camstage"><canvas id="lpCanvas"></canvas><div class="splitline" id="lpSplit"><div class="splith">◀ ▶</div></div></div>
+    <p class="note" id="lpSrc"></p>
+    <div class="mfoot">
+      <button class="cancel" id="lpClose" data-i18n="close">إغلاق</button>
+      <button class="go" id="lpUse" data-i18n="useLook">استخدم هذا المزاج</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+<script>
+/* ============================================================
+   Film Studio — a browser photo studio with film moods.
+   Built in collaboration with Matt Greenberg (fujilab), whose
+   public code and approach were the starting point. Every look
+   below is generated in this page from code: no third-party LUT
+   files, no film-company affiliation. The inspiration line on
+   each card names the kind of film behaviour it models.
+   ============================================================ */
+const CATS=[
+  {k:"portrait",ar:"بورتريه",en:"Portrait"},
+  {k:"slide",ar:"سلايد",en:"Slide"},
+  {k:"classic",ar:"كلاسيك",en:"Classic"},
+  {k:"cine",ar:"سينما",en:"Cinema"},
+  {k:"street",ar:"شارع",en:"Street"},
+  {k:"bw",ar:"أبيض وأسود",en:"Mono"},
+  {k:"vintage",ar:"فينتاج",en:"Vintage"}
+];
+const LOOKS=[
+ {id:"none",cat:"",ar:"أصلي",en:"Original",sw:"#8a8a8a",g:0,p:null,ins:["الصورة كما هي","The photo untouched"]},
+ {id:"portra",nm:"Kodak Portra 400",cat:"portrait",ar:"بورتريه دافئ",en:"Warm Portrait",sw:"#d8a37f",g:25,ins:["بورتريه ملوّن ٤٠٠ ISO","400-speed colour portrait film"],p:{contrast:.94,temp:.2,sat:.97,lift:.025,highTint:[.03,.02,0],gamma:.99}},
+ {id:"portra160",nm:"Kodak Portra 160",cat:"portrait",ar:"بورتريه ناعم",en:"Soft Portrait",sw:"#e6c3ab",g:14,ins:["بورتريه ملوّن ١٦٠ ISO","160-speed portrait film"],p:{contrast:.84,temp:.32,sat:.92,lift:.06,highTint:[.042,.026,.02],gamma:1.06}},
+ {id:"gold",nm:"Kodak Gold 200",cat:"portrait",ar:"صيف ذهبي",en:"Golden Summer",sw:"#e3b25c",g:30,ins:["فيلم شعبي ٢٠٠ ISO","consumer 200-speed colour film"],p:{contrast:1.02,temp:.38,sat:1.06,highTint:[.06,.04,-.01],lift:.01}},
+ {id:"ultramax",nm:"Kodak UltraMax 400",cat:"portrait",ar:"حياة حيوية",en:"Vivid Life",sw:"#cf7a4a",g:36,ins:["فيلم شعبي ٤٠٠ ISO","consumer 400-speed film"],p:{contrast:1.02,temp:.12,sat:1.26,tint:-.08,shadowTint:[-.018,.006,.026],highTint:[.026,.008,.01]}},
+ {id:"colorplus",nm:"Kodak ColorPlus 200",cat:"portrait",ar:"صيف باهت",en:"Faded Summer",sw:"#c9ad78",g:40,ins:["فيلم شعبي رخيص","budget consumer colour film"],p:{contrast:.88,temp:.42,sat:.8,lift:.07,highTint:[.065,.05,-.02],gamma:1.07,shadowTint:[-.018,.024,.002]}},
+ {id:"ektar",nm:"Kodak Ektar 100",cat:"portrait",ar:"ألوان صافية",en:"Clean Color",sw:"#d9584a",g:12,ins:["فيلم ١٠٠ ISO عالي التشبع","saturated 100-speed colour film"],p:{contrast:1.12,sat:1.22,temp:.05,shadowTint:[-.01,0,.03]}},
+ {id:"proimage",nm:"Kodak Pro Image 100",cat:"portrait",ar:"بشرة طبيعية",en:"Natural Skin",sw:"#e0bda1",g:16,ins:["فيلم بورتريه للاستوديو","studio portrait film"],p:{contrast:1.05,temp:.18,sat:1.1,gamma:.92,highTint:[.022,.016,.002],satHi:.5}},
+ {id:"portra800",nm:"Kodak Portra 800",cat:"portrait",ar:"ليل دافئ",en:"Warm Night",sw:"#c98d6b",g:55,ins:["فيلم بورتريه ٨٠٠ ISO","800-speed portrait film"],p:{contrast:.96,temp:.3,sat:1,lift:.045}},
+ {id:"kodachrome",nm:"Kodak Kodachrome 64",cat:"classic",ar:"أحمر عميق",en:"Deep Red",sw:"#b23a2e",g:18,ins:["سلايد كلاسيكي ٦٤ ISO","classic 64-speed slide film"],p:{contrast:1.24,sat:1.12,shadowTint:[-.02,0,.02],gamma:.97}},
+ {id:"kodachrome200",nm:"Kodak Kodachrome 200",cat:"classic",ar:"أحمر ناعم",en:"Soft Red",sw:"#b8583c",g:42,ins:["سلايد كلاسيكي ٢٠٠ ISO","200-speed classic slide"],p:{contrast:1.12,sat:1.1,temp:.2,shadowTint:[-.014,0,.02],highTint:[.042,.004,-.006],lift:.02,gamma:.99}},
+ {id:"vision250d",nm:"Kodak Vision3 250D",cat:"cine",ar:"نهار سينمائي",en:"Cine Daylight",sw:"#7f9a9e",g:22,ins:["نيجاتيف سينمائي للنهار","daylight motion-picture negative"],p:{contrast:1.0,temp:-.2,sat:.94,lift:.022,shadowTint:[-.034,.004,.04],highTint:[.002,.012,.018],satHi:.2}},
+ {id:"print2383",nm:"Kodak 2383 Print",cat:"cine",ar:"طبع سينما",en:"Film Print",sw:"#a8672f",g:20,ins:["طبع سينمائي ورقّي","motion-picture print stock"],p:{contrast:1.26,sat:1.06,lift:.004,bp:.02,highTint:[.055,.02,-.014],shadowTint:[-.016,-.006,.01],gamma:.95,satHi:.15}},
+ {id:"ekta64t",nm:"Kodak Ektachrome 64T",cat:"slide",ar:"سلايد بارد",en:"Cool Slide",sw:"#4f7aa8",g:12,ins:["سلايد تنجستن ٦٤ ISO","tungsten-balanced 64-speed slide"],p:{contrast:1.2,sat:1.14,temp:-.46,shadowTint:[-.022,0,.055],highTint:[0,.012,.032],gamma:.985}},
+ {id:"provia",nm:"Fujifilm Provia 100F",cat:"slide",ar:"معياري",en:"Standard",sw:"#7f9fb5",g:12,ins:["سلايد معياري ١٠٠ ISO","standard 100-speed slide film"],p:{contrast:1.07,sat:1.09}},
+ {id:"velvia",nm:"Fujifilm Velvia 50",cat:"slide",ar:"ألوان قوية",en:"Vivid",sw:"#2f7f5f",g:12,ins:["سلايد طبيعة عالي التشبع","saturated landscape slide film"],p:{contrast:1.18,sat:1.34,shadowTint:[-.02,0,.04],highTint:[.02,0,.02]}},
+ {id:"astia",nm:"Fujifilm Astia 100F",cat:"slide",ar:"بشرة ناعمة",en:"Soft Skin",sw:"#e8b9a8",g:12,ins:["سلايد بورتريه ناعم","soft portrait slide film"],p:{contrast:.92,sat:1.03,temp:.06}},
+ {id:"reala",nm:"Fujifilm Reala 100",cat:"classic",ar:"بشرة باردة",en:"Cool Skin",sw:"#bcc9c6",g:15,ins:["نيجاتيف ١٠٠ ISO محايد","neutral 100-speed negative"],p:{contrast:1.11,sat:1.06,temp:-.06,shadowTint:[-.02,.008,.026],highTint:[.006,.01,.012],gamma:.975,satHi:.1}},
+ {id:"proneghi",nm:"Fujifilm Pro Neg Hi",cat:"classic",ar:"بورتريه حاد",en:"Crisp Portrait",sw:"#c99a86",g:18,ins:["نيجاتيف بورتريه تباين عالي","high-contrast portrait negative"],p:{contrast:1.16,sat:.9,temp:.18,highTint:[.026,.012,0],satHi:.3,gamma:.975}},
+ {id:"chrome",nm:"Fujifilm Classic Chrome",cat:"classic",ar:"هادئ",en:"Muted",sw:"#7d8a86",g:18,ins:["نيجاتيف ألوان هادئة","muted-colour negative"],p:{contrast:1.09,sat:.76,shadowTint:[-.02,.02,.04],highTint:[.01,.01,-.01]}},
+ {id:"classicneg",nm:"Fujifilm Classic Negative",cat:"classic",ar:"ألوان الخريف",en:"Autumn Colors",sw:"#8f7d45",g:24,ins:["نيجاتيف حديث بظلال زيتونية","modern negative with olive shadows"],p:{contrast:1.08,sat:.86,temp:.2,shadowTint:[-.024,.05,.002],highTint:[.024,.006,-.014],gamma:.985,hue:-7}},
+ {id:"superia1600",nm:"Fujifilm Superia 1600",cat:"street",ar:"ليل حبيبات",en:"Grainy Night",sw:"#63705c",g:62,ins:["نيجاتيف سريع ١٦٠٠ ISO","1600-speed fast negative"],p:{contrast:1.03,sat:.84,temp:-.02,shadowTint:[-.008,.036,.014],lift:.055,gamma:1.05}},
+ {id:"acros",nm:"Fujifilm Acros 100",cat:"bw",ar:"أسود عميق",en:"Deep Mono",sw:"#f2f2f2",g:22,ins:["أبيض وأسود ناعم التدرج","fine-grain mono with smooth roll-off"],p:{mono:1,contrast:1.3,gamma:.96}},
+ {id:"teal",nm:"CineStill 800T",cat:"cine",ar:"سينمائي أزرق",en:"Cinematic Teal",sw:"#2e6f73",g:30,ins:["نيجاتيف سينمائي بإضاءة تنجستن","tungsten cinema negative"],p:{contrast:1.12,sat:.92,shadowTint:[-.03,.02,.06],highTint:[.05,.02,-.01],lift:.03}},
+ {id:"eterna",nm:"Fujifilm Eterna",cat:"cine",ar:"سينما هادئة",en:"Cinema Flat",sw:"#6f7b78",g:22,ins:["سجل سينمائي مسطّح","flat cinema log look"],p:{contrast:.87,sat:.82,lift:.05,gamma:1.02}},
+ {id:"bleach",nm:"Bleach Bypass",cat:"cine",ar:"تباين عالي",en:"Bleach Bypass",sw:"#9aa0a6",g:20,ins:["تجاوز التبييض","bleach-bypass print"],p:{contrast:1.32,sat:.45,gamma:1.05}},
+ {id:"nightday",nm:"Day for Night",cat:"cine",ar:"نهار كليل",en:"Night for Day",sw:"#33465e",g:40,ins:["تصوير ليلي نهاري","day-for-night photography"],p:{contrast:1.2,sat:.72,temp:-.6,shadowTint:[-.02,0,.07],lift:.02}},
+ {id:"matrixgreen",nm:"Green Print",cat:"cine",ar:"أخضر سينمائي",en:"Cinematic Green",sw:"#5a7a45",g:26,ins:["طبع سينمائي مخضرّ","green-tinted motion-picture print"],p:{contrast:1.19,sat:.7,hue:-9,shadowTint:[-.028,.045,-.004],highTint:[-.012,.02,.004],gamma:1.02}},
+ {id:"ambercine",nm:"Tungsten Daylight",cat:"cine",ar:"عسل سينمائي",en:"Cinematic Amber",sw:"#b4743a",g:24,ins:["فيلم تنجستن بالنهار","tungsten film shot in daylight"],p:{contrast:1.14,sat:1.0,temp:.44,highTint:[.07,.034,-.03],shadowTint:[.004,0,.008],lift:.012}},
+ {id:"fincher",nm:"Cold Cinema",cat:"cine",ar:"سينما باردة",en:"Cold Cinema",sw:"#5b6670",g:28,ins:["تدرّج سينمائي منزوع اللون","desaturated digital cinema grade"],p:{contrast:1.3,sat:.4,temp:-.16,shadowTint:[-.026,.006,.02],lift:.004,gamma:.94}},
+ {id:"dream",nm:"Pastel Dream",cat:"cine",ar:"حلم",en:"Dream",sw:"#c9b6c4",g:30,ins:["سينما باستيل ناعمة","soft-focus pastel cinema"],p:{contrast:.84,sat:.86,temp:.06,lift:.11,highTint:[.04,.008,.05],gamma:1.05,satHi:.3,hue:4}},
+ {id:"slide",nm:"Kodak Ektachrome E100",cat:"slide",ar:"سلايد كلاسيكي",en:"Classic Slide",sw:"#4f7fa8",g:12,ins:["سلايد ١٠٠ ISO نظيف","clean 100-speed slide"],p:{contrast:1.15,sat:1.13,temp:-.12}},
+ {id:"slidewarm",nm:"Agfa CT Precisa 100",cat:"slide",ar:"سلايد دافئ",en:"Warm Slide",sw:"#d0a06a",g:14,ins:["سلايد دافئ عالي التشبع","warm saturated slide"],p:{contrast:1.13,sat:1.16,temp:.22}},
+ {id:"slidefade",nm:"Expired Slide",cat:"slide",ar:"سلايد باهت",en:"Faded Slide",sw:"#b7a98c",g:18,ins:["سلايد منتهي الصلاحية","expired slide film"],p:{contrast:1.04,sat:.82,lift:.085,temp:.1,highTint:[.03,.02,0]}},
+ {id:"streetpunch",nm:"Fujifilm Superia X-Tra 400",cat:"street",ar:"شارع حاد",en:"Street Punch",sw:"#6d7f4a",g:42,ins:["نيجاتيف شارع ٤٠٠ ISO","400-speed street negative"],p:{contrast:1.26,sat:1.04,temp:-.1,shadowTint:[-.01,0,.02]}},
+ {id:"streetmuted",nm:"Fujifilm Pro 400H",cat:"street",ar:"شارع هادئ",en:"Street Muted",sw:"#8a8d84",g:26,ins:["نيجاتيف بورتريه مسطّح","flat portrait negative"],p:{contrast:1.1,sat:.84,temp:.05,lift:.02}},
+ {id:"streetcold",nm:"Overcast City",cat:"street",ar:"شارع بارد",en:"Cold Street",sw:"#63768a",g:30,ins:["نهار غائم بارد","cool overcast daylight"],p:{contrast:1.14,sat:.84,temp:-.16,shadowTint:[-.018,.006,.03],lift:.028,gamma:1.0}},
+ {id:"streetgold",nm:"Golden Hour",cat:"street",ar:"شارع ذهبي",en:"Golden Street",sw:"#c08a4e",g:34,ins:["ضوء عصر ذهبي","late-afternoon golden light"],p:{contrast:1.2,sat:.98,temp:.3,highTint:[.05,.03,-.012],shadowTint:[-.026,.004,.038],gamma:.975}},
+ {id:"streetnight",nm:"Neon Night",cat:"street",ar:"شارع ليلي",en:"Street Night",sw:"#4a3550",g:48,ins:["ليل نيون","neon night street"],p:{contrast:1.22,sat:.95,temp:-.35,shadowTint:[-.04,0,.06],highTint:[.04,0,.03]}},
+ {id:"vista",nm:"Agfa Vista 200",cat:"vintage",ar:"ألوان مرحة",en:"Playful Color",sw:"#c2683f",g:30,ins:["نيجاتيف شعبي أرجواني","magenta-leaning consumer negative"],p:{contrast:1.08,sat:1.14,temp:.16,tint:.16,shadowTint:[.026,-.018,.044],highTint:[.034,-.006,.012],gamma:1.0}},
+ {id:"ultra",nm:"Agfa Ultra 100",cat:"vintage",ar:"ألوان صارخة",en:"Loud Color",sw:"#3f7f4a",g:20,ins:["نيجاتيف تشبّع شديد","ultra-saturated negative"],p:{contrast:1.16,sat:1.48,temp:-.08,hue:5,shadowTint:[-.024,.042,.012],highTint:[.02,.024,-.016],gamma:.985}},
+ {id:"seventies",nm:"1970s Colour",cat:"vintage",ar:"سبعينات",en:"Seventies",sw:"#b39452",g:30,ins:["فيلم مستهلك من السبعينات","1970s consumer colour film"],p:{lift:.12,sat:.72,temp:.32,highTint:[.05,.04,0],gamma:1.02}},
+ {id:"eighties",nm:"1980s Colour",cat:"vintage",ar:"ثمانينات",en:"Eighties",sw:"#9c6f8a",g:34,ins:["فيلم مستهلك من الثمانينات","1980s consumer colour film"],p:{contrast:1.14,sat:1.06,temp:-.24,shadowTint:[-.04,.002,.062],highTint:[.055,-.012,.04],lift:.035}},
+ {id:"faded",nm:"Expired Film",cat:"vintage",ar:"بهتان",en:"Faded",sw:"#a9a49a",g:24,ins:["فيلم منتهي الصلاحية","expired consumer film"],p:{lift:.14,sat:.62,contrast:.9,temp:.1}},
+ {id:"instant",nm:"Polaroid Instant",cat:"vintage",ar:"فوري",en:"Instant",sw:"#c9ad84",g:26,ins:["فيلم فوري مطبوع","instant print film"],p:{contrast:.94,sat:.86,temp:.3,lift:.1,highTint:[.03,.028,.014],shadowTint:[-.024,.014,.026],gamma:1.03}},
+ {id:"sepia",nm:"Darkroom Sepia",cat:"vintage",ar:"سيبيا",en:"Sepia",sw:"#a9763f",g:30,ins:["تحميض سيبيا","darkroom sepia toning"],p:{mono:1,contrast:1.02,lift:.05,gamma:1.02,tone:[1.06,.96,.78]}},
+ {id:"monohard",nm:"Kodak Tri-X 400",cat:"bw",ar:"أبيض وأسود حاد",en:"Mono Hard",sw:"#efefef",g:45,ins:["أبيض وأسود ٤٠٠ ISO حبيبي","grainy 400-speed black and white"],p:{mono:1,contrast:1.45,gamma:.95}},
+ {id:"monosoft",nm:"Ilford Delta 100",cat:"bw",ar:"أبيض وأسود ناعم",en:"Mono Soft",sw:"#c9c9c9",g:18,ins:["أبيض وأسود ١٠٠ ISO ناعم","smooth 100-speed black and white"],p:{mono:1,contrast:.9,lift:.05}}
+];
+/* ---- Fujilab: Matt Greenberg's own .3dl LUT files, used with his permission ---- */
+const FUJI=[
+ {id:"fj-provia",f:"Fuji XTrans III - Provia.3dl",ar:"بروفيا",en:"Provia",sw:"#7fa9c9"},
+ {id:"fj-velvia",f:"Fuji XTrans III - Velvia.3dl",ar:"فيلفيا",en:"Velvia",sw:"#c94f6b"},
+ {id:"fj-astia",f:"Fuji XTrans III - Astia.3dl",ar:"أستيا",en:"Astia",sw:"#d9a2a2"},
+ {id:"fj-classicchrome",f:"Fuji XTrans III - Classic Chrome.3dl",ar:"كلاسيك كروم",en:"Classic Chrome",sw:"#9a8f7d"},
+ {id:"fj-proneghi",f:"Fuji XTrans III - Pro Neg Hi.3dl",ar:"برو نيج هاي",en:"Pro Neg Hi",sw:"#b5a08a"},
+ {id:"fj-pronegstd",f:"Fuji XTrans III - Pro Neg Std.3dl",ar:"برو نيج ستاندرد",en:"Pro Neg Std",sw:"#b9b2a6"},
+ {id:"fj-acros",f:"Fuji XTrans III - Acros.3dl",ar:"أكروس",en:"Acros",sw:"#9c9c9c"},
+ {id:"fj-acros-g",f:"Fuji XTrans III - Acros+G.3dl",ar:"أكروس + أخضر",en:"Acros+G",sw:"#8f9a8f"},
+ {id:"fj-acros-r",f:"Fuji XTrans III - Acros+R.3dl",ar:"أكروس + أحمر",en:"Acros+R",sw:"#a08f8f"},
+ {id:"fj-acros-ye",f:"Fuji XTrans III - Acros+Ye.3dl",ar:"أكروس + أصفر",en:"Acros+Ye",sw:"#a3a08f"},
+ {id:"fj-mono",f:"Fuji XTrans III - Mono.3dl",ar:"مونو",en:"Mono",sw:"#9c9c9c"},
+ {id:"fj-mono-g",f:"Fuji XTrans III - Mono+G.3dl",ar:"مونو + أخضر",en:"Mono+G",sw:"#8f9a8f"},
+ {id:"fj-mono-r",f:"Fuji XTrans III - Mono+R.3dl",ar:"مونو + أحمر",en:"Mono+R",sw:"#a08f8f"},
+ {id:"fj-mono-ye",f:"Fuji XTrans III - Mono+Ye.3dl",ar:"مونو + أصفر",en:"Mono+Ye",sw:"#a3a08f"},
+ {id:"fj-sepia",f:"Fuji XTrans III - Sepia.3dl",ar:"سيبيا",en:"Sepia",sw:"#b08a63"}
+];
+FUJI.forEach(f=>{
+  LOOKS.push({id:f.id,cat:"fujilab",nm:f.en,ar:f.ar,en:f.en,sw:f.sw,g:0,p:null,lut:null,file:f.f,
+    ins:["ملف LUT من fujilab — Matthew Greenberg","LUT file from fujilab — Matthew Greenberg"]});
+});
+let fujiStarted=false;
+async function loadFuji(){
+  if(fujiStarted)return;fujiStarted=true;
+  await Promise.all(FUJI.map(async f=>{
+    const L=LOOKS.find(x=>x.id===f.id);if(!L)return;
+    try{
+      const res=await fetch("luts/"+encodeURIComponent(f.f));
+      if(!res.ok)return;
+      const src=parse3dl(await res.text());
+      if(!src)return;
+      const data=resampleLUT(src);
+      L.lut=data;lutCache.set(L.id,data);
+    }catch(e){}
+  }));
+  renderFuji();
+  if(thumbBmp){try{await buildThumbs();}catch(e){}}
+  if(renderer)renderer.setLUT(lutFor(look));
+}
+
+
+/* ---------------- i18n ---------------- */
+const T={
+ ar:{
+  brand:"استوديو الأفلام",kicker:"مزاج فيلم لصورك · داخل المتصفح",h1a:"صورك، بمزاج",h1b:"الفيلم",
+  lede:"٤٧ مزاج فيلم، إعداد يدوي كامل، مقارنة قبل/بعد بالسحب، وتصدير بالحجم الكامل. صورتك ما تطلع من جهازك.",
+  dropTitle:"اسحب صورة هنا",pick:"اختر صورة",camera:"الكاميرا",
+  f1t:"٤٧ مزاج فيلم",f1s:"كل مزاج ببطاقة مستقلة، بمعاينة حقيقية لصورتك ومصدره مكتوب",
+  f2t:"تحكم بسيط",f2s:"شريط واحد لكل إعداد — بلا قوائم متداخلة",
+  f3t:"قبل / بعد",f3s:"اسحب الفاصل على الصورة، أو اضغط مطوّلاً لترى الأصل",
+  f4t:"تصدير كامل",f4s:"بالحجم الكامل افتراضياً مع تقدير الحجم، ومقاس إنستقرام ١٠٨٠×١٣٥٠",
+  collab:"هذا العمل تم بالتعاون مع",collab2:"— صاحب fujilab، وملفاته الـ١٥ مستخدمة بإذنه.",
+  cmp:"قبل / بعد",hold:"الأصل",reset:"إعادة ضبط",newPhoto:"صورة جديدة",export:"تصدير",
+  looksTitle:"المزاجات",favs:"المفضلة",tuneTitle:"التحكم",tuneSub:"شريط لكل إعداد",
+  share:"نسخ رابط الوصفة",footCollab:"بالتعاون مع",about:"حول التطبيق",
+  fujiWho:"Matthew Greenberg · ١٥ ملف LUT",fujiSrc:"ملف LUT · fujilab",
+  fujiNote:"هذي الـ١٥ ملف LUT مال Matt Greenberg (fujilab)، مستخدمة بإذنه. الباقي محاكاة من عندنا.",
+  install:"تثبيت",installTitle:"ثبّت استوديو الأفلام",installBtn:"تثبيت التطبيق",installNo:"مو هسه",installNever:"لا تعرضها مرة ثانية",
+  installAndroid:"اضغط «تثبيت التطبيق» تحت وراح يسألك المتصفح تأكيد. بعدها الأيقونة تصير على شاشتك، وتفتح بملء الشاشة بدون شريط المتصفح.",
+  installIOS:"من سفاري: اضغط زر المشاركة (المربع الي بيه سهم) تحت، انزل بالقائمة واختار «إضافة إلى الشاشة الرئيسية»، وبعدها «إضافة».",
+  installDesktop:"من كروم أو إيدج: أيقونة التثبيت بجنب شريط العنوان، أو من القائمة اختار «تثبيت التطبيق».",
+  rawPrev:"معاينة الكاميرا · ملف RAW",lutImport:"استيراد LUT",lutAdded:"أضفنا الـLUT",lutBad:"ما قدرنا نقرأ ملف الـLUT",
+  cropTitle:"قص وتدوير",angle:"الزاوية",zoom:"التكبير",offX:"إزاحة أفقية",offY:"إزاحة رأسية",
+  curveTitle:"منحنى الألوان",curveReset:"إعادة ضبط",curveOn:"مفعّل",curveOff:"مغلق",
+  batchHow:"طريقة التنزيل",batchFiles:"صور منفصلة",batchZip:"ملف ZIP",
+  batchMultiNote:"المتصفح راح يسألك إذا تسمح بتنزيل أكثر من ملف — اضغط سماح، وبعدها ينزّل الكل.",
+  batchNext:"متابعة",batchBack:"رجوع",batchPickLook:"اختر المزاج",batchDownload:"تنزيل",
+  batchPickNote:"المعاينة على أول صورة اخترتها. نفس المزاج ينطبق على كل الصور.",
+  fbTitle:"شنو رأيك؟",fbHint:"اكتب ملاحظتك — تفيدنا نطوّر الاستوديو.",fbPh:"رأيك…",fbSend:"إرسال",
+  fbThanks:"شكراً على رأيك",fbCopied:"انسخنا كلامك ✓ — الصقه برسالة على إنستغرام",fbCopyFail:"ما قدرنا ننسخ — حدّد النص وانسخه بيدك",fbEmpty:"اكتب رأيك أول",fbOpening:"نفتح إنستغرام…",
+  expTitle:"تصدير",preset:"المقاس",pFull:"كامل",pIG:"إنستقرام ٤:٥",pStory:"ستوري ٩:١٦",pSquare:"مربع",
+  format:"الصيغة",quality:"الجودة",dims:"مقاس الملف",est:"الحجم التقريبي",
+  cropNote:"نقص خفيف من الأطراف ليطابق النسبة.",cancel:"إلغاء",download:"تنزيل",
+  aboutTitle:"حول الاستوديو والمصادر",close:"إغلاق",all:"الكل",orig:"أصلي",
+  disclaimer:"أسماء الأفلام المذكورة علامات تجارية لأصحابها. هذه محاكاة غير رسمية، وما أكو أي ارتباط أو رعاية من أي شركة أفلام.",
+  srcLine:"المصدر: {s} · إعداد أصلي داخل التطبيق",srcNone:"الصورة كما هي، بدون أي مزاج",
+  prep:"جاري التجهيز…",exporting:"جاري التصدير…",done:"تم التنزيل",loading:"جاري فتح الصورة…",
+  fail:"ما قدرنا نفتح هذه الصورة. جرّب JPG أو PNG.",webgl:"متصفحك ما يدعم WebGL2.",
+  capped:"الجهاز يحد أقصى حجم: {w}×{h}",copied:"تم نسخ رابط الوصفة",copyFail:"ما قدرنا ننسخ الرابط",
+  noFav:"ما عندك مزاجات مفضلة بعد — اضغط ★ على أي مزاج.",
+  favOn:"أضفنا {n} للمفضلة",favOff:"شلنا {n} من المفضلة",applyLook:"المزاج: {n}",
+  aboutHead:"كل مزاج في هذا الاستوديو مولَّد بالكود داخل الصفحة من وصف سلوك الفيلم — ما عدا الـ١٥ ملف LUT مال fujilab (تحت)، مستخدمة بإذن Matt. وما أكو أي انتماء لشركات الأفلام. الأسماء المذكورة تحت هي وصف لنوع المظهر فقط.",
+  aboutCredit:"تم بناء هذا الاستوديو بالتعاون مع Matt Greenberg، صاحب fujilab — ملفاته الـ١٥ مستخدمة بإذنه، والباقي شغلنا.",
+  srcFoot:"٤٧ مزاج + الأصل، كل واحد ببطاقة مستقلة ومعاينة حقيقية من صورتك.",
+  holdTip:"اضغط مطوّلاً على الصورة لترى الأصل",search:"دوّر على مزاج…",theme:"الوضع",
+  liveCam:"كاميرا مباشرة",batch:"دفعة صور",batchShort:"دفعة",camTitle:"كاميرا مباشرة",
+  camHint:"شوف المزاج على المشهد قبل ما تصوّر",shoot:"التقاط",
+  camFail:"ما قدرنا نفتح الكاميرا. تحتاج إذن الكاميرا من المتصفح.",noCam:"هذا المتصفح ما يدعم الكاميرا المباشرة.",
+  batchTitle:"دفعة صور",batchNote:"تختار صور، نطبّق نفس المزاج والإعدادات عليهن كلهن، وتنزلهن بملف واحد.",
+  batchChoose:"اختر الصور",batchCount:"عدد الصور",batchLook:"المزاج المطبّق",batchStart:"ابدأ",
+  batchWorking:"جاري معالجة {i} من {n}…",batchDone:"تم تنزيل {n} صورة",
+  useLook:"استخدم هذا المزاج",needPhoto:"افتح صورة أولاً حتى تشوف المعاينة الكبيرة"
+ },
+ en:{
+  brand:"Film Studio",kicker:"a film mood for your photos · in the browser",h1a:"Your photos, in a",h1b:"film mood",
+  lede:"47 film moods, full manual control, drag-to-compare before and after, and full-resolution export. Your photo never leaves your device.",
+  dropTitle:"Drop a photo here",pick:"Choose photo",camera:"Camera",
+  f1t:"47 film moods",f1s:"One card per mood, previewed on your own photo, with its source written on it",
+  f2t:"Simple controls",f2s:"One slider per control, nothing nested",
+  f3t:"Before / after",f3s:"Drag the divider on the photo, or press and hold to see the original",
+  f4t:"Full export",f4s:"Full resolution by default with a size estimate, plus Instagram 1080×1350",
+  collab:"Made in collaboration with",collab2:"— author of fujilab; his 15 LUT files are used with his permission.",
+  cmp:"Before / after",hold:"Original",reset:"Reset",newPhoto:"New photo",export:"Export",
+  looksTitle:"Moods",favs:"Favourites",tuneTitle:"Controls",tuneSub:"One slider each",
+  share:"Copy recipe link",footCollab:"In collaboration with",about:"About",
+  fujiWho:"Matthew Greenberg · 15 LUT files",fujiSrc:"LUT file · fujilab",
+  fujiNote:"These 15 LUT files are Matt Greenberg's (fujilab), used with his permission. Everything else is our own simulation.",
+  install:"Install",installTitle:"Install Film Studio",installBtn:"Install app",installNo:"Not now",installNever:"Don't show again",
+  installAndroid:"Tap Install app below and confirm in the browser prompt. The icon lands on your home screen and opens full screen, without the browser bar.",
+  installIOS:"In Safari: tap the Share button at the bottom, scroll down, choose Add to Home Screen, then Add.",
+  installDesktop:"In Chrome or Edge: use the install icon next to the address bar, or choose Install app from the menu.",
+  rawPrev:"Camera preview · RAW file",lutImport:"Import LUT",lutAdded:"LUT added",lutBad:"Could not read that LUT file",
+  cropTitle:"Crop & rotate",angle:"Angle",zoom:"Zoom",offX:"Shift X",offY:"Shift Y",
+  curveTitle:"Tone curve",curveReset:"Reset",curveOn:"On",curveOff:"Off",
+  batchHow:"Download as",batchFiles:"Separate photos",batchZip:"One ZIP file",
+  batchMultiNote:"Your browser will ask permission to download multiple files — allow it and they all download.",
+  batchNext:"Next",batchBack:"Back",batchPickLook:"Choose the look",batchDownload:"Download",
+  batchPickNote:"The preview is your first chosen photo. The same look applies to every photo.",
+  fbTitle:"What do you think?",fbHint:"Tell us — it helps us improve the studio.",fbPh:"Your thoughts…",fbSend:"Send",
+  fbThanks:"Thanks for the feedback",fbCopied:"Copied ✓ — paste it in an Instagram message",fbCopyFail:"Couldn't copy — select the text and copy it yourself",fbEmpty:"Write something first",fbOpening:"Opening Instagram…",
+  expTitle:"Export",preset:"Size",pFull:"Full",pIG:"Instagram 4:5",pStory:"Story 9:16",pSquare:"Square",
+  format:"Format",quality:"Quality",dims:"Output size",est:"Approx. file size",
+  cropNote:"A slight edge crop to match the ratio.",cancel:"Cancel",download:"Download",
+  aboutTitle:"About the studio and sources",close:"Close",all:"All",orig:"Original",
+  disclaimer:"The film names above are trademarks of their owners. These are unofficial simulations, with no affiliation or endorsement by any film company.",
+  srcLine:"Source: {s} · built in code, in the browser",srcNone:"The photo untouched, no mood",
+  prep:"Preparing…",exporting:"Exporting…",done:"Downloaded",loading:"Opening the photo…",
+  fail:"Could not open that image. Try a JPG or PNG.",webgl:"This browser has no WebGL2.",
+  capped:"This device caps it at {w}×{h}",copied:"Recipe link copied",copyFail:"Could not copy the link",
+  noFav:"No favourites yet — tap ★ on any mood.",
+  favOn:"Added {n} to favourites",favOff:"Removed {n} from favourites",applyLook:"Mood: {n}",
+  aboutHead:"Every mood here is generated in code in this page from a description of how that kind of film behaves — except Matt Greenberg's 15 LUT files in the Fujilab group, used with his permission. There is no affiliation with any film company. The names below describe the kind of look only.",
+  aboutCredit:"This studio was built in collaboration with Matt Greenberg, author of fujilab. His 15 LUT files are used with his permission; the rest is our own work.",
+  srcFoot:"47 moods plus Original, each on its own card with a real preview of your photo.",
+  holdTip:"Press and hold the photo to see the original",search:"Search a mood…",theme:"Theme",
+  liveCam:"Live camera",batch:"Batch",batchShort:"Batch",camTitle:"Live camera",
+  camHint:"See the mood on the scene before you shoot",shoot:"Capture",
+  camFail:"Could not open the camera. The browser needs camera permission.",noCam:"This browser has no live camera support.",
+  batchTitle:"Batch",batchNote:"Pick photos, the same mood and settings are applied to all of them, downloaded as one file.",
+  batchChoose:"Choose photos",batchCount:"Photos",batchLook:"Mood applied",batchStart:"Start",
+  batchWorking:"Processing {i} of {n}…",batchDone:"{n} photos downloaded",
+  useLook:"Use this mood",needPhoto:"Open a photo first to see the large preview"
+ }
+};
+let LANG=(()=>{try{return localStorage.getItem("fs_lang")||"ar"}catch(e){return "ar"}})();
+const t=k=>T[LANG][k]||k;
+const tpl=(k,v)=>{let s=t(k);for(const key in v)s=s.replace("{"+key+"}",v[key]);return s};
+
+/* ---------------- 3D LUT: every look is generated here ---------------- */
+const LS=33, lutCache=new Map();
+const cl=v=>v<0?0:v>1?1:v;
+const CURVE={on:false,ch:"rgb",pts:{rgb:[[0,0],[255,255]],r:[[0,0],[255,255]],g:[[0,0],[255,255]],b:[[0,0],[255,255]]}};
+function curveMap(pts,x){
+  const p=pts.slice().sort((a,b)=>a[0]-b[0]);
+  if(x<=p[0][0])return p[0][1];
+  for(let i=0;i<p.length-1;i++){
+    if(x<=p[i+1][0]){
+      const t=(x-p[i][0])/Math.max(1,p[i+1][0]-p[i][0]);
+      return p[i][1]+(p[i+1][1]-p[i][1])*t;
+    }
+  }
+  return p[p.length-1][1];
+}
+function curveData(){
+  const out=new Uint8Array(256*4);
+  for(let i=0;i<256;i++){
+    const base=curveMap(CURVE.pts.rgb,i);
+    out[i*4]=Math.round(Math.max(0,Math.min(255,curveMap(CURVE.pts.r,base))));
+    out[i*4+1]=Math.round(Math.max(0,Math.min(255,curveMap(CURVE.pts.g,base))));
+    out[i*4+2]=Math.round(Math.max(0,Math.min(255,curveMap(CURVE.pts.b,base))));
+    out[i*4+3]=255;
+  }
+  return out;
+}
+let CURVE_VER=1,CURVE_BYTES=curveData();
+function bumpCurve(){CURVE_BYTES=curveData();CURVE_VER++;queue();queueEstimate();}
+function buildLUT(p){
+  const n=LS,d=new Uint8Array(n*n*n*4);let i=0;
+  const contrast=p.contrast??1,sat=p.sat??1,gamma=p.gamma??1,lift=p.lift??0;
+  const st=p.shadowTint||[0,0,0],ht=p.highTint||[0,0,0];
+  const bp=p.bp??0,wp=p.wp??1,cg=p.cgamma||null,hue=p.hue??0,satHi=p.satHi??0;
+  const hr=hue*Math.PI/180,hc=Math.cos(hr),hs=Math.sin(hr);
+  for(let b=0;b<n;b++)for(let g=0;g<n;g++)for(let r=0;r<n;r++){
+    let R=r/(n-1),G=g/(n-1),B=b/(n-1);
+    if(bp>0||wp<1){const k=1/(wp-bp);R=(R-bp)*k;G=(G-bp)*k;B=(B-bp)*k;}
+    const l=.299*R+.587*G+.114*B,sh=(1-l)*(1-l),hi=l*l;
+    R+=st[0]*sh+ht[0]*hi;G+=st[1]*sh+ht[1]*hi;B+=st[2]*sh+ht[2]*hi;
+    const t2=p.temp??0,tn=p.tint??0;
+    R*=1+.16*t2;B*=1-.16*t2;G*=1-.10*tn;
+    R=(R-.5)*contrast+.5;G=(G-.5)*contrast+.5;B=(B-.5)*contrast+.5;
+    R=lift+R*(1-lift);G=lift+G*(1-lift);B=lift+B*(1-lift);
+    if(cg){R=Math.pow(cl(R),cg[0]);G=Math.pow(cl(G),cg[1]);B=Math.pow(cl(B),cg[2]);}
+    const gy=.299*R+.587*G+.114*B;
+    R=gy+(R-gy)*sat;G=gy+(G-gy)*sat;B=gy+(B-gy)*sat;
+    if(p.mono){const m=.2126*R+.7152*G+.0722*B;R=G=B=m;}
+    if(p.tone){R*=p.tone[0];G*=p.tone[1];B*=p.tone[2];}
+    if(hue){
+      const Y=.299*R+.587*G+.114*B,U=.492*(B-Y),V=.877*(R-Y);
+      const U2=U*hc-V*hs,V2=U*hs+V*hc;
+      R=Y+V2/.877;B=Y+U2/.492;G=(Y-.299*R-.114*B)/.587;
+    }
+    if(satHi>0){const l3=cl(.299*R+.587*G+.114*B),k=satHi*l3*l3*l3,g3=.299*R+.587*G+.114*B;
+      R+=(g3-R)*k;G+=(g3-G)*k;B+=(g3-B)*k;}
+    R=Math.pow(cl(R),gamma);G=Math.pow(cl(G),gamma);B=Math.pow(cl(B),gamma);
+    d[i++]=cl(R)*255+.5|0;d[i++]=cl(G)*255+.5|0;d[i++]=cl(B)*255+.5|0;d[i++]=255;
+  }
+  return d;
+}
+function lutFor(id){
+  if(lutCache.has(id))return lutCache.get(id);
+  const L=LOOKS.find(x=>x.id===id);
+  if(L&&L.lut){lutCache.set(id,L.lut);return L.lut;}
+  const data=L&&L.p?buildLUT(L.p):buildLUT({});
+  lutCache.set(id,data);return data;
+}
+
+/* ---------------- WebGL renderer ---------------- */
+const VS=`#version 300 es
+out vec2 v_uv;
+void main(){vec2 p=vec2(float((gl_VertexID<<1)&2),float(gl_VertexID&2));v_uv=p;gl_Position=vec4(p*2.0-1.0,0.0,1.0);}`;
+const FS=`#version 300 es
+precision highp float;
+precision highp sampler3D;
+in vec2 v_uv;out vec4 fragColor;
+uniform sampler2D u_img;uniform sampler3D u_lut;
+uniform float u_lutSize,u_hasLut,u_intensity;
+uniform float u_exposure,u_temp,u_tint,u_contrast,u_high,u_shadow,u_white,u_black;
+uniform float u_vibrance,u_sat,u_grain,u_grainSize,u_vignette,u_rolloff,u_chrome,u_chromeBlue,u_fade;
+uniform vec2 u_res;uniform float u_seed,u_split,u_splitPos;uniform vec4 u_crop;
+uniform float u_angle,u_aspect;
+uniform sampler2D u_curve;uniform float u_curveOn;
+float luma(vec3 c){return dot(c,vec3(.299,.587,.114));}
+float hash(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
+void main(){
+  vec2 sv=v_uv-0.5;
+  float ca=cos(u_angle),sa=sin(u_angle);
+  sv=mat2(ca,-sa,sa,ca)*sv;
+  sv*=1.0/(abs(ca)+abs(sa));
+  sv+=0.5;
+  vec2 iuv=vec2(u_crop.x+sv.x*u_crop.z,u_crop.y+(1.0-sv.y)*u_crop.w);
+  vec3 c=texture(u_img,iuv).rgb;
+  vec3 col=c;
+  if(u_hasLut>0.5){
+    vec3 uvw=(c*(u_lutSize-1.0)+0.5)/u_lutSize;
+    col=mix(c,texture(u_lut,uvw).rgb,u_intensity);
+  }
+  col*=pow(2.0,u_exposure);
+  col.r*=1.0+0.16*u_temp;col.b*=1.0-0.16*u_temp;col.g*=1.0-0.10*u_tint;
+  col=(col-0.5)*u_contrast+0.5;
+  if(u_curveOn>0.5){
+    col=vec3(texture(u_curve,vec2(clamp(col.r,0.0,1.0),0.5)).r,
+             texture(u_curve,vec2(clamp(col.g,0.0,1.0),0.5)).g,
+             texture(u_curve,vec2(clamp(col.b,0.0,1.0),0.5)).b);
+  }
+  float l=luma(col);
+  float hm=smoothstep(0.45,1.0,l), sm=1.0-smoothstep(0.0,0.55,l);
+  col+=u_high*hm*0.30;col+=u_shadow*sm*0.30;
+  col+=u_white*0.22*smoothstep(0.62,1.0,l);col+=u_black*0.22*(1.0-smoothstep(0.0,0.35,l));
+  if(u_rolloff>0.001){
+    float k=u_rolloff*2.2;
+    vec3 s=1.0-exp(-col*(1.0+k));
+    col=mix(col,s/(1.0-exp(-(1.0+k))),0.85);
+  }
+  float mx=max(col.r,max(col.g,col.b)),mn=min(col.r,min(col.g,col.b));
+  float satv=mx-mn;
+  float att=1.0-smoothstep(0.55,0.95,l);
+  if(u_chrome>0.001&&satv>0.06){
+    float redish=smoothstep(0.0,0.35,col.r-max(col.g,col.b));
+    col=mix(vec3(l),col,1.0+u_chrome*0.55*redish*att*smoothstep(0.06,0.4,satv));
+  }
+  if(u_chromeBlue>0.001&&satv>0.06){
+    float blueish=smoothstep(0.0,0.30,col.b-max(col.r,col.g));
+    col=mix(vec3(l),col,1.0+u_chromeBlue*0.6*blueish*att*smoothstep(0.06,0.4,satv));
+  }
+  float fd=u_fade*0.18;
+  col=fd+col*(1.0-fd);
+  float l2=luma(col);
+  float s2=max(col.r,max(col.g,col.b))-min(col.r,min(col.g,col.b));
+  col=mix(vec3(l2),col,1.0+u_vibrance*(1.0-s2));
+  col=mix(vec3(l2),col,1.0+u_sat);
+  if(u_grain>0.001){
+    vec2 gp=floor(v_uv*u_res/max(u_grainSize,0.6));
+    float g=(hash(gp+u_seed)-0.5)*u_grain*(0.55+0.45*(1.0-l2));
+    col+=g*0.22;
+  }
+  if(u_vignette>0.001){
+    vec2 d=v_uv-0.5;d.x*=u_aspect;float v=1.0-u_vignette*1.05*dot(d,d)*1.9;
+    col*=clamp(v,0.0,1.0);
+  }
+  if(u_split>0.5&&v_uv.x<u_splitPos) col=c;
+  fragColor=vec4(clamp(col,0.0,1.0),1.0);
+}`;
+function makeRenderer(canvas){
+  const gl=canvas.getContext("webgl2",{antialias:false,preserveDrawingBuffer:true,alpha:false,desynchronized:true});
+  if(!gl)return null;
+  const sh=(ty,s)=>{const o=gl.createShader(ty);gl.shaderSource(o,s);gl.compileShader(o);
+    if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))throw new Error(gl.getShaderInfoLog(o));return o;};
+  const prog=gl.createProgram();
+  gl.attachShader(prog,sh(gl.VERTEX_SHADER,VS));gl.attachShader(prog,sh(gl.FRAGMENT_SHADER,FS));
+  gl.linkProgram(prog);
+  if(!gl.getProgramParameter(prog,gl.LINK_STATUS))throw new Error(gl.getProgramInfoLog(prog));
+  gl.useProgram(prog);gl.bindVertexArray(gl.createVertexArray());
+  const U=n=>gl.getUniformLocation(prog,n),names={};
+  ["u_img","u_lut","u_lutSize","u_hasLut","u_intensity","u_exposure","u_temp","u_tint","u_contrast","u_high","u_shadow","u_white","u_black","u_vibrance","u_sat","u_grain","u_grainSize","u_vignette","u_rolloff","u_chrome","u_chromeBlue","u_fade","u_res","u_seed","u_split","u_splitPos","u_crop","u_angle","u_aspect","u_curve","u_curveOn"].forEach(n=>names[n]=U(n));
+  const imgTex=gl.createTexture(),lutTex=gl.createTexture(),curveTex=gl.createTexture();
+  let curveVer=-1;
+  let hasLut=0;
+  gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,false);
+  gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,false);
+  gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_3D,lutTex);
+  gl.texParameteri(gl.TEXTURE_3D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);
+  gl.texParameteri(gl.TEXTURE_3D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
+  gl.texParameteri(gl.TEXTURE_3D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);
+  gl.texParameteri(gl.TEXTURE_3D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
+  gl.texParameteri(gl.TEXTURE_3D,gl.TEXTURE_WRAP_R,gl.CLAMP_TO_EDGE);
+  return {
+    gl,maxTex:gl.getParameter(gl.MAX_TEXTURE_SIZE),
+    setImage(src){
+      gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,imgTex);
+      gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);
+      gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
+      gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);
+      gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
+      gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,src);
+    },
+    setLUT(data){
+      gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_3D,lutTex);
+      if(!data){hasLut=0;return;}
+      gl.texImage3D(gl.TEXTURE_3D,0,gl.RGBA8,LS,LS,LS,0,gl.RGBA,gl.UNSIGNED_BYTE,data);hasLut=1;
+    },
+    draw(u,bandY,bandH){
+      const w=canvas.width,h=canvas.height;
+      gl.viewport(0,bandY||0,w,bandH||h);gl.useProgram(prog);
+      if(curveVer!==CURVE_VER){
+        gl.activeTexture(gl.TEXTURE2);gl.bindTexture(gl.TEXTURE_2D,curveTex);
+        gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);
+        gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
+        gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);
+        gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
+        gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,256,1,0,gl.RGBA,gl.UNSIGNED_BYTE,CURVE_BYTES);
+        curveVer=CURVE_VER;
+      }
+      gl.activeTexture(gl.TEXTURE2);gl.bindTexture(gl.TEXTURE_2D,curveTex);
+      gl.uniform1i(names.u_curve,2);gl.uniform1f(names.u_curveOn,CURVE.on?1:0);
+      gl.uniform1i(names.u_img,0);gl.uniform1i(names.u_lut,1);
+      gl.uniform1f(names.u_lutSize,LS);gl.uniform1f(names.u_hasLut,hasLut);
+      for(const k in u){if(k!=="crop")gl.uniform1f(names["u_"+k],u[k]);}
+      const cp=u.crop||[0,0,1,1];
+      gl.uniform4f(names.u_crop,cp[0],cp[1],cp[2],cp[3]);
+      gl.uniform2f(names.u_res,w,h);
+      gl.drawArrays(gl.TRIANGLES,0,3);
+    }
+  };
+}
+
+</script>
+<style>
+.lookgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(94px,1fr));gap:10px;
+  max-height:min(56vh,540px);overflow-y:auto;padding:2px 2px 6px;scrollbar-width:thin;
+  scrollbar-color:rgba(226,177,104,.4) transparent}
+.lookgrid::-webkit-scrollbar{width:5px}
+.lookgrid::-webkit-scrollbar-thumb{background:rgba(226,177,104,.35);border-radius:3px}
+.lookcard{display:flex;flex-direction:column;gap:5px;text-align:start;padding:0;border-radius:14px;min-width:0}
+.lookcard .thumb{width:100%;height:auto;aspect-ratio:1;border-radius:12px}
+.lookcard .nm{font-size:10px;color:var(--ink);line-height:1.22;font-weight:600;letter-spacing:.1px;
+  display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;max-width:100%}
+.lookcard .sub{font-size:9.5px;color:var(--dim);line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.fjhead{display:flex;align-items:center;gap:9px;margin:18px 0 10px;padding-top:15px;border-top:1px solid rgba(226,177,104,.22)}
+.fjdot{width:7px;height:7px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 4px rgba(226,177,104,.13);flex:0 0 auto}
+.fjname{font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--gold2)}
+.fjwho{font-size:11px;color:var(--dim2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fjnote{font-size:10.5px;color:var(--dim2);line-height:1.65;margin-top:9px;max-width:600px}
+.lookcard .src{font-size:9px;color:var(--dim2);line-height:1.3;display:-webkit-box;
+  -webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.lookcard.on .nm{color:var(--gold2)}
+.lookcard.on .src{color:#9a8f7c}
+.favdot{position:absolute;inset-block-start:5px;inset-inline-end:5px;width:16px;height:16px;border-radius:50%;
+  background:rgba(8,8,10,.7);color:var(--gold);font-size:9px;display:none;place-items:center}
+.lookcard.fav .favdot{display:grid}
+</style>
+
+<style>
+/* ---------- english typefaces (a real switch, not a fallback) ---------- */
+html[lang="en"]{--sans:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --disp:"Instrument Serif",Georgia,"Times New Roman",serif}
+html[lang="en"] .bname b{font-weight:400;font-size:20px;letter-spacing:.1px}
+html[lang="en"] .bname span{letter-spacing:.22em}
+html[lang="en"] h1{font-weight:400;letter-spacing:-.6px;line-height:1.06}
+html[lang="en"] .phead h2,html[lang="en"] .drop b,html[lang="en"] .mcard h2{font-weight:400;letter-spacing:.1px}
+html[lang="en"] .mcard h2{font-size:21px}
+html[lang="en"] .drop b{font-size:21px}
+html[lang="en"] .lede{font-size:16px}
+
+/* ---------- light theme: its own design, not an inversion ---------- */
+html[data-theme="light"]{
+  --bg:#f7f3ea; --bg2:#efe9dd; --card:#fffdf8; --card2:#fffdf8;
+  --ink:#191512; --dim:#5f574d; --dim2:#8b8175;
+  --gold:#a06c26; --gold2:#c08a3f; --gold-dim:rgba(160,108,38,.12);
+  --line:rgba(25,21,18,.13); --line2:rgba(25,21,18,.22);
+  --soft:rgba(25,21,18,.035); --soft2:rgba(25,21,18,.055);
+  --stagebg:radial-gradient(120% 120% at 50% 0%,#fffdf8,#ece4d6 72%);
+  --hdr:linear-gradient(to bottom,rgba(247,243,234,.95),rgba(247,243,234,.68));
+  --hdrline:rgba(25,21,18,.12);
+  --thumbbg:linear-gradient(150deg,#efe9dd,#e0d6c4); --toolbarbg:rgba(247,243,234,.72);
+  --sh:0 20px 46px -26px rgba(70,52,26,.4);
+}
+html[data-theme="light"] body{
+  background:
+    radial-gradient(900px 520px at 84% -8%, rgba(192,138,63,.20), transparent 62%),
+    radial-gradient(760px 620px at 4% 6%, rgba(120,140,170,.12), transparent 60%),
+    var(--bg);
+}
+html[data-theme="light"] .mark{background:linear-gradient(150deg,rgba(160,108,38,.18),rgba(160,108,38,.04));border-color:rgba(160,108,38,.42)}
+html[data-theme="light"] .mark svg{stroke:#a06c26}
+html[data-theme="light"] .collab{background:rgba(160,108,38,.1);border-color:rgba(160,108,38,.42);color:#7d5520}
+html[data-theme="light"] .collab:hover{background:rgba(160,108,38,.18)}
+html[data-theme="light"] .btn.gold,html[data-theme="light"] .tbtn.gold,html[data-theme="light"] .mfoot .go,
+html[data-theme="light"] .toast,html[data-theme="light"] .splith,html[data-theme="light"] .seg button.on,
+html[data-theme="light"] .cat.on{color:#fffaf1}
+html[data-theme="light"] .cat.on{background:#191512;border-color:#191512;color:#fdf8ef}
+html[data-theme="light"] .stage-badge{background:rgba(255,253,248,.86);color:#7d5520;border-color:rgba(25,21,18,.14)}
+html[data-theme="light"] input[type=range]::-webkit-slider-runnable-track{background:rgba(25,21,18,.16)}
+html[data-theme="light"] input[type=range]::-moz-range-track{background:rgba(25,21,18,.16)}
+html[data-theme="light"] .lookcard .thumb{box-shadow:inset 0 0 0 1px rgba(25,21,18,.09),0 6px 16px -12px rgba(60,45,25,.5)}
+html[data-theme="light"] .ig{background:rgba(160,108,38,.09);border-color:rgba(160,108,38,.34);color:#7d5520}
+html[data-theme="light"] .modal{background:rgba(247,243,234,.72)}
+html[data-theme="light"] .prov{background:linear-gradient(160deg,rgba(160,108,38,.07),rgba(255,255,255,.5))}
+html[data-theme="light"] .toast{box-shadow:0 14px 34px -12px rgba(70,52,26,.5)}
+
+/* ---------- film grain over the whole surface ---------- */
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:60;opacity:.05;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E");
+  mix-blend-mode:overlay}
+html[data-theme="light"] body::after{opacity:.035;mix-blend-mode:multiply}
+
+/* ---------- search + theme button ---------- */
+.search{display:flex;align-items:center;gap:8px;height:40px;padding:0 12px;border:1px solid var(--line2);
+  border-radius:12px;background:var(--soft);width:100%;min-width:0;margin:2px 0 10px}
+.search svg{width:14px;height:14px;opacity:.55;flex:0 0 auto}
+.search input{border:0;background:none;color:var(--ink);font:inherit;font-size:12.5px;width:100%;outline:none;min-width:0}
+.search input::placeholder{color:var(--dim2)}
+#btnTheme .moon{display:none}
+html[data-theme="light"] #btnTheme .sun{display:none}
+html[data-theme="light"] #btnTheme .moon{display:block}
+
+.mcard.wide{width:min(780px,96vw)}
+.camstage{position:relative;border-radius:16px;overflow:hidden;background:#000;border:1px solid var(--line2);
+  display:flex;justify-content:center;align-items:center}
+.camstage canvas{max-width:100%;max-height:58vh;display:block}
+.camhint{position:absolute;inset-block-start:10px;inset-inline-start:10px;font-size:11px;color:#f7dfb4;
+  background:rgba(8,8,10,.62);padding:5px 11px;border-radius:999px;border:1px solid rgba(255,255,255,.18)}
+.infodot{position:absolute;inset-block-start:5px;inset-inline-start:5px;width:18px;height:18px;border-radius:50%;
+  background:rgba(8,8,10,.72);color:#f7dfb4;font-size:10px;display:grid;place-items:center;
+  border:1px solid rgba(255,255,255,.22);z-index:2}
+.infodot:hover{background:rgba(226,177,104,.9);color:#171208}
+#camLooks{margin:10px 0 2px}
+@media(max-width:420px){
+  .bname span{display:none}
+  .ig span{display:none}
+  .ig{padding:0 10px}
+}
+</style>
+<script>
+/* ---------------- state ---------------- */
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const CTL=[
+ {k:"exposure",min:-2,max:2,step:.05,def:0,f:v=>(v>0?"+":"")+v.toFixed(2)},
+ {k:"contrast",min:-100,max:100,step:1,def:0,f:v=>(v>0?"+":"")+v},
+ {k:"temp",min:-100,max:100,step:1,def:0,f:v=>(v>0?"+":"")+v},
+ {k:"tint",min:-100,max:100,step:1,def:0,f:v=>(v>0?"+":"")+v},
+ {k:"highlights",min:-100,max:100,step:1,def:0,f:v=>(v>0?"+":"")+v},
+ {k:"shadows",min:-100,max:100,step:1,def:0,f:v=>(v>0?"+":"")+v},
+ {k:"saturation",min:-100,max:100,step:1,def:0,f:v=>(v>0?"+":"")+v},
+ {k:"fade",min:0,max:100,step:1,def:0,f:v=>v+"%"},
+ {k:"grain",min:0,max:100,step:1,def:0,f:v=>v+"%"},
+ {k:"vignette",min:0,max:100,step:1,def:0,f:v=>v+"%"},
+ {k:"white",min:-100,max:100,step:1,def:0,f:v=>(v>0?"+":"")+v},
+ {k:"black",min:-100,max:100,step:1,def:0,f:v=>(v>0?"+":"")+v},
+ {k:"vibrance",min:-100,max:100,step:1,def:0,f:v=>(v>0?"+":"")+v},
+ {k:"rolloff",min:0,max:100,step:1,def:0,f:v=>v+"%"},
+ {k:"chrome",min:0,max:100,step:1,def:0,f:v=>v+"%"},
+ {k:"chromeBlue",min:0,max:100,step:1,def:0,f:v=>v+"%"},
+ {k:"grainSize",min:0.8,max:4,step:.1,def:1.6,f:v=>v.toFixed(1)+"×"},
+ {k:"intensity",min:0,max:100,step:1,def:100,f:v=>v+"%"}
+];
+const LBL={ar:{exposure:"التعريض",contrast:"التباين",temp:"الدفء",tint:"الصبغة",highlights:"الإضاءة العالية",
+  shadows:"الظلال",saturation:"التشبع",fade:"البهتان",grain:"الحبيبات",vignette:"التظليل",intensity:"قوة المزاج",
+  white:"الأبيض",black:"الأسود",vibrance:"الحيوية",rolloff:"تلاشي الإضاءة",chrome:"كروم الألوان",chromeBlue:"كروم الأزرق",grainSize:"حجم الحبيبات"},
+ en:{exposure:"Exposure",contrast:"Contrast",temp:"Warmth",tint:"Tint",highlights:"Highlights",
+  shadows:"Shadows",saturation:"Saturation",fade:"Fade",grain:"Grain",vignette:"Vignette",intensity:"Mood strength",
+  white:"Whites",black:"Blacks",vibrance:"Vibrance",rolloff:"Highlight rolloff",chrome:"Color chrome",chromeBlue:"Chrome blue",grainSize:"Grain size"}};
+const adj={};CTL.forEach(c=>adj[c.k]=c.def);
+let look="none",splitOn=false,splitPos=.5,holdOn=false,favOnly=false,catSel="",query="";
+const CROP={angle:0,zoom:100,ox:0,oy:0,aspect:"free"};
+const ASPECTS={free:null,"1:1":1,"4:5":0.8,"3:2":1.5,"16:9":16/9};
+const ASPLBL={free:"حر","1:1":"1:1","4:5":"4:5","3:2":"3:2","16:9":"16:9"};
+let favs=new Set();try{favs=new Set(JSON.parse(localStorage.getItem("fs_fav")||"[]"))}catch(e){}
+let renderer=null,bitmap=null,srcW=0,srcH=0,pw=0,ph=0,rafId=0,thumbBmp=null;
+const MAXW=1500;
+const els={};
+
+function uniforms(){
+  return {exposure:adj.exposure,temp:adj.temp/100,tint:adj.tint/100,contrast:1+adj.contrast/100,
+   high:adj.highlights/100,shadow:adj.shadows/100,white:adj.white/100,black:adj.black/100,
+   vibrance:adj.vibrance/100,sat:adj.saturation/100,
+   grain:adj.grain/100,grainSize:adj.grainSize,vignette:adj.vignette/100,
+   rolloff:adj.rolloff/100,chrome:adj.chrome/100,chromeBlue:adj.chromeBlue/100,
+   angle:CROP.angle*Math.PI/180,aspect:(pw/ph)||1,
+   fade:adj.fade/100,intensity:adj.intensity/100,seed:7.0,crop:cropRect(),
+   split:(splitOn||holdOn)?1:0,splitPos:holdOn?1.001:splitPos};
+}
+function draw(){
+  rafId=0;
+  if(!renderer||!bitmap)return;
+  renderer.draw(uniforms());
+  placeSplit();
+}
+function queue(){if(!rafId)rafId=requestAnimationFrame(draw);}
+function placeSplit(){
+  const line=$("#splitLine"),cv=$("#gl"),st=$("#stage");
+  if(!splitOn||holdOn||!bitmap){line.style.display="none";return;}
+  const r=cv.getBoundingClientRect(),s=st.getBoundingClientRect();
+  line.style.display="block";
+  line.style.left=(r.left-s.left+splitPos*r.width-1)+"px";
+  line.style.top=(r.top-s.top)+"px";
+  line.style.height=r.height+"px";
+}
+function toast(msg,ms=2600){
+  const el=$("#toast");el.textContent=msg;el.classList.add("show");
+  clearTimeout(el._h);el._h=setTimeout(()=>el.classList.remove("show"),ms);
+}
+function saveFavs(){try{localStorage.setItem("fs_fav",JSON.stringify([...favs]))}catch(e){}}
+
+/* ---------------- looks grid ---------------- */
+function srcLine(L){
+  if(!L.p)return t("srcNone");
+  return (LANG==="ar"?"المصدر: ":"Source: ")+L.ins[LANG==="ar"?0:1];
+}
+function renderFuji(){
+  const box=$("#looksFuji");if(!box)return;box.innerHTML="";
+  for(const f of FUJI){
+    const L=LOOKS.find(x=>x.id===f.id);if(!L)continue;
+    const b=document.createElement("button");
+    b.className="lookcard"+(L.id===look?" on":"")+(favs.has(L.id)?" fav":"");
+    b.dataset.id=L.id;
+    b.innerHTML='<span class="thumb"><img alt="" hidden><span class="none"></span></span>'+
+      '<span class="nm">'+L.nm+'</span><span class="sub">'+L[LANG]+'</span>'+
+      '<span class="src">'+t("fujiSrc")+'</span>';
+    b.onclick=()=>setLook(L.id);
+    box.append(b);
+    const img=b.querySelector("img");
+    if(L.thumbSrc){img.src=L.thumbSrc;img.hidden=false;}
+  }
+}
+function buildCats(){
+  const row=$("#cats");row.innerHTML="";
+  const mk=(k,label)=>{
+    const b=document.createElement("button");
+    b.className="cat"+(catSel===k?" on":"");b.textContent=label;
+    b.onclick=()=>{catSel=k;buildCats();renderGrid();};
+    row.append(b);
+  };
+  mk("",t("all"));
+  CATS.forEach(c=>mk(c.k,c[LANG]));
+}
+function visibleLooks(){
+  const q=query.trim().toLowerCase();
+  return LOOKS.filter(L=>{
+    if(L.cat==="fujilab")return false;
+    if(favOnly&&!favs.has(L.id))return false;
+    if(catSel&&L.cat!==catSel)return false;
+    if(q){
+      const hay=(L.ar+" "+L.en+" "+L.ins[0]+" "+L.ins[1]).toLowerCase();
+      if(hay.indexOf(q)<0)return false;
+    }
+    return true;
+  });
+}
+function renderGrid(){
+  const grid=$("#looks");grid.innerHTML="";
+  const list=visibleLooks();
+  $("#lookCount").textContent=list.length?String(list.length):"0";
+  if(!list.length){const p=document.createElement("p");p.className="note";p.textContent=t("noFav");grid.append(p);return;}
+  for(const L of list){
+    const b=document.createElement("button");
+    b.className="lookcard"+(L.id===look?" on":"")+(favs.has(L.id)?" fav":"");
+    b.dataset.id=L.id;
+    b.innerHTML='<span class="thumb"><img alt="" hidden><span class="none">'+
+      ((L.p||L.lut)?"":"<span>"+t("orig")+"</span>")+'</span><span class="favdot">★</span>'+
+      '<span class="infodot" role="button" aria-label="look page">i</span></span>'+
+      '<span class="nm">'+(L.nm||L[LANG])+'</span>'+
+      ((L.p||L.lut)?'<span class="sub">'+L[LANG]+'</span>':'')+
+      '<span class="src">'+srcLine(L)+'</span>';
+    b.onclick=()=>setLook(L.id);
+    const info=b.querySelector(".infodot");
+    if(info)info.addEventListener("click",ev=>{ev.stopPropagation();openLookPage(L.id);});
+    grid.append(b);
+    const img=b.querySelector("img");
+    if(L.thumbSrc){img.src=L.thumbSrc;img.hidden=false;b.querySelector(".none").style.display="none";}
+    else if(!L.p){b.querySelector(".none").style.display="grid";}
+  }
+  updateProv();
+}
+function updateProv(){
+  const L=LOOKS.find(x=>x.id===look)||LOOKS[0],el=$("#prov");
+  const custom=!!L.lut;
+  el.innerHTML="<b>"+(L.nm||L[LANG])+"</b>"+((L.p||custom)?'<span class="sub">'+L[LANG]+'</span>':'')+srcLine(L)+
+    (custom?"<br><span class=\"src\">"+(LANG==="ar"?"LUT من ملف استوردته أنت — يبقى على جهازك":"A LUT from a file you imported — it stays on your device")+"</span>":"")+
+    (L.p&&!custom?"<br><span class=\"src\">"+
+    (LANG==="ar"?"مبني بالكود داخل الصفحة — بدون ملف LUT جاهز":"Generated in code in this page — no ready-made LUT file")+"</span>":"");
+}
+function setLook(id,silent){
+  look=id;
+  $$(".lookcard").forEach(b=>b.classList.toggle("on",b.dataset.id===id));
+  const L=LOOKS.find(x=>x.id===id);
+  if(L&&L.g!==undefined&&els.grain){adj.grain=L.g;els.grain.inp.value=L.g;els.grain.val.textContent=els.grain.c.f(L.g);}
+  if(renderer)renderer.setLUT(lutFor(id));
+  $("#badgeLook").textContent=L?(L.nm||L[LANG]):"—";
+  updateProv();queue();
+  if(!silent)toast(tpl("applyLook",{n:L?(L.nm||L[LANG]):""}),1500);
+}
+function toggleFav(id){
+  const L=LOOKS.find(x=>x.id===id);
+  if(favs.has(id)){favs.delete(id);toast(tpl("favOff",{n:L[LANG]}),1600);}
+  else{favs.add(id);toast(tpl("favOn",{n:L[LANG]}),1600);}
+  saveFavs();
+  $$(".lookcard").forEach(b=>{if(b.dataset.id===id)b.classList.toggle("fav",favs.has(id));});
+  if(favOnly)renderGrid();
+}
+
+/* ---------------- tone curve ---------------- */
+function drawCurveCanvas(cv){
+  const dpr=Math.min(2,window.devicePixelRatio||1);
+  const size=cv.clientWidth||240;
+  cv.width=Math.round(size*dpr);cv.height=Math.round(size*dpr);
+  const g=cv.getContext("2d"),W=cv.width,H=cv.height;
+  g.clearRect(0,0,W,H);
+  g.strokeStyle="rgba(226,177,104,.18)";g.lineWidth=1;
+  for(let i=1;i<4;i++){
+    g.beginPath();g.moveTo(W*i/4,0);g.lineTo(W*i/4,H);g.stroke();
+    g.beginPath();g.moveTo(0,H*i/4);g.lineTo(W,H*i/4);g.stroke();
+  }
+  g.strokeStyle="rgba(226,177,104,.35)";g.beginPath();g.moveTo(0,H);g.lineTo(W,0);g.stroke();
+  const pts=CURVE.pts[CURVE.ch].slice().sort((a,b)=>a[0]-b[0]);
+  g.strokeStyle="#e2b168";g.lineWidth=2*dpr;g.beginPath();
+  for(let i=0;i<W;i++){
+    const x=i/W*255, y=curveMap(pts,x);
+    const py=H-(y/255)*H;
+    if(i===0)g.moveTo(0,py);else g.lineTo(i,py);
+  }
+  g.stroke();
+  for(const pt of pts){
+    const px=(pt[0]/255)*W, py=H-(pt[1]/255)*H;
+    g.beginPath();g.arc(px,py,4*dpr,0,Math.PI*2);
+    g.fillStyle="#f7dfb4";g.fill();g.strokeStyle="rgba(20,16,10,.75)";g.lineWidth=1.4*dpr;g.stroke();
+  }
+}
+function buildCurve(){
+  const box=$("#curvewrap");if(!box)return;box.innerHTML="";
+  const head=document.createElement("div");head.className="croptitle";head.textContent=t("curveTitle");
+  const bar=document.createElement("div");bar.className="cbar";
+  bar.append(head);
+  const seg=document.createElement("div");seg.className="seg cseg";
+  for(const k of ["rgb","r","g","b"]){
+    const b=document.createElement("button");b.textContent=k.toUpperCase();
+    if(CURVE.ch===k)b.className="on";
+    b.onclick=()=>{CURVE.ch=k;buildCurve();};
+    seg.append(b);
+  }
+  const onBtn=document.createElement("button");
+  onBtn.className="tbtn tiny"+(CURVE.on?" on":"");
+  onBtn.textContent=CURVE.on?t("curveOn"):t("curveOff");
+  onBtn.onclick=()=>{CURVE.on=!CURVE.on;buildCurve();bumpCurve();};
+  const rst=document.createElement("button");
+  rst.className="tbtn tiny";rst.textContent=t("curveReset");
+  rst.onclick=()=>{CURVE.pts[CURVE.ch]=[[0,0],[255,255]];CURVE.on=false;buildCurve();bumpCurve();};
+  bar.append(seg,onBtn,rst);
+  box.append(bar);
+  const cv=document.createElement("canvas");cv.className="curvecv";
+  box.append(cv);
+  drawCurveCanvas(cv);
+  let drag=-1;
+  const pos=e=>{
+    const r=cv.getBoundingClientRect();
+    return [Math.max(0,Math.min(255,(e.clientX-r.left)/r.width*255)),
+            Math.max(0,Math.min(255,(1-(e.clientY-r.top)/r.height)*255))];
+  };
+  cv.addEventListener("pointerdown",e=>{
+    const [x,y]=pos(e),pts=CURVE.pts[CURVE.ch];
+    let bi=-1,bd=1e9;
+    pts.forEach((pt,i)=>{const d=Math.hypot(pt[0]-x,pt[1]-y);if(d<bd){bd=d;bi=i;}});
+    if(bd>16){pts.push([Math.round(x),Math.round(y)]);bi=pts.length-1;}
+    drag=bi;CURVE.on=true;cv.setPointerCapture(e.pointerId);
+    drawCurveCanvas(cv);bumpCurve();
+  });
+  cv.addEventListener("pointermove",e=>{
+    if(drag<0)return;
+    const [x,y]=pos(e),pts=CURVE.pts[CURVE.ch];
+    const pt=pts[drag];
+    pt[1]=Math.round(y);
+    if(drag!==0&&drag!==pts.length-1)pt[0]=Math.round(x);
+    if(drag===0)pt[0]=0;
+    if(drag===pts.length-1)pt[0]=255;
+    drawCurveCanvas(cv);bumpCurve();
+  });
+  cv.addEventListener("pointerup",()=>{drag=-1;});
+  cv.addEventListener("dblclick",e=>{
+    const [x,y]=pos(e),pts=CURVE.pts[CURVE.ch];
+    let bi=-1,bd=1e9;
+    pts.forEach((pt,i)=>{const d=Math.hypot(pt[0]-x,pt[1]-y);if(d<bd){bd=d;bi=i;}});
+    if(bi>0&&bi<pts.length-1&&bd<16){pts.splice(bi,1);drawCurveCanvas(cv);bumpCurve();}
+  });
+}
+
+/* ---------------- crop & rotate ---------------- */
+function buildCrop(){
+  const box=$("#cropbar");if(!box)return;box.innerHTML="";
+  const head=document.createElement("div");head.className="croptitle";head.textContent=t("cropTitle");
+  box.append(head);
+  const mkRow=(label,min,max,step,val,fmt,apply)=>{
+    const row=document.createElement("div");row.className="row";
+    const lab=document.createElement("div");lab.className="rlab";
+    const nm=document.createElement("span");nm.textContent=label;
+    const vv=document.createElement("var");vv.textContent=fmt(val);
+    const inp=document.createElement("input");
+    inp.type="range";inp.min=min;inp.max=max;inp.step=step;inp.value=val;
+    inp.setAttribute("aria-label",label);
+    inp.addEventListener("input",()=>{apply(+inp.value);vv.textContent=fmt(+inp.value);queue();});
+    inp.addEventListener("dblclick",()=>{apply(val);inp.value=val;vv.textContent=fmt(val);queue();});
+    lab.append(nm,vv);row.append(lab,inp);box.append(row);
+  };
+  mkRow(t("angle"),-15,15,.5,CROP.angle,v=>v.toFixed(1)+"°",v=>{CROP.angle=v;});
+  mkRow(t("zoom"),100,250,1,CROP.zoom,v=>v+"%",v=>{CROP.zoom=v;});
+  mkRow(t("offX"),-50,50,1,CROP.ox,v=>(v>0?"+":"")+v,v=>{CROP.ox=v;});
+  mkRow(t("offY"),-50,50,1,CROP.oy,v=>(v>0?"+":"")+v,v=>{CROP.oy=v;});
+  const seg=document.createElement("div");seg.className="seg";seg.style.marginTop="8px";
+  for(const k of ["free","1:1","4:5","3:2","16:9"]){
+    const b=document.createElement("button");b.textContent=ASPLBL[k];
+    if(CROP.aspect===k)b.className="on";
+    b.onclick=()=>{CROP.aspect=k;layoutCanvas();buildCrop();draw();queueEstimate();};
+    seg.append(b);
+  }
+  box.append(seg);
+}
+
+/* ---------------- sliders ---------------- */
+function buildSliders(){
+  const box=$("#sliders");box.innerHTML="";
+  for(const c of CTL){
+    const row=document.createElement("div");row.className="row";
+    const lab=document.createElement("div");lab.className="rlab";
+    const nm=document.createElement("span");nm.textContent=LBL[LANG][c.k];
+    const val=document.createElement("var");val.textContent=c.f(adj[c.k]);
+    const inp=document.createElement("input");
+    inp.type="range";inp.min=c.min;inp.max=c.max;inp.step=c.step;inp.value=adj[c.k];
+    inp.setAttribute("aria-label",LBL[LANG][c.k]);
+    inp.addEventListener("input",()=>{adj[c.k]=+inp.value;val.textContent=c.f(+inp.value);queue();});
+    inp.addEventListener("dblclick",()=>{adj[c.k]=c.def;inp.value=c.def;val.textContent=c.f(c.def);queue();});
+    lab.append(nm,val);row.append(lab,inp);box.append(row);
+    els[c.k]={inp,val,nm,c};
+  }
+}
+function syncSliders(){
+  for(const k in els){els[k].inp.value=adj[k];els[k].val.textContent=els[k].c.f(adj[k]);}
+}
+
+/* ---------------- open a photo ---------------- */
+async function decode(file){
+  try{return await createImageBitmap(file,{imageOrientation:"from-image"});}
+  catch(e){return await createImageBitmap(file);}
+}
+async function rawPreview(file){
+  let buf;
+  try{buf=new Uint8Array(await file.arrayBuffer());}catch(e){return null;}
+  const n=buf.length;let best=null,i=0;
+  while(i<n-3){
+    if(buf[i]===0xFF&&buf[i+1]===0xD8&&buf[i+2]===0xFF){
+      let j=i+2,lim=Math.min(n-1,i+16000000),found=-1;
+      while(j<lim){if(buf[j]===0xFF&&buf[j+1]===0xD9){found=j+2;break;}j++;}
+      if(found>0){
+        const len=found-i;
+        if(!best||len>best.len)best={s:i,e:found,len};
+        i=found;continue;
+      }
+      i+=3;continue;
+    }
+    i++;
+  }
+  if(!best)return null;
+  const blob=new Blob([buf.subarray(best.s,best.e)],{type:"image/jpeg"});
+  try{return await createImageBitmap(blob);}catch(e){return null;}
+}
+function parseCube(text){
+  const lines=text.split(/\r?\n/);let n=0;const vals=[];
+  for(const raw of lines){
+    const ln=raw.trim();
+    if(!ln||ln[0]==="#")continue;
+    const up=ln.toUpperCase();
+    if(up.startsWith("LUT_3D_SIZE")){n=parseInt(ln.split(/\s+/)[1],10);continue;}
+    if(/^[A-Z_]/.test(up))continue;
+    const q=ln.split(/\s+/).map(Number);
+    if(q.length>=3&&!isNaN(q[0])&&!isNaN(q[1])&&!isNaN(q[2]))vals.push(q[0],q[1],q[2]);
+  }
+  if(!n||vals.length<n*n*n*3)return null;
+  return {n,vals,order:"rgb"};
+}
+function parse3dl(text){
+  const lines=text.split(/\r?\n/).map(x=>x.trim()).filter(x=>x&&x[0]!=="#");
+  let idx=0,n=0;
+  if(/^3DMESH/i.test(lines[0]||""))idx=1;
+  const head=(lines[idx]||"").split(/\s+/).map(Number);
+  if(head.length>3&&head.every(v=>!isNaN(v))){n=head.length;idx++;}
+  else if(head.length===3&&head[0]===0&&!isNaN(head[1])){n=head[1]+1;idx++;}
+  else if(head.length===1&&!isNaN(head[0])){n=head[0];idx++;}
+  const raw=[];
+  for(let i=idx;i<lines.length;i++){
+    const q=lines[i].split(/\s+/).map(Number);
+    if(q.length<3||isNaN(q[0])||isNaN(q[1])||isNaN(q[2]))continue;
+    raw.push(q[0],q[1],q[2]);
+  }
+  const count=raw.length/3;
+  if(!n&&count>0)n=Math.round(Math.cbrt(count));
+  if(!n||n*n*n!==count)return null;
+  let mx=0;for(let i=0;i<raw.length;i++)if(raw[i]>mx)mx=raw[i];
+  const div=mx>1023?4095:1023;
+  const vals=new Array(raw.length);
+  for(let i=0;i<raw.length;i++)vals[i]=raw[i]/div;
+  return {n,vals,order:"bgr"};
+}
+function resampleLUT(src){
+  const n=src.n,vals=src.vals,out=new Uint8Array(LS*LS*LS*4);let o=0;
+  const at=(r,g,b)=>{
+    const i3=src.order==="bgr"?(b+g*n+r*n*n):(r+g*n+b*n*n);
+    return [vals[i3*3],vals[i3*3+1],vals[i3*3+2]];
+  };
+  const pts=[[0,0,0],[1,0,0],[0,1,0],[1,1,0],[0,0,1],[1,0,1],[0,1,1],[1,1,1]];
+  for(let b=0;b<LS;b++)for(let g=0;g<LS;g++)for(let r=0;r<LS;r++){
+    const fr=r*(n-1)/(LS-1),fg=g*(n-1)/(LS-1),fb=b*(n-1)/(LS-1);
+    const r0=Math.floor(fr),g0=Math.floor(fg),b0=Math.floor(fb);
+    const dr=fr-r0,dg=fg-g0,db=fb-b0;
+    const w=[(1-dr)*(1-dg)*(1-db),dr*(1-dg)*(1-db),(1-dr)*dg*(1-db),dr*dg*(1-db),
+             (1-dr)*(1-dg)*db,dr*(1-dg)*db,(1-dr)*dg*db,dr*dg*db];
+    let R=0,G=0,B=0;
+    for(let k=0;k<8;k++){
+      const rr=Math.min(n-1,r0+pts[k][0]),gg=Math.min(n-1,g0+pts[k][1]),bb=Math.min(n-1,b0+pts[k][2]);
+      const c=at(rr,gg,bb);
+      R+=c[0]*w[k];G+=c[1]*w[k];B+=c[2]*w[k];
+    }
+    out[o++]=Math.max(0,Math.min(255,Math.round(R*255)));
+    out[o++]=Math.max(0,Math.min(255,Math.round(G*255)));
+    out[o++]=Math.max(0,Math.min(255,Math.round(B*255)));
+    out[o++]=255;
+  }
+  return out;
+}
+let lutSeq=0;
+function addLutLook(name,data){
+  lutSeq++;
+  const id="lut"+lutSeq+"-"+Date.now().toString(36);
+  const L={id,cat:"custom",nm:name||("LUT "+lutSeq),ar:"LUT مستورد",en:"Imported LUT",sw:"#b9a07a",g:0,p:null,lut:data,
+    ins:["ملف LUT مستورد من جهازك","LUT file imported from your device"]};
+  LOOKS.unshift(L);
+  lutCache.set(id,data);
+  buildCats();renderGrid();setLook(id);
+  if(thumbBmp)setTimeout(()=>{buildThumbs().catch(()=>{});},60);
+}
+function squareCrop(w,h){
+  if(w>h){const cw=h/w;return [(1-cw)/2,0,cw,1];}
+  const ch=w/h;return [0,(1-ch)/2,1,ch];
+}
+function baseU(grain){
+  return {exposure:0,temp:0,tint:0,contrast:1,high:0,shadow:0,white:0,black:0,vibrance:0,sat:1,
+    grain:grain||0,grainSize:1.6,vignette:0,rolloff:0,chrome:0,chromeBlue:0,fade:0,intensity:1,
+    seed:7.0,split:0,splitPos:1};
+}
+async function openFile(file){
+  if(!file)return;
+  toast(t("loading"),1400);
+  let bmp=null,isRaw=false;
+  try{bmp=await decode(file);}
+  catch(e){bmp=await rawPreview(file);isRaw=!!bmp;}
+  if(!bmp){toast(t("fail"),4000);return;}
+  try{
+    bitmap=bmp;srcW=bmp.width;srcH=bmp.height;
+    layoutCanvas();
+    const cv=$("#gl");
+    if(!renderer)renderer=makeRenderer(cv);
+    if(!renderer){toast(t("webgl"),4000);return;}
+    renderer.setImage(bmp);renderer.setLUT(lutFor(look));
+    const ts=Math.min(1,420/Math.max(srcW,srcH));
+    try{thumbBmp=await createImageBitmap(bmp,{resizeWidth:Math.round(srcW*ts),resizeHeight:Math.round(srcH*ts),resizeQuality:"medium"});}
+    catch(e){thumbBmp=bmp;}
+    document.body.classList.add("has-photo");
+    buildCurve();
+    LOOKS.forEach(L=>L.thumbSrc=null);
+    const BL=LOOKS.find(x=>x.id===look)||LOOKS[0];$("#badgeLook").textContent=BL.nm||BL[LANG];
+    $("#rawBadge").hidden=!isRaw;
+    if(isRaw)$("#rawBadge").textContent=t("rawPrev");
+    draw();renderGrid();buildThumbs();
+  }catch(e){toast(t("fail"),4000);}
+}
+async function buildThumbs(){
+  if(!thumbBmp)return;
+  const cv=document.createElement("canvas");cv.width=cv.height=150;
+  let r=null;
+  try{r=makeRenderer(cv);}catch(e){}
+  if(!r)return;
+  r.setImage(thumbBmp);
+  const crop=squareCrop(thumbBmp.width,thumbBmp.height);
+  const list=LOOKS.slice();
+  for(let i=0;i<list.length;i++){
+    const L=list[i];
+    r.setLUT(lutFor(L.id));
+    r.draw(baseU((L.g||0)/100),0,0);
+    try{L.thumbSrc=cv.toDataURL("image/jpeg",.72);}catch(e){L.thumbSrc=null;}
+    const card=$('.lookcard[data-id="'+L.id+'"]');
+    if(card&&L.thumbSrc){
+      const img=card.querySelector("img");img.src=L.thumbSrc;img.hidden=false;
+      const nn=card.querySelector(".none");if(nn)nn.style.display="none";
+    }
+    if(i%6===5)await new Promise(res=>setTimeout(res,0));
+  }
+}
+
+/* ---------------- export ---------------- */
+let expFmt="jpeg",expQ=92,expPreset="full",estTimer=0;
+let batchStep=1,batchLookId=null,batchBmp0=null,batchThumbCache={},batchOut="files";
+const frame=()=>new Promise(r=>requestAnimationFrame(()=>r()));
+const fmtSize=b=>b>=1048576?(b/1048576).toFixed(1)+" MB":Math.max(1,Math.round(b/1024))+" KB";
+const RATIO={full:0,ig:1080/1350,story:1080/1920,square:1};
+const PW={ig:1080,story:1080,square:1080},PH={ig:1350,story:1920,square:1080};
+function targetDims(){
+  const cap=Math.min(8192,renderer?renderer.maxTex:8192);
+  if(expPreset!=="full")return {w:PW[expPreset],h:PH[expPreset],capped:false};
+  let w=srcW,h=srcH,capped=false;
+  const ca=ASPECTS[CROP.aspect];
+  if(ca){if(w/h>ca)w=Math.round(h*ca);else h=Math.round(w/ca);}
+  if(Math.max(w,h)>cap){const k=cap/Math.max(w,h);w=Math.round(w*k);h=Math.round(h*k);capped=true;}
+  if(w*h>40e6){const k=Math.sqrt(40e6/(w*h));w=Math.round(w*k);h=Math.round(h*k);capped=true;}
+  return {w,h,capped};
+}
+function cropRect(){
+  let cw=1,ch=1;
+  const ta=ASPECTS[CROP.aspect]||RATIO[expPreset];
+  if(ta){const sa=srcW/srcH;if(sa>ta)cw=ta/sa;else ch=sa/ta;}
+  const z=Math.max(1,CROP.zoom/100);
+  const zw=cw/z,zh=ch/z;
+  let x=(1-cw)/2+(cw-zw)/2+(CROP.ox/100)*zw;
+  let y=(1-ch)/2+(ch-zh)/2+(CROP.oy/100)*zh;
+  x=Math.min(1-zw,Math.max(0,x));y=Math.min(1-zh,Math.max(0,y));
+  return [x,y,zw,zh];
+}
+function layoutCanvas(){
+  if(!srcW||!srcH)return;
+  const ta=ASPECTS[CROP.aspect];
+  let w=srcW,h=srcH;
+  if(ta){if(srcW/srcH>ta){h=srcH;w=Math.round(h*ta);}else{w=srcW;h=Math.round(w/ta);}}
+  const s=Math.min(1,MAXW/w);pw=Math.max(1,Math.round(w*s));ph=Math.max(1,Math.round(h*s));
+  const cv=$("#gl");cv.width=pw;cv.height=ph;cv.hidden=false;
+}
+function setProg(p,note){
+  $("#expBar").hidden=false;
+  $("#barFill").style.width=Math.round(p*100)+"%";
+}
+async function estimate(){
+  if(!bitmap||!renderer)return;
+  const {w,h,capped}=targetDims();
+  $("#dimOut").textContent=w+" × "+h+" px";
+  $("#capNote").hidden=!capped;
+  if(capped)$("#capNote").textContent=tpl("capped",{w:w,h:h});
+  $("#cropNote").hidden=expPreset==="full";
+  const sw=Math.min(700,w),sh=Math.max(1,Math.round(h*sw/w));
+  const cv=document.createElement("canvas");cv.width=sw;cv.height=sh;
+  let r=null;try{r=makeRenderer(cv);}catch(e){}
+  if(!r)return;
+  r.setImage(bitmap);r.setLUT(lutFor(look));
+  r.draw({...uniforms(),split:0,crop:cropRect()});
+  const mime=expFmt==="png"?"image/png":"image/jpeg";
+  const blob=await new Promise(res=>cv.toBlob(res,mime,expQ/100));
+  if(!blob)return;
+  $("#estOut").textContent="≈ "+fmtSize(blob.size/(sw*sh)*w*h*(expFmt==="png"?1.25:0.8));
+}
+function queueEstimate(){clearTimeout(estTimer);estTimer=setTimeout(()=>{estimate().catch(()=>{});},130);}
+async function doExport(){
+  if(!bitmap||!renderer)return;
+  const {w:tw,h:th}=targetDims();
+  $("#expGo").disabled=true;$("#expCancel").disabled=true;
+  setProg(.03);await frame();
+  const cv=document.createElement("canvas");cv.width=tw;cv.height=th;
+  let r2=null;try{r2=makeRenderer(cv);}catch(e){}
+  if(!r2){toast(t("webgl"),3000);$("#expGo").disabled=false;$("#expCancel").disabled=false;return;}
+  r2.setImage(bitmap);r2.setLUT(lutFor(look));
+  const u={...uniforms(),split:0,crop:cropRect()};
+  const bands=Math.max(1,Math.min(12,Math.round(tw*th/2.2e6)));
+  for(let i=0;i<bands;i++){
+    const y=Math.round(th*i/bands),hh=Math.round(th*(i+1)/bands)-y;
+    r2.draw(u,y,hh);
+    setProg(.06+.84*(i+1)/bands);
+    await frame();
+  }
+  const mime=expFmt==="png"?"image/png":"image/jpeg";
+  setProg(.93);await frame();
+  const blob=await new Promise(res=>cv.toBlob(res,mime,expQ/100));
+  if(!blob){toast(t("fail"),3000);$("#expGo").disabled=false;$("#expCancel").disabled=false;return;}
+  const a=document.createElement("a");
+  a.href=URL.createObjectURL(blob);
+  a.download="film-studio-"+Date.now()+(expFmt==="png"?".png":".jpg");
+  document.body.append(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(a.href),30000);
+  setProg(1);
+  $("#expBar").hidden=true;$("#expModal").hidden=true;
+  $("#expGo").disabled=false;$("#expCancel").disabled=false;
+  toast(t("done")+" · "+tw+"×"+th+" · "+fmtSize(blob.size),4200);
+  setTimeout(maybeFeedback,900);
+}
+
+/* ---------------- feedback card ---------------- */
+const FEEDBACK={kind:"instagram",to:"https://instagram.com/just_mela",handle:"@just_mela"};
+function fbSeen(){try{return localStorage.getItem("fs_fb")==="1";}catch(e){return false;}}
+function fbMark(){try{localStorage.setItem("fs_fb","1");}catch(e){}}
+function maybeFeedback(){
+  const c=$("#fbCard");if(!c||fbSeen())return;
+  c.hidden=false;
+}
+function closeFeedback(){
+  const c=$("#fbCard");if(c)c.hidden=true;
+  fbMark();
+}
+async function copyFeedback(txt){
+  try{await navigator.clipboard.writeText(txt);return true;}catch(e){}
+  try{
+    const ta=$("#fbText");if(!ta)return false;
+    ta.focus();ta.select();
+    return !!document.execCommand("copy");
+  }catch(e){return false;}
+}
+async function sendFeedback(){
+  const ta=$("#fbText"),note=$("#fbNote"),btn=$("#fbSend");
+  const msg=((ta&&ta.value)||"").trim();
+  if(!msg){if(ta)ta.focus();if(note){note.hidden=false;note.className="fbnote bad";note.textContent=t("fbEmpty");}return;}
+  if(FEEDBACK.kind==="instagram"&&FEEDBACK.to)window.open(FEEDBACK.to,"_blank","noopener");
+  const ok=await copyFeedback(msg);
+  if(note){
+    note.hidden=false;
+    note.className="fbnote"+(ok?"":" bad");
+    note.textContent=ok?t("fbCopied"):t("fbCopyFail");
+  }
+  if(!ok)return;
+  if(btn)btn.textContent=t("fbOpening");
+  toast(t("fbThanks"),2600);
+  setTimeout(closeFeedback,1800);
+}
+
+/* ---------------- about / sources ---------------- */
+function buildAbout(){
+  $("#aboutHead").innerHTML='<p>'+t("aboutHead")+'</p><p class="tm">'+t("disclaimer")+'</p><p>'+t("aboutCredit")+'</p>';
+  const body=$("#srcBody");body.innerHTML="";
+  for(const L of LOOKS){
+    const d=document.createElement("div");d.className="srcitem";
+    d.innerHTML="<b>"+(L.nm||L[LANG])+"</b>"+(L.p?"<span>"+L[LANG]+"</span>":"")+"<span>"+srcLine(L)+"</span>";
+    body.append(d);
+  }
+  const f=document.createElement("p");f.className="srchead";f.style.marginTop="14px";f.textContent=t("srcFoot");
+  body.append(f);
+}
+
+/* ---------------- language ---------------- */
+function applyLang(){
+  document.documentElement.lang=LANG;
+  document.documentElement.dir=LANG==="ar"?"rtl":"ltr";
+  $$("[data-i18n]").forEach(el=>{el.textContent=t(el.dataset.i18n);});
+  $("#btnLang").textContent=LANG==="ar"?"EN":"ع";
+  const L=LOOKS.find(x=>x.id===look)||LOOKS[0];
+  $("#badgeLook").textContent=L.nm||L[LANG];
+  const si=$("#lookSearch");if(si)si.placeholder=t("search");
+  $("#btnLut").onclick=()=>$("#lutInput").click();
+  $("#lutInput").onchange=async e=>{
+    const f=e.target.files&&e.target.files[0];e.target.value="";
+    if(!f)return;
+    try{
+      const txt=await f.text();
+      let src=/\.[cC][uU][bB][eE]$/.test(f.name)?parseCube(txt):parse3dl(txt);
+      if(!src)src=parseCube(txt)||parse3dl(txt);
+      if(!src){toast(t("lutBad"),3600);return;}
+      addLutLook(f.name.replace(/\.[^.]+$/,""),resampleLUT(src));
+      toast(t("lutAdded")+" · "+f.name,3000);
+    }catch(err){toast(t("lutBad"),3600);}
+  };
+  const fbTa=$("#fbText");if(fbTa)fbTa.placeholder=t("fbPh");
+  $("#fbClose").onclick=closeFeedback;
+  $("#fbSend").onclick=sendFeedback;
+  buildCats();buildCurve();buildCrop();buildSliders();renderGrid();renderFuji();buildAbout();
+  try{localStorage.setItem("fs_lang",LANG);}catch(e){}
+}
+
+/* ---------------- recipe link ---------------- */
+function recipeHash(){
+  const o={l:look,a:{}};
+  CTL.forEach(c=>{if(adj[c.k]!==c.def)o.a[c.k]=adj[c.k];});
+  try{return "#r="+btoa(unescape(encodeURIComponent(JSON.stringify(o))));}catch(e){return "";}
+}
+function readHash(){
+  const h=location.hash||"";
+  if(!h.startsWith("#r="))return;
+  try{
+    const o=JSON.parse(decodeURIComponent(escape(atob(h.slice(3)))));
+    if(o.l&&LOOKS.some(L=>L.id===o.l))look=o.l;
+    if(o.a)for(const k in o.a)if(k in adj)adj[k]=+o.a[k];
+    const L=LOOKS.find(x=>x.id===look);
+    if(L&&L.g!==undefined)adj.grain=L.g;
+    toast(tpl("applyLook",{n:L?L[LANG]:""}),2000);
+  }catch(e){}
+}
+async function copyRecipe(){
+  const url=location.origin+location.pathname+recipeHash();
+  try{await navigator.clipboard.writeText(url);toast(t("copied"),2200);}
+  catch(e){
+    const ta=document.createElement("textarea");ta.value=url;document.body.append(ta);
+    ta.select();try{document.execCommand("copy");toast(t("copied"),2200);}catch(_){toast(t("copyFail"),2600);}
+    ta.remove();
+  }
+}
+
+/* ---------------- wiring ---------------- */
+function wire(){
+  const pick=()=>$("#filePick").click();
+  $("#btnPick").onclick=pick;
+  $("#btnCam").onclick=()=>$("#fileCam").click();
+  $("#dropZone").addEventListener("click",e=>{if(e.target.closest("button"))return;pick();});
+  ["filePick","fileCam"].forEach(id=>{
+    const el=$("#"+id);
+    el.addEventListener("change",e=>{const f=e.target.files&&e.target.files[0];el.value="";openFile(f);});
+  });
+  ["dragover","drop"].forEach(ev=>document.addEventListener(ev,e=>{
+    e.preventDefault();
+    if(ev==="drop"&&e.dataTransfer&&e.dataTransfer.files[0])openFile(e.dataTransfer.files[0]);
+  }));
+  $("#btnCmp").onclick=()=>{
+    splitOn=!splitOn;$("#btnCmp").classList.toggle("on",splitOn);
+    $("#btnCmp").setAttribute("aria-pressed",splitOn?"true":"false");
+    if(splitOn)toast(t("holdTip"),2400);
+    queue();
+  };
+  const stage=$("#stage");
+  const hold=on=>{holdOn=on;queue();};
+  stage.addEventListener("pointerdown",e=>{
+    if(!bitmap)return;
+    if(splitOn&&!holdOn){stage.setPointerCapture(e.pointerId);moveSplit(e);return;}
+    hold(true);
+  });
+  stage.addEventListener("pointermove",e=>{if(splitOn&&e.buttons&&!holdOn)moveSplit(e);});
+  ["pointerup","pointercancel","pointerleave"].forEach(ev=>stage.addEventListener(ev,()=>{if(holdOn)hold(false);}));
+  function moveSplit(e){
+    const r=$("#gl").getBoundingClientRect();
+    splitPos=Math.max(0,Math.min(1,(e.clientX-r.left)/r.width));
+    queue();
+  }
+  $("#btnHold").addEventListener("pointerdown",e=>{e.preventDefault();hold(true);});
+  ["pointerup","pointercancel","pointerleave"].forEach(ev=>$("#btnHold").addEventListener(ev,()=>hold(false)));
+  $("#btnReset").onclick=()=>{
+    CTL.forEach(c=>adj[c.k]=c.def);syncSliders();setLook("none",true);
+    toast(t("reset"),1500);
+  };
+  $("#btnNew").onclick=()=>{
+    bitmap=null;thumbBmp=null;srcW=srcH=pw=ph=0;splitOn=false;holdOn=false;
+    document.body.classList.remove("has-photo");
+    $("#gl").hidden=true;$("#btnCmp").classList.remove("on");placeSplit();
+    LOOKS.forEach(L=>L.thumbSrc=null);
+  };
+  $("#btnFav").onclick=()=>{favOnly=!favOnly;$("#btnFav").classList.toggle("on",favOnly);renderGrid();};
+  $("#btnShare").onclick=copyRecipe;
+  /* ---------------- install (home screen) ---------------- */
+  let installEvt=null;
+  const standalone=()=>{try{return matchMedia("(display-mode: standalone)").matches||navigator.standalone===true}catch(e){return false}};
+  const iOS=()=>/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+  const installHidden=()=>{try{return localStorage.getItem("fs_install_hide")==="1"}catch(e){return false}};
+  function showInstall(){if(!standalone()&&!installHidden())$("#btnInstall").hidden=false;}
+  function buildInstall(){
+    const box=$("#installBody"),go=$("#installGo");
+    if(iOS()){box.innerHTML='<p>'+t("installIOS")+'</p>';go.hidden=true;}
+    else if(installEvt){box.innerHTML='<p>'+t("installAndroid")+'</p>';go.hidden=false;go.textContent=t("installBtn");}
+    else{box.innerHTML='<p>'+t("installDesktop")+'</p>';go.hidden=true;}
+  }
+  window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();installEvt=e;showInstall();});
+  window.addEventListener("appinstalled",()=>{installEvt=null;$("#btnInstall").hidden=true;$("#installModal").hidden=true;});
+  $("#btnInstall").onclick=()=>{buildInstall();$("#installModal").hidden=false;};
+  $("#installNo").onclick=()=>{$("#installModal").hidden=true;};
+  $("#installNever").onclick=e=>{e.preventDefault();try{localStorage.setItem("fs_install_hide","1")}catch(_){};$("#installModal").hidden=true;$("#btnInstall").hidden=true;};
+  $("#installModal").addEventListener("click",e=>{if(e.target.id==="installModal")$("#installModal").hidden=true;});
+  $("#installGo").onclick=async()=>{
+    if(!installEvt)return;
+    installEvt.prompt();
+    try{await installEvt.userChoice;}catch(_){}
+    installEvt=null;$("#installModal").hidden=true;
+  };
+  if(iOS())showInstall();
+  if("serviceWorker" in navigator){
+    const hadSW=!!navigator.serviceWorker.controller;
+    let reloaded=false;
+    navigator.serviceWorker.addEventListener("controllerchange",()=>{
+      if(!hadSW||reloaded)return;reloaded=true;location.reload();
+    });
+    addEventListener("load",()=>{
+      navigator.serviceWorker.register("sw.js").then(r=>{try{r.update();}catch(e){}}).catch(()=>{});
+    });
+  }
+  addEventListener("load",()=>{loadFuji();});
+  $("#btnAbout").onclick=e=>{e.preventDefault();buildAbout();$("#aboutModal").hidden=false;};
+  $("#aboutClose").onclick=()=>{$("#aboutModal").hidden=true;};
+  $("#aboutModal").addEventListener("click",e=>{if(e.target.id==="aboutModal")$("#aboutModal").hidden=true;});
+  $("#btnExport").onclick=()=>{$("#expModal").hidden=false;$("#expBar").hidden=true;estimate().catch(()=>{});};
+  $("#expCancel").onclick=()=>{$("#expModal").hidden=true;};
+  $("#expModal").addEventListener("click",e=>{if(e.target.id==="expModal")$("#expModal").hidden=true;});
+  $$("#presetSeg button").forEach(b=>b.onclick=()=>{
+    expPreset=b.dataset.preset;
+    $$("#presetSeg button").forEach(x=>x.classList.toggle("on",x===b));
+    queueEstimate();
+  });
+  $$("#fmtSeg button").forEach(b=>b.onclick=()=>{
+    expFmt=b.dataset.fmt;
+    $$("#fmtSeg button").forEach(x=>x.classList.toggle("on",x===b));
+    $("#qWrap").style.display=expFmt==="png"?"none":"block";
+    queueEstimate();
+  });
+  $("#qRange").addEventListener("input",e=>{expQ=+e.target.value;$("#qVal").textContent=expQ+"%";queueEstimate();});
+  $("#expGo").onclick=()=>{$("#expModal").hidden=true;doExport();};
+  $("#btnLang").onclick=()=>{LANG=LANG==="ar"?"en":"ar";applyLang();};
+  $("#btnLiveCam").onclick=startCamera;
+  $("#btnBatch").onclick=openBatch;
+  $("#btnBatch2").onclick=openBatch;
+  $("#camClose").onclick=()=>{stopCamera();$("#camModal").hidden=true;};
+  $("#camShot").onclick=shoot;
+  $("#batchPick").onclick=()=>$("#batchInput").click();
+  $("#batchInput").addEventListener("change",e=>{
+    batchFiles=[...(e.target.files||[])].slice(0,40);e.target.value="";
+    batchBmp0=null;batchThumbCache={};batchStep=1;openBatch();
+  });
+  $$("#batchSeg button").forEach(b=>b.onclick=()=>{
+    batchSize=b.dataset.size;
+    $$("#batchSeg button").forEach(x=>x.classList.toggle("on",x===b));
+  });
+  $$("#batchOutSeg button").forEach(b=>b.onclick=()=>{
+    batchOut=b.dataset.out;
+    $$("#batchOutSeg button").forEach(x=>x.classList.toggle("on",x===b));
+  });
+  $("#batchNext").onclick=enterBatchStep2;
+  $("#batchBack").onclick=()=>{batchStep=1;$("#batchStep2").hidden=true;$("#batchStep1").hidden=false;};
+  $("#batchGo").onclick=runBatch;
+  $("#batchClose").onclick=()=>{$("#batchModal").hidden=true;};
+  $("#lpClose").onclick=()=>{$("#lookModal").hidden=true;};
+  $("#lpUse").onclick=()=>{setLook(lpId,true);$("#lookModal").hidden=true;};
+  const lpBox=$("#lookModal .camstage");
+  const lpMove=e=>{
+    const r=$("#lpCanvas").getBoundingClientRect();
+    lpPos=Math.max(0,Math.min(1,(e.clientX-r.left)/r.width));drawLookPage();
+  };
+  lpBox.addEventListener("pointerdown",e=>{lpBox.setPointerCapture(e.pointerId);lpMove(e);});
+  lpBox.addEventListener("pointermove",e=>{if(e.buttons)lpMove(e);});
+  $("#btnTheme").onclick=()=>setTheme(document.documentElement.dataset.theme==="light"?"dark":"light");
+  $("#lookSearch").addEventListener("input",e=>{query=e.target.value;renderGrid();});
+  window.addEventListener("resize",placeSplit);
+  window.addEventListener("orientationchange",()=>setTimeout(placeSplit,260));
+  window.addEventListener("hashchange",()=>{readHash();setLook(look,true);syncSliders();});
+}
+
+/* ---------------- long-press a look card to favourite ---------------- */
+document.addEventListener("pointerdown",e=>{
+  const card=e.target.closest(".lookcard");if(!card)return;
+  card._t=setTimeout(()=>{card._lp=true;toggleFav(card.dataset.id);},520);
+});
+["pointerup","pointercancel","pointerleave","pointermove"].forEach(ev=>document.addEventListener(ev,e=>{
+  const card=e.target.closest&&e.target.closest(".lookcard");
+  if(card&&card._t){clearTimeout(card._t);card._t=null;}
+  if(!card)$$(".lookcard").forEach(c=>{if(c._t){clearTimeout(c._t);c._t=null;}});
+}));
+
+
+/* ---------------- live camera ---------------- */
+let camStream=null,camRAF=0,camR=null,camVideo=null;
+function camChips(){
+  const row=$("#camLooks");row.innerHTML="";
+  for(const L of LOOKS){
+    const b=document.createElement("button");
+    b.className="cat"+(L.id===look?" on":"");
+    b.textContent=L.nm||L[LANG];
+    b.onclick=()=>{
+      look=L.id;
+      if(camR)camR.setLUT(lutFor(L.id));
+      [...row.children].forEach(x=>x.classList.toggle("on",x===b));
+    };
+    row.append(b);
+  }
+}
+async function startCamera(){
+  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){toast(t("noCam"),3400);return;}
+  $("#camModal").hidden=false;
+  $("#camHint").textContent=t("camHint");
+  camChips();
+  try{
+    camStream=await navigator.mediaDevices.getUserMedia({
+      video:{facingMode:{ideal:"environment"},width:{ideal:1920},height:{ideal:1440}},audio:false});
+  }catch(e){$("#camModal").hidden=true;toast(t("camFail"),4200);return;}
+  camVideo=document.createElement("video");
+  camVideo.playsInline=true;camVideo.muted=true;camVideo.autoplay=true;
+  camVideo.setAttribute("playsinline","");
+  camVideo.style.cssText="position:fixed;width:2px;height:2px;opacity:.01;pointer-events:none;inset-block-end:0;inset-inline-start:0";
+  document.body.append(camVideo);
+  camVideo.srcObject=camStream;
+  try{const p=camVideo.play();if(p&&p.catch)p.catch(()=>{});}catch(e){}
+  let tries=0;
+  const boot=()=>{
+    if(!camStream||!camVideo)return;
+    const w=camVideo.videoWidth,h=camVideo.videoHeight;
+    if(w&&h){
+      const sc=Math.min(1,1200/Math.max(w,h));
+      const cv=$("#camCanvas");cv.width=Math.round(w*sc);cv.height=Math.round(h*sc);
+      camR=makeRenderer(cv);
+      if(!camR){toast(t("webgl"),3000);stopCamera();$("#camModal").hidden=true;return;}
+      camR.setLUT(lutFor(look));
+      camLoop();
+      return;
+    }
+    if(++tries<50){setTimeout(boot,140);return;}
+    toast(t("camFail"),4000);stopCamera();$("#camModal").hidden=true;
+  };
+  boot();
+}
+function camLoop(){
+  if(!camStream||!camR||!camVideo)return;
+  if(camVideo.readyState>=2){
+    camR.setImage(camVideo);
+    camR.draw({...uniforms(),split:0,splitPos:1});
+  }
+  camRAF=requestAnimationFrame(camLoop);
+}
+function stopCamera(){
+  if(camRAF)cancelAnimationFrame(camRAF);camRAF=0;
+  if(camStream){camStream.getTracks().forEach(tr=>tr.stop());camStream=null;}
+  if(camVideo){camVideo.pause();camVideo.srcObject=null;if(camVideo.parentNode)camVideo.remove();camVideo=null;}
+  camR=null;
+}
+async function shoot(){
+  if(!camVideo)return;
+  const w=camVideo.videoWidth||1280,h=camVideo.videoHeight||960;
+  const cap=Math.min(1,3000/Math.max(w,h));
+  const cv=document.createElement("canvas");
+  cv.width=Math.round(w*cap);cv.height=Math.round(h*cap);
+  cv.getContext("2d").drawImage(camVideo,0,0,cv.width,cv.height);
+  const blob=await new Promise(r=>cv.toBlob(r,"image/jpeg",.94));
+  if(!blob){toast(t("fail"),3000);return;}
+  stopCamera();$("#camModal").hidden=true;
+  await openFile(new File([blob],"camera-"+Date.now()+".jpg",{type:"image/jpeg"}));
+}
+
+/* ---------------- batch ---------------- */
+let batchFiles=[],batchSize="full";
+function cropForRatio(w,h,ta){
+  const sa=w/h;let cw=1,ch=1;
+  if(sa>ta)cw=ta/sa;else ch=sa/ta;
+  return [(1-cw)/2,(1-ch)/2,cw,ch];
+}
+async function renderToBlob(bmp,tw,th,crop,q,lookId){
+  const cv=document.createElement("canvas");cv.width=tw;cv.height=th;
+  let r=null;try{r=makeRenderer(cv);}catch(e){}
+  if(!r)return null;
+  r.setImage(bmp);r.setLUT(lutFor(lookId||look));
+  const u={...uniforms(),split:0,crop:crop};
+  const bands=Math.max(1,Math.min(10,Math.round(tw*th/2.2e6)));
+  for(let i=0;i<bands;i++){
+    const y=Math.round(th*i/bands),hh=Math.round(th*(i+1)/bands)-y;
+    r.draw(u,y,hh);
+    await frame();
+  }
+  return await new Promise(res=>cv.toBlob(res,"image/jpeg",q));
+}
+const CRC_T=(()=>{const tb=new Uint32Array(256);
+  for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;tb[n]=c>>>0;}
+  return tb;})();
+function crc32(u8){let c=0xFFFFFFFF;for(let i=0;i<u8.length;i++)c=CRC_T[(c^u8[i])&0xFF]^(c>>>8);return (c^0xFFFFFFFF)>>>0;}
+function makeZip(files){
+  const enc=new TextEncoder(),parts=[],central=[];let off=0;
+  for(const f of files){
+    const name=enc.encode(f.name),crc=crc32(f.data),len=f.data.length;
+    const lh=new DataView(new ArrayBuffer(30));
+    lh.setUint32(0,0x04034b50,true);lh.setUint16(4,20,true);lh.setUint16(6,0,true);lh.setUint16(8,0,true);
+    lh.setUint16(10,0,true);lh.setUint16(12,0x21,true);lh.setUint32(14,crc,true);
+    lh.setUint32(18,len,true);lh.setUint32(22,len,true);lh.setUint16(26,name.length,true);lh.setUint16(28,0,true);
+    parts.push(new Uint8Array(lh.buffer),name,f.data);
+    const cd=new DataView(new ArrayBuffer(46));
+    cd.setUint32(0,0x02014b50,true);cd.setUint16(4,20,true);cd.setUint16(6,20,true);cd.setUint16(8,0,true);
+    cd.setUint16(10,0,true);cd.setUint16(12,0x21,true);cd.setUint32(16,crc,true);cd.setUint32(20,len,true);
+    cd.setUint32(24,len,true);cd.setUint16(28,name.length,true);cd.setUint32(42,off,true);
+    central.push(new Uint8Array(cd.buffer),name);
+    off+=30+name.length+len;
+  }
+  const cdSize=central.reduce((a,b)=>a+b.length,0);
+  const end=new DataView(new ArrayBuffer(22));
+  end.setUint32(0,0x06054b50,true);end.setUint16(8,files.length,true);end.setUint16(10,files.length,true);
+  end.setUint32(12,cdSize,true);end.setUint32(16,off,true);
+  return new Blob([...parts,...central,new Uint8Array(end.buffer)],{type:"application/zip"});
+}
+function openBatch(){
+  $("#batchModal").hidden=false;
+  $("#batchStep1").hidden=false;$("#batchStep2").hidden=true;
+  $("#batchCount").textContent=String(batchFiles.length);
+  $("#batchNext").disabled=!batchFiles.length;
+  $("#batchBar").hidden=true;$("#batchStatus").hidden=true;
+}
+async function enterBatchStep2(){
+  if(!batchFiles.length)return;
+  $("#batchStep1").hidden=true;$("#batchStep2").hidden=false;
+  if(!batchLookId)batchLookId=look;
+  if(!batchBmp0){
+    try{batchBmp0=await decode(batchFiles[0]);}catch(e){batchBmp0=null;}
+  }
+  renderBatchGrid();
+  drawBatchPreview();
+  renderBatchThumbs();
+}
+function renderBatchGrid(){
+  const box=$("#batchLooks");if(!box)return;box.innerHTML="";
+  for(const L of LOOKS){
+    const b=document.createElement("button");
+    b.className="lookcard"+(L.id===batchLookId?" on":"");
+    b.dataset.id=L.id;
+    b.innerHTML='<span class="thumb"><img alt="" hidden><span class="none"></span></span>'+
+      '<span class="nm">'+(L.nm||L[LANG])+'</span>';
+    b.onclick=()=>{batchLookId=L.id;renderBatchGrid();drawBatchPreview();};
+    box.append(b);
+    if(batchThumbCache[L.id]){
+      const img=b.querySelector("img");img.src=batchThumbCache[L.id];img.hidden=false;
+      const nn=b.querySelector(".none");if(nn)nn.style.display="none";
+    }
+  }
+}
+async function renderBatchThumbs(){
+  if(!batchBmp0)return;
+  const cv=document.createElement("canvas");cv.width=cv.height=104;
+  let r=null;try{r=makeRenderer(cv);}catch(e){}
+  if(!r)return;
+  r.setImage(batchBmp0);
+  const crop=squareCrop(batchBmp0.width,batchBmp0.height);
+  for(const L of LOOKS){
+    r.setLUT(lutFor(L.id));
+    r.draw({...baseU((L.g||0)/100),crop},0,0);
+    let url=null;try{url=cv.toDataURL("image/jpeg",.7);}catch(e){}
+    if(!url)continue;
+    batchThumbCache[L.id]=url;
+    const card=$('#batchLooks .lookcard[data-id="'+L.id+'"]');
+    if(card){const img=card.querySelector("img");img.src=url;img.hidden=false;const nn=card.querySelector(".none");if(nn)nn.style.display="none";}
+    await new Promise(res=>setTimeout(res,0));
+  }
+}
+function drawBatchPreview(){
+  const cv=$("#batchPrev");
+  if(!cv||!batchBmp0)return;
+  const ar=batchBmp0.width/batchBmp0.height;
+  const W=Math.min(560,Math.max(260,(cv.parentElement&&cv.parentElement.clientWidth||480)-40));
+  cv.width=Math.round(W);cv.height=Math.max(1,Math.round(W/ar));
+  let r=null;try{r=makeRenderer(cv);}catch(e){}
+  if(!r)return;
+  r.setImage(batchBmp0);
+  r.setLUT(lutFor(batchLookId||look));
+  r.draw({...baseU(0),crop:[0,0,1,1]});
+}
+async function runBatch(){
+  if(!batchFiles.length)return;
+  $("#batchGo").disabled=true;$("#batchBar").hidden=false;$("#batchStatus").hidden=false;
+  const n=batchFiles.length,entries=[];
+  for(let i=0;i<n;i++){
+    $("#batchFill").style.width=Math.round((i/n)*100)+"%";
+    $("#batchStatus").textContent=tpl("batchWorking",{i:i+1,n:n});
+    await frame();
+    let bmp=null;
+    try{bmp=await decode(batchFiles[i]);}catch(e){continue;}
+    let tw,th,crop;
+    if(batchSize==="ig"){tw=1080;th=1350;crop=cropForRatio(bmp.width,bmp.height,tw/th);}
+    else{
+      const cap=Math.min(1,4000/Math.max(bmp.width,bmp.height));
+      tw=Math.max(1,Math.round(bmp.width*cap));th=Math.max(1,Math.round(bmp.height*cap));crop=[0,0,1,1];
+    }
+    const blob=await renderToBlob(bmp,tw,th,crop,.92,batchLookId||look);
+    if(blob){
+      const buf=new Uint8Array(await blob.arrayBuffer());
+      entries.push({name:"film-studio-"+String(i+1).padStart(2,"0")+".jpg",data:buf});
+    }
+  }
+  $("#batchFill").style.width="100%";
+  if(!entries.length){$("#batchStatus").textContent=t("fail");$("#batchGo").disabled=false;return;}
+  const L2=LOOKS.find(x=>x.id===(batchLookId||look))||LOOKS[0];
+  const slug=(L2.nm||L2[LANG]||"look").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"").slice(0,28)||"look";
+  if(batchOut==="files"){
+    let firstTime=false;
+    try{firstTime=localStorage.getItem("fs_batch_multi")!=="1";}catch(e){}
+    if(firstTime){
+      const note=$("#batchMultiNote");if(note)note.hidden=false;
+      toast(t("batchMultiNote"),6000);
+      try{localStorage.setItem("fs_batch_multi","1");}catch(e){}
+    }
+    for(let i=0;i<entries.length;i++){
+      const blob=new Blob([entries[i].data],{type:"image/jpeg"});
+      const a=document.createElement("a");
+      a.href=URL.createObjectURL(blob);
+      a.download="film-studio-"+slug+"-"+String(i+1).padStart(2,"0")+".jpg";
+      document.body.append(a);a.click();a.remove();
+      const href=a.href;
+      setTimeout(()=>URL.revokeObjectURL(href),60000);
+      $("#batchStatus").textContent=tpl("batchWorking",{i:i+1,n:entries.length});
+      await new Promise(r=>setTimeout(r,420));
+    }
+  }else{
+    const zip=makeZip(entries);
+    const a=document.createElement("a");
+    a.href=URL.createObjectURL(zip);
+    a.download="film-studio-batch-"+Date.now()+".zip";
+    document.body.append(a);a.click();a.remove();
+    setTimeout(()=>URL.revokeObjectURL(a.href),30000);
+  }
+  $("#batchStatus").textContent=tpl("batchDone",{n:entries.length});
+  $("#batchGo").disabled=false;
+  toast(tpl("batchDone",{n:entries.length}),4000);
+}
+
+/* ---------------- one page per look ---------------- */
+let lpId="none",lpPos=.5,lpR=null;
+function openLookPage(id){
+  if(!bitmap){setLook(id);toast(t("needPhoto"),2800);return;}
+  lpId=id;lpPos=.5;
+  const L=LOOKS.find(x=>x.id===id)||LOOKS[0];
+  $("#lpName").textContent=L.nm||L[LANG];
+  $("#lpSrc").textContent=(L.p?L[LANG]+" · ":"")+srcLine(L);
+  $("#lookModal").hidden=false;
+  drawLookPage();
+}
+function drawLookPage(){
+  const cv=$("#lpCanvas");
+  const sc=Math.min(1,900/pw);
+  cv.width=Math.max(1,Math.round(pw*sc));cv.height=Math.max(1,Math.round(ph*sc));
+  lpR=makeRenderer(cv);if(!lpR)return;
+  const L=LOOKS.find(x=>x.id===lpId)||LOOKS[0];
+  lpR.setImage(bitmap);lpR.setLUT(lutFor(lpId));
+  lpR.draw({...baseU((L.g||0)/100),split:1,splitPos:lpPos,crop:[0,0,1,1]});
+  const box=cv.parentElement,cr=cv.getBoundingClientRect(),br=box.getBoundingClientRect();
+  const ln=$("#lpSplit");
+  if(cr.width){
+    ln.style.display="block";
+    ln.style.left=(cr.left-br.left+lpPos*cr.width-1)+"px";
+    ln.style.top=(cr.top-br.top)+"px";
+    ln.style.height=cr.height+"px";
+  }
+}
+
+/* ---------------- theme ---------------- */
+function setTheme(mode){
+  document.documentElement.dataset.theme=mode;
+  try{localStorage.setItem("fs_theme",mode);}catch(e){}
+}
+function initTheme(){
+  let m="dark";
+  try{m=localStorage.getItem("fs_theme")||"dark";}catch(e){}
+  document.documentElement.dataset.theme=m;
+}
+
+/* ---------------- boot ---------------- */
+function stripPreview(){
+  const box=$("#stripPreview");if(!box)return;
+  const list=LOOKS.filter(L=>L.sw).slice(1).filter((L,i)=>i%4===0).slice(0,12);
+  list.forEach(L=>{
+    const d=document.createElement("span");d.className="mini";
+    d.innerHTML='<span style="background:radial-gradient(130% 130% at 32% 22%,'+L.sw+' 0%,'+L.sw+'cc 52%,#0b0b0e 132%)"></span>';
+    box.append(d);
+  });
+}
+initTheme();applyLang();wire();renderGrid();stripPreview();readHash();
+setLook(look,true);syncSliders();
+</script>
+</body>
+</html>
