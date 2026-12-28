@@ -398,6 +398,9 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border:0;border-radiu
       </label>
       <div class="chiprow" id="cats"></div>
       <div class="lookgrid" id="looks"></div>
+      <div class="fjhead"><span class="fjdot"></span><span class="fjname">Fujilab</span><span class="fjwho" data-i18n="fujiWho">Matthew Greenberg · ١٥ ملف LUT</span></div>
+      <div class="lookgrid" id="looksFuji"></div>
+      <p class="fjnote" data-i18n="fujiNote">هذي الـ١٥ ملف LUT مال Matt Greenberg (fujilab)، مستخدمة بإذنه. الباقي محاكاة من عندنا.</p>
       <div class="prov" id="prov"></div>
     </div>
 
@@ -628,6 +631,47 @@ const LOOKS=[
  {id:"monohard",nm:"Kodak Tri-X 400",cat:"bw",ar:"أبيض وأسود حاد",en:"Mono Hard",sw:"#efefef",g:45,ins:["أبيض وأسود ٤٠٠ ISO حبيبي","grainy 400-speed black and white"],p:{mono:1,contrast:1.45,gamma:.95}},
  {id:"monosoft",nm:"Ilford Delta 100",cat:"bw",ar:"أبيض وأسود ناعم",en:"Mono Soft",sw:"#c9c9c9",g:18,ins:["أبيض وأسود ١٠٠ ISO ناعم","smooth 100-speed black and white"],p:{mono:1,contrast:.9,lift:.05}}
 ];
+/* ---- Fujilab: Matt Greenberg's own .3dl LUT files, used with his permission ---- */
+const FUJI=[
+ {id:"fj-provia",f:"Fuji XTrans III - Provia.3dl",ar:"بروفيا",en:"Provia",sw:"#7fa9c9"},
+ {id:"fj-velvia",f:"Fuji XTrans III - Velvia.3dl",ar:"فيلفيا",en:"Velvia",sw:"#c94f6b"},
+ {id:"fj-astia",f:"Fuji XTrans III - Astia.3dl",ar:"أستيا",en:"Astia",sw:"#d9a2a2"},
+ {id:"fj-classicchrome",f:"Fuji XTrans III - Classic Chrome.3dl",ar:"كلاسيك كروم",en:"Classic Chrome",sw:"#9a8f7d"},
+ {id:"fj-proneghi",f:"Fuji XTrans III - Pro Neg Hi.3dl",ar:"برو نيج هاي",en:"Pro Neg Hi",sw:"#b5a08a"},
+ {id:"fj-pronegstd",f:"Fuji XTrans III - Pro Neg Std.3dl",ar:"برو نيج ستاندرد",en:"Pro Neg Std",sw:"#b9b2a6"},
+ {id:"fj-acros",f:"Fuji XTrans III - Acros.3dl",ar:"أكروس",en:"Acros",sw:"#9c9c9c"},
+ {id:"fj-acros-g",f:"Fuji XTrans III - Acros+G.3dl",ar:"أكروس + أخضر",en:"Acros+G",sw:"#8f9a8f"},
+ {id:"fj-acros-r",f:"Fuji XTrans III - Acros+R.3dl",ar:"أكروس + أحمر",en:"Acros+R",sw:"#a08f8f"},
+ {id:"fj-acros-ye",f:"Fuji XTrans III - Acros+Ye.3dl",ar:"أكروس + أصفر",en:"Acros+Ye",sw:"#a3a08f"},
+ {id:"fj-mono",f:"Fuji XTrans III - Mono.3dl",ar:"مونو",en:"Mono",sw:"#9c9c9c"},
+ {id:"fj-mono-g",f:"Fuji XTrans III - Mono+G.3dl",ar:"مونو + أخضر",en:"Mono+G",sw:"#8f9a8f"},
+ {id:"fj-mono-r",f:"Fuji XTrans III - Mono+R.3dl",ar:"مونو + أحمر",en:"Mono+R",sw:"#a08f8f"},
+ {id:"fj-mono-ye",f:"Fuji XTrans III - Mono+Ye.3dl",ar:"مونو + أصفر",en:"Mono+Ye",sw:"#a3a08f"},
+ {id:"fj-sepia",f:"Fuji XTrans III - Sepia.3dl",ar:"سيبيا",en:"Sepia",sw:"#b08a63"}
+];
+FUJI.forEach(f=>{
+  LOOKS.push({id:f.id,cat:"fujilab",nm:f.en,ar:f.ar,en:f.en,sw:f.sw,g:0,p:null,lut:null,file:f.f,
+    ins:["ملف LUT من fujilab — Matthew Greenberg","LUT file from fujilab — Matthew Greenberg"]});
+});
+let fujiStarted=false;
+async function loadFuji(){
+  if(fujiStarted)return;fujiStarted=true;
+  await Promise.all(FUJI.map(async f=>{
+    const L=LOOKS.find(x=>x.id===f.id);if(!L)return;
+    try{
+      const res=await fetch("luts/"+encodeURIComponent(f.f));
+      if(!res.ok)return;
+      const src=parse3dl(await res.text());
+      if(!src)return;
+      const data=resampleLUT(src);
+      L.lut=data;lutCache.set(L.id,data);
+    }catch(e){}
+  }));
+  renderFuji();
+  if(thumbBmp){try{await buildThumbs();}catch(e){}}
+  if(renderer)renderer.setLUT(lutFor(look));
+}
+
 
 /* ---------------- i18n ---------------- */
 const T={
@@ -643,6 +687,8 @@ const T={
   cmp:"قبل / بعد",hold:"الأصل",reset:"إعادة ضبط",newPhoto:"صورة جديدة",export:"تصدير",
   looksTitle:"المزاجات",favs:"المفضلة",tuneTitle:"التحكم",tuneSub:"شريط لكل إعداد",
   share:"نسخ رابط الوصفة",footCollab:"بالتعاون مع",about:"حول التطبيق",
+  fujiWho:"Matthew Greenberg · ١٥ ملف LUT",fujiSrc:"ملف LUT · fujilab",
+  fujiNote:"هذي الـ١٥ ملف LUT مال Matt Greenberg (fujilab)، مستخدمة بإذنه. الباقي محاكاة من عندنا.",
   install:"تثبيت",installTitle:"ثبّت استوديو الأفلام",installBtn:"تثبيت التطبيق",installNo:"مو هسه",installNever:"لا تعرضها مرة ثانية",
   installAndroid:"اضغط «تثبيت التطبيق» تحت وراح يسألك المتصفح تأكيد. بعدها الأيقونة تصير على شاشتك، وتفتح بملء الشاشة بدون شريط المتصفح.",
   installIOS:"من سفاري: اضغط زر المشاركة (المربع الي بيه سهم) تحت، انزل بالقائمة واختار «إضافة إلى الشاشة الرئيسية»، وبعدها «إضافة».",
@@ -691,6 +737,8 @@ const T={
   cmp:"Before / after",hold:"Original",reset:"Reset",newPhoto:"New photo",export:"Export",
   looksTitle:"Moods",favs:"Favourites",tuneTitle:"Controls",tuneSub:"One slider each",
   share:"Copy recipe link",footCollab:"In collaboration with",about:"About",
+  fujiWho:"Matthew Greenberg · 15 LUT files",fujiSrc:"LUT file · fujilab",
+  fujiNote:"These 15 LUT files are Matt Greenberg's (fujilab), used with his permission. Everything else is our own simulation.",
   install:"Install",installTitle:"Install Film Studio",installBtn:"Install app",installNo:"Not now",installNever:"Don't show again",
   installAndroid:"Tap Install app below and confirm in the browser prompt. The icon lands on your home screen and opens full screen, without the browser bar.",
   installIOS:"In Safari: tap the Share button at the bottom, scroll down, choose Add to Home Screen, then Add.",
@@ -796,7 +844,7 @@ function lutFor(id){
   if(lutCache.has(id))return lutCache.get(id);
   const L=LOOKS.find(x=>x.id===id);
   if(L&&L.lut){lutCache.set(id,L.lut);return L.lut;}
-  const data=L&&L.p?buildLUT(L.p):null;
+  const data=L&&L.p?buildLUT(L.p):buildLUT({});
   lutCache.set(id,data);return data;
 }
 
@@ -951,6 +999,11 @@ function makeRenderer(canvas){
 .lookcard .nm{font-size:10px;color:var(--ink);line-height:1.22;font-weight:600;letter-spacing:.1px;
   display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;max-width:100%}
 .lookcard .sub{font-size:9.5px;color:var(--dim);line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.fjhead{display:flex;align-items:center;gap:9px;margin:18px 0 10px;padding-top:15px;border-top:1px solid rgba(226,177,104,.22)}
+.fjdot{width:7px;height:7px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 4px rgba(226,177,104,.13);flex:0 0 auto}
+.fjname{font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--gold2)}
+.fjwho{font-size:11px;color:var(--dim2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fjnote{font-size:10.5px;color:var(--dim2);line-height:1.65;margin-top:9px;max-width:600px}
 .lookcard .src{font-size:9px;color:var(--dim2);line-height:1.3;display:-webkit-box;
   -webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .lookcard.on .nm{color:var(--gold2)}
@@ -1117,6 +1170,22 @@ function srcLine(L){
   if(!L.p)return t("srcNone");
   return (LANG==="ar"?"المصدر: ":"Source: ")+L.ins[LANG==="ar"?0:1];
 }
+function renderFuji(){
+  const box=$("#looksFuji");if(!box)return;box.innerHTML="";
+  for(const f of FUJI){
+    const L=LOOKS.find(x=>x.id===f.id);if(!L)continue;
+    const b=document.createElement("button");
+    b.className="lookcard"+(L.id===look?" on":"")+(favs.has(L.id)?" fav":"");
+    b.dataset.id=L.id;
+    b.innerHTML='<span class="thumb"><img alt="" hidden><span class="none"></span></span>'+
+      '<span class="nm">'+L.nm+'</span><span class="sub">'+L[LANG]+'</span>'+
+      '<span class="src">'+t("fujiSrc")+'</span>';
+    b.onclick=()=>setLook(L.id);
+    box.append(b);
+    const img=b.querySelector("img");
+    if(L.thumbSrc){img.src=L.thumbSrc;img.hidden=false;}
+  }
+}
 function buildCats(){
   const row=$("#cats");row.innerHTML="";
   const mk=(k,label)=>{
@@ -1131,6 +1200,7 @@ function buildCats(){
 function visibleLooks(){
   const q=query.trim().toLowerCase();
   return LOOKS.filter(L=>{
+    if(L.cat==="fujilab")return false;
     if(favOnly&&!favs.has(L.id))return false;
     if(catSel&&L.cat!==catSel)return false;
     if(q){
@@ -1369,21 +1439,26 @@ function parseCube(text){
   return {n,vals,order:"rgb"};
 }
 function parse3dl(text){
-  const lines=text.split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
+  const lines=text.split(/\r?\n/).map(x=>x.trim()).filter(x=>x&&x[0]!=="#");
   let idx=0,n=0;
   if(/^3DMESH/i.test(lines[0]||""))idx=1;
   const head=(lines[idx]||"").split(/\s+/).map(Number);
-  if(head.length===3&&head[0]===0&&!isNaN(head[1])){n=head[1]+1;idx++;}
+  if(head.length>3&&head.every(v=>!isNaN(v))){n=head.length;idx++;}
+  else if(head.length===3&&head[0]===0&&!isNaN(head[1])){n=head[1]+1;idx++;}
   else if(head.length===1&&!isNaN(head[0])){n=head[0];idx++;}
-  const vals=[];
+  const raw=[];
   for(let i=idx;i<lines.length;i++){
     const q=lines[i].split(/\s+/).map(Number);
     if(q.length<3||isNaN(q[0])||isNaN(q[1])||isNaN(q[2]))continue;
-    vals.push(q[0]/1023,q[1]/1023,q[2]/1023);
+    raw.push(q[0],q[1],q[2]);
   }
-  const count=vals.length/3;
+  const count=raw.length/3;
   if(!n&&count>0)n=Math.round(Math.cbrt(count));
   if(!n||n*n*n!==count)return null;
+  let mx=0;for(let i=0;i<raw.length;i++)if(raw[i]>mx)mx=raw[i];
+  const div=mx>1023?4095:1023;
+  const vals=new Array(raw.length);
+  for(let i=0;i<raw.length;i++)vals[i]=raw[i]/div;
   return {n,vals,order:"bgr"};
 }
 function resampleLUT(src){
@@ -1648,7 +1723,7 @@ function applyLang(){
   const fbTa=$("#fbText");if(fbTa)fbTa.placeholder=t("fbPh");
   $("#fbClose").onclick=closeFeedback;
   $("#fbSend").onclick=sendFeedback;
-  buildCats();buildCurve();buildCrop();buildSliders();renderGrid();buildAbout();
+  buildCats();buildCurve();buildCrop();buildSliders();renderGrid();renderFuji();buildAbout();
   try{localStorage.setItem("fs_lang",LANG);}catch(e){}
 }
 
@@ -1756,6 +1831,7 @@ function wire(){
   if("serviceWorker" in navigator){
     addEventListener("load",()=>{navigator.serviceWorker.register("sw.js").catch(()=>{});});
   }
+  addEventListener("load",()=>{loadFuji();});
   $("#btnAbout").onclick=e=>{e.preventDefault();buildAbout();$("#aboutModal").hidden=false;};
   $("#aboutClose").onclick=()=>{$("#aboutModal").hidden=true;};
   $("#aboutModal").addEventListener("click",e=>{if(e.target.id==="aboutModal")$("#aboutModal").hidden=true;});
