@@ -969,11 +969,12 @@ uniform float u_exposure,u_temp,u_tint,u_contrast,u_high,u_shadow,u_white,u_blac
 uniform float u_vibrance,u_sat,u_grain,u_grainSize,u_vignette,u_rolloff,u_chrome,u_chromeBlue,u_fade;
 uniform vec2 u_res;uniform float u_seed,u_split,u_splitPos;uniform vec4 u_crop;
 uniform float u_angle,u_aspect;
-uniform sampler2D u_curve;uniform float u_curveOn;
+uniform sampler2D u_curve;uniform float u_curveOn;uniform vec2 u_band;
 float luma(vec3 c){return dot(c,vec3(.299,.587,.114));}
 float hash(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
 void main(){
-  vec2 sv=v_uv-0.5;
+  vec2 uv=vec2(v_uv.x,mix(u_band.x,u_band.y,v_uv.y));
+  vec2 sv=uv-0.5;
   float ca=cos(u_angle),sa=sin(u_angle);
   sv=mat2(ca,-sa,sa,ca)*sv;
   sv*=1.0/(abs(ca)+abs(sa));
@@ -1020,15 +1021,15 @@ void main(){
   col=mix(vec3(l2),col,1.0+u_vibrance*(1.0-s2));
   col=mix(vec3(l2),col,1.0+u_sat);
   if(u_grain>0.001){
-    vec2 gp=floor(v_uv*u_res/max(u_grainSize,0.6));
+    vec2 gp=floor(uv*u_res/max(u_grainSize,0.6));
     float g=(hash(gp+u_seed)-0.5)*u_grain*(0.55+0.45*(1.0-l2));
     col+=g*0.22;
   }
   if(u_vignette>0.001){
-    vec2 d=v_uv-0.5;d.x*=u_aspect;float v=1.0-u_vignette*1.05*dot(d,d)*1.9;
+    vec2 d=uv-0.5;d.x*=u_aspect;float v=1.0-u_vignette*1.05*dot(d,d)*1.9;
     col*=clamp(v,0.0,1.0);
   }
-  if(u_split>0.5&&v_uv.x<u_splitPos) col=c;
+  if(u_split>0.5&&uv.x<u_splitPos) col=c;
   fragColor=vec4(clamp(col,0.0,1.0),1.0);
 }`;
 function makeRenderer(canvas){
@@ -1042,7 +1043,7 @@ function makeRenderer(canvas){
   if(!gl.getProgramParameter(prog,gl.LINK_STATUS))throw new Error(gl.getProgramInfoLog(prog));
   gl.useProgram(prog);gl.bindVertexArray(gl.createVertexArray());
   const U=n=>gl.getUniformLocation(prog,n),names={};
-  ["u_img","u_lut","u_lutSize","u_hasLut","u_intensity","u_exposure","u_temp","u_tint","u_contrast","u_high","u_shadow","u_white","u_black","u_vibrance","u_sat","u_grain","u_grainSize","u_vignette","u_rolloff","u_chrome","u_chromeBlue","u_fade","u_res","u_seed","u_split","u_splitPos","u_crop","u_angle","u_aspect","u_curve","u_curveOn"].forEach(n=>names[n]=U(n));
+  ["u_img","u_lut","u_lutSize","u_hasLut","u_intensity","u_exposure","u_temp","u_tint","u_contrast","u_high","u_shadow","u_white","u_black","u_vibrance","u_sat","u_grain","u_grainSize","u_vignette","u_rolloff","u_chrome","u_chromeBlue","u_fade","u_res","u_seed","u_split","u_splitPos","u_crop","u_angle","u_aspect","u_curve","u_curveOn","u_band"].forEach(n=>names[n]=U(n));
   const imgTex=gl.createTexture(),lutTex=gl.createTexture(),curveTex=gl.createTexture();
   let curveVer=-1;
   let hasLut=0;
@@ -1089,6 +1090,8 @@ function makeRenderer(canvas){
       const cp=u.crop||[0,0,1,1];
       gl.uniform4f(names.u_crop,cp[0],cp[1],cp[2],cp[3]);
       gl.uniform2f(names.u_res,w,h);
+      const by=bandY||0,bh=bandH||h;
+      gl.uniform2f(names.u_band,by/h,(by+bh)/h);
       gl.drawArrays(gl.TRIANGLES,0,3);
     }
   };
