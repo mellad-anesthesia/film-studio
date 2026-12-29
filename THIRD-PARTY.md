@@ -30,6 +30,24 @@ They are included **with his written permission**, on the same basis and from th
 source as the LUT files above, granted to the site owner on 28 December 2026. The recipe
 names are unchanged from his repository.
 
+## HEIC decoding — `libheif-bundle.js`
+
+`libheif-bundle.js` is the WebAssembly build of **libheif** (version 1.23.7,
+`github.com/strukturag/libheif`, LGPL-3.0), packaged for the browser by **libheif-js**
+(`github.com/catdad-experiments/libheif-js`, MIT). It is an unmodified copy of
+`libheif-wasm/libheif-bundle.js` from that npm package: the libheif WebAssembly module
+with its binary embedded, so the whole decoder is one file.
+
+It exists so an iPhone or iPad HEIC photo can be decoded inside the browser: the file is
+read locally, decoded on the device, and never uploaded. Nothing else in the site depends
+on it — it is downloaded only when a HEIC is opened, or quietly in the background after
+the page has loaded.
+
+The LGPL-3.0 text that covers libheif is in `libheif-LICENSE.txt`. To exercise the right to
+modify and relink, replace `libheif-bundle.js` in this repository with a build of your own;
+the app loads it as a plain script and makes no assumption about its contents beyond the
+public libheif API (`HeifDecoder`, `display`).
+
 ## Everything else
 
 The remaining 47 looks (the ones above the Fujilab group) are not files and are not his.
