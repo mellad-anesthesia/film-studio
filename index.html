@@ -2092,7 +2092,14 @@ function wire(){
   $("#btnAbout").onclick=e=>{e.preventDefault();buildAbout();$("#aboutModal").hidden=false;};
   $("#aboutClose").onclick=()=>{$("#aboutModal").hidden=true;};
   $("#aboutModal").addEventListener("click",e=>{if(e.target.id==="aboutModal")$("#aboutModal").hidden=true;});
-  $("#btnExport").onclick=()=>{$("#expModal").hidden=false;$("#expBar").hidden=true;estimate().catch(()=>{});};
+  $("#btnExport").onclick=()=>{
+    /* every export starts at full resolution; a size picked last time must not
+       carry over, or a later download silently comes out at Instagram size */
+    expPreset="full";
+    $$("#presetSeg button").forEach(b=>b.classList.toggle("on",b.dataset.preset==="full"));
+    $("#cropNote").hidden=true;
+    $("#expModal").hidden=false;$("#expBar").hidden=true;estimate().catch(()=>{});
+  };
   $("#expCancel").onclick=()=>{$("#expModal").hidden=true;};
   $("#expModal").addEventListener("click",e=>{if(e.target.id==="expModal")$("#expModal").hidden=true;});
   $$("#presetSeg button").forEach(b=>b.onclick=()=>{
