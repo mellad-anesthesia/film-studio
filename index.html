@@ -444,9 +444,9 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border:0;border-radiu
   </section>
 </div>
 
-<input type="file" id="filePick" accept="image/*,.cr3,.CR3,.nef,.NEF,.arw,.ARW,.dng,.DNG,.raf,.RAF,.rw2,.RW2" hidden>
+<input type="file" id="filePick" accept="image/*,.heic,.HEIC,.heif,.HEIF,.hif,.HIF,.cr3,.CR3,.nef,.NEF,.arw,.ARW,.dng,.DNG,.raf,.RAF,.rw2,.RW2" hidden>
 <input type="file" id="fileCam" accept="image/*" capture="environment" hidden>
-<input type="file" id="batchInput" accept="image/*" multiple hidden>
+<input type="file" id="batchInput" accept="image/*,.heic,.HEIC,.heif,.HEIF,.hif,.HIF" multiple hidden>
 <input type="file" id="lutInput" accept=".cube,.CUBE,.3dl,.3DL" hidden>
 
 <div class="modal" id="expModal" hidden>
@@ -788,7 +788,8 @@ const T={
   disclaimer:"أسماء الأفلام المذكورة علامات تجارية لأصحابها. هذه محاكاة غير رسمية، وما أكو أي ارتباط أو رعاية من أي شركة أفلام.",
   srcLine:"المصدر: {s} · إعداد أصلي داخل التطبيق",srcNone:"الصورة كما هي، بدون أي مزاج",
   prep:"جاري التجهيز…",exporting:"جاري التصدير…",done:"تم التنزيل",loading:"جاري فتح الصورة…",
-  fail:"ما قدرنا نفتح هذه الصورة. جرّب JPG أو PNG.",webgl:"متصفحك ما يدعم WebGL2.",
+  fail:"ما قدرنا نفتح هذه الصورة. جرّب JPG أو PNG أو HEIC.",webgl:"متصفحك ما يدعم WebGL2.",
+  heicOpen:"جاري فك صورة HEIC…",heicBadge:"HEIC · فُكّت داخل المتصفح",heicFail:"ما قدرنا نفك صورة HEIC. جرّب تحوّلها JPG.",
   capped:"الجهاز يحد أقصى حجم: {w}×{h}",copied:"تم نسخ رابط الوصفة",copyFail:"ما قدرنا ننسخ الرابط",
   noFav:"ما عندك مزاجات مفضلة بعد — اضغط ★ على أي مزاج.",
   favOn:"أضفنا {n} للمفضلة",favOff:"شلنا {n} من المفضلة",applyLook:"المزاج: {n}",
@@ -838,7 +839,8 @@ const T={
   disclaimer:"The film names above are trademarks of their owners. These are unofficial simulations, with no affiliation or endorsement by any film company.",
   srcLine:"Source: {s} · built in code, in the browser",srcNone:"The photo untouched, no mood",
   prep:"Preparing…",exporting:"Exporting…",done:"Downloaded",loading:"Opening the photo…",
-  fail:"Could not open that image. Try a JPG or PNG.",webgl:"This browser has no WebGL2.",
+  fail:"Could not open that image. Try a JPG, PNG or HEIC.",webgl:"This browser has no WebGL2.",
+  heicOpen:"Decoding HEIC…",heicBadge:"HEIC · decoded in your browser",heicFail:"Could not decode that HEIC. Try converting it to JPG.",
   capped:"This device caps it at {w}×{h}",copied:"Recipe link copied",copyFail:"Could not copy the link",
   noFav:"No favourites yet — tap ★ on any mood.",
   favOn:"Added {n} to favourites",favOff:"Removed {n} from favourites",applyLook:"Mood: {n}",
@@ -1344,6 +1346,7 @@ function toast(msg,ms=2600){
   const el=$("#toast");el.textContent=msg;el.classList.add("show");
   clearTimeout(el._h);el._h=setTimeout(()=>el.classList.remove("show"),ms);
 }
+function hideToast(){const el=$("#toast");if(!el)return;clearTimeout(el._h);el.classList.remove("show");}
 function saveFavs(){try{localStorage.setItem("fs_fav",JSON.stringify([...favs]))}catch(e){}}
 
 /* ---------------- looks grid ---------------- */
@@ -1616,7 +1619,100 @@ function syncSliders(){
 }
 
 /* ---------------- open a photo ---------------- */
+/* ---------------- HEIC / HEIF ---------------- */
+/* iPhone and iPad photos are HEIC. If the browser can't read one, libheif
+   (WebAssembly) decodes it here, on the device — the photo is never uploaded. */
+const HEIC_EXT=/\.(heic|heif|hif)$/i;
+const HEIC_MIME=/^image\/hei[cf]/i;
+const HEIC_BRANDS=["heic","heix","hevc","hevx","heim","heis","hevm","hevs","mif1","msf1"];
+const PLAIN_IMG=/^image\/(jpeg|jpg|png|webp|gif|bmp|avif|tiff)$/i;
+const HEIC_PROBE="AAAAHGZ0eXBoZWljAAAAAG1pZjFoZWljbWlhZgAAAWhtZXRhAAAAAAAAACFoZGxyAAAAAAAAAABwaWN0AAAAAAAAAAAAAAAAAAAAACJpbG9jAAAAAERAAAEAAQAAAAABjAABAAAAAAAAADIAAAAjaWluZgAAAAAAAQAAABVpbmZlAgAAAAABAABodmMxAAAAAA5waXRtAAAAAAABAAAA6GlwcnAAAADJaXBjbwAAAHVodmNDAQNwAAAAkAAAAAAAHvAA/P34+AAADwNgAAEAGEABDAH//wNwAAADAJAAAAMAAAMAHroCQGEAAQApQgEBA3AAAAMAkAAAAwAAAwAeoCCBBZbqrprm4CGgwIAAAAyAAAADAIRiAAEABkQBwXPBiQAAABRpc3BlAAAAAAAAAEAAAABAAAAAKGNsYXAAAAAEAAAAAQAAAAQAAAAB////xAAAAAL////EAAAAAgAAABBwaXhpAAAAAAMICAgAAAAXaXBtYQAAAAAAAAABAAEEgQIEgwAAADptZGF0AAAALigBrxMhYmNA9Sci//75Mn/v/Kf88dlhZ3K6wVvy+sD2ZJvA86qRnoCHaacwFXg=";
+const heicMemo=new WeakMap();
+let heifLoad=null,nativeHeic=null;
+
+async function isHeicFile(file){
+  if(!file)return false;
+  const hit=heicMemo.get(file);
+  if(hit!==undefined)return hit;
+  if(PLAIN_IMG.test(file.type||"")){heicMemo.set(file,false);return false;}
+  let yes=HEIC_MIME.test(file.type||"")||HEIC_EXT.test(file.name||"");
+  if(!yes&&file.size>16){
+    try{
+      const b=new Uint8Array(await file.slice(0,16).arrayBuffer());
+      yes=b[4]===0x66&&b[5]===0x74&&b[6]===0x79&&b[7]===0x70&&
+        HEIC_BRANDS.indexOf(String.fromCharCode(b[8],b[9],b[10],b[11]))>=0;
+    }catch(e){yes=false;}
+  }
+  heicMemo.set(file,yes);
+  return yes;
+}
+async function heicNative(){
+  if(nativeHeic!==null)return nativeHeic;
+  try{
+    const s=atob(HEIC_PROBE),u=new Uint8Array(s.length);
+    for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i);
+    await createImageBitmap(new Blob([u],{type:"image/heic"}));
+    nativeHeic=true;
+  }catch(e){nativeHeic=false;}
+  return nativeHeic;
+}
+function loadHeif(){
+  if(heifLoad)return heifLoad;
+  heifLoad=new Promise((resolve,reject)=>{
+    let settled=false;
+    const ok=m=>{if(!settled){settled=true;resolve(m);}};
+    const no=m=>{if(!settled){settled=true;reject(new Error(m));}};
+    const boot=()=>{
+      const L=window.libheif;
+      if(!L)return no("libheif missing");
+      let mod=L;
+      try{if(typeof L==="function")mod=L({});}catch(e){return no("libheif init failed");}
+      if(!mod||!mod.HeifDecoder)return no("libheif has no decoder");
+      if(mod.calledRun)return ok(mod);
+      mod.onRuntimeInitialized=()=>ok(mod);
+      let n=0;
+      const t=setInterval(()=>{
+        if(mod.calledRun){clearInterval(t);ok(mod);}
+        else if(++n>600){clearInterval(t);no("libheif init timeout");}
+      },60);
+    };
+    if(window.libheif)return boot();
+    const sc=document.createElement("script");
+    sc.src="libheif-bundle.js";sc.async=true;sc.onload=boot;
+    sc.onerror=()=>no("libheif load failed");
+    document.head.appendChild(sc);
+  }).catch(e=>{heifLoad=null;throw e;});
+  return heifLoad;
+}
+async function heicBitmap(file){
+  const lib=await loadHeif();
+  const data=new Uint8Array(await file.arrayBuffer());
+  const dec=new lib.HeifDecoder();
+  const list=dec.decode(data);
+  if(!list||!list.length)throw new Error("no image inside the HEIC");
+  let img=list[0];
+  for(const x of list){
+    try{if(x.get_width()*x.get_height()>img.get_width()*img.get_height())img=x;}catch(e){}
+  }
+  const w=img.get_width(),h=img.get_height();
+  if(!w||!h)throw new Error("empty HEIC image");
+  const cv=document.createElement("canvas");cv.width=w;cv.height=h;
+  const ctx=cv.getContext("2d");
+  const px=ctx.createImageData(w,h);
+  await new Promise((res,rej)=>img.display(px,d=>d?res():rej(new Error("HEIC pixel decode failed"))));
+  ctx.putImageData(px,0,0);
+  for(const x of list){try{x.free&&x.free();}catch(e){}}
+  try{dec.free&&dec.free();}catch(e){}
+  return await createImageBitmap(cv);
+}
 async function decode(file){
+  if(await isHeicFile(file)){
+    if(await heicNative()){
+      try{return await createImageBitmap(file,{imageOrientation:"from-image"});}
+      catch(e){return await createImageBitmap(file);}
+    }
+    return await heicBitmap(file);
+  }
   try{return await createImageBitmap(file,{imageOrientation:"from-image"});}
   catch(e){return await createImageBitmap(file);}
 }
@@ -1726,11 +1822,13 @@ function baseU(grain,gs,vg){
 }
 async function openFile(file){
   if(!file)return;
-  toast(t("loading"),1400);
-  let bmp=null,isRaw=false;
-  try{bmp=await decode(file);}
-  catch(e){bmp=await rawPreview(file);isRaw=!!bmp;}
-  if(!bmp){toast(t("fail"),4000);return;}
+  const heic=await isHeicFile(file);
+  toast(t(heic?"heicOpen":"loading"),heic?6000:1400);
+  let bmp=null,isRaw=false,viaHeif=false;
+  try{bmp=await decode(file);viaHeif=heic;}
+  catch(e){bmp=await rawPreview(file);isRaw=!!bmp;viaHeif=false;}
+  if(!bmp){toast(t(heic?"heicFail":"fail"),4000);return;}
+  hideToast();
   try{
     bitmap=bmp;srcW=bmp.width;srcH=bmp.height;
     layoutCanvas();
@@ -1745,8 +1843,8 @@ async function openFile(file){
     buildCurve();
     LOOKS.forEach(L=>L.thumbSrc=null);
     const BL=LOOKS.find(x=>x.id===look)||LOOKS[0];$("#badgeLook").textContent=BL.nm||BL[LANG];
-    $("#rawBadge").hidden=!isRaw;
-    if(isRaw)$("#rawBadge").textContent=t("rawPrev");
+    $("#rawBadge").hidden=!(isRaw||viaHeif);
+    $("#rawBadge").textContent=isRaw?t("rawPrev"):t("heicBadge");
     draw();renderGrid();buildThumbs();
   }catch(e){toast(t("fail"),4000);}
 }
@@ -2423,6 +2521,18 @@ function stripPreview(){
   });
 }
 initTheme();applyLang();wire();renderGrid();stripPreview();readHash();
+/* pull the HEIC decoder into the cache in the background, unless this browser
+   already reads HEIC itself or the connection is metered — so a HEIC opens
+   offline too, and nobody pays for 1.5 MB they don't need */
+(async function warmHeic(){
+  try{
+    const c=navigator.connection||{};
+    if(c.saveData||/2g/.test(c.effectiveType||""))return;
+    if(await heicNative())return;
+    const go=()=>{loadHeif().catch(()=>{});};
+    if(window.requestIdleCallback)requestIdleCallback(go,{timeout:5000});else setTimeout(go,3500);
+  }catch(e){}
+})();
 setLook(look,true);syncSliders();
 </script>
 </body>

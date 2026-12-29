@@ -1,6 +1,6 @@
 /* Film Studio — service worker.
    Bump CACHE when index.html or any core file changes. */
-const CACHE = 'fs-v6';
+const CACHE = 'fs-v7';
 const CORE = ['./', './index.html', './manifest.webmanifest',
   './icon-192.png', './icon-512.png', './icon-maskable-512.png', './apple-touch-icon.png'];
 
