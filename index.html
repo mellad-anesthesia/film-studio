@@ -165,9 +165,6 @@ html[data-theme="light"] .rawbadge{background:rgba(255,253,248,.86);color:#7d552
 .cseg button.on{background:linear-gradient(160deg,var(--gold2),var(--gold));color:#171208;border-color:transparent;font-weight:700}
 .tbtn.tiny{min-height:28px;padding:0 10px;font-size:11.5px;border-radius:8px}
 .mcard-wide{width:min(620px,96vw)}
-.batchprev{display:block;width:100%;max-height:240px;border-radius:12px;border:1px solid var(--line2);
-  background:var(--thumbbg);margin:8px 0 10px;object-fit:contain}
-#batchLooks{max-height:min(38vh,300px);grid-template-columns:repeat(auto-fill,minmax(78px,1fr))}
 .fbcard{position:fixed;inset-inline-end:18px;bottom:78px;width:min(330px,92vw);z-index:80;
   background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line2);border-radius:18px;
   padding:15px 15px 13px;box-shadow:0 22px 60px -18px #000;display:flex;flex-direction:column;gap:8px;
@@ -354,10 +351,6 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border:0;border-radiu
             <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="m15 10 5-3v10l-5-3"/><rect x="3" y="6" width="12" height="12" rx="2.5"/></svg>
             <span data-i18n="liveCam">كاميرا مباشرة</span>
           </button>
-          <button class="btn" id="btnBatch">
-            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="3" y="3" width="12" height="12" rx="2.5"/><path d="M9 21h9a3 3 0 0 0 3-3V9"/></svg>
-            <span data-i18n="batch">دفعة صور</span>
-          </button>
         </div>
       </div>
       <div class="strip-preview" id="stripPreview" aria-hidden="true"></div>
@@ -406,7 +399,6 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border:0;border-radiu
         <h2 data-i18n="looksTitle">المزاجات</h2>
         <span class="sub" id="lookCount">٦٢</span>
         <span class="spacer"></span>
-        <button class="tbtn" id="btnBatch2" style="min-height:34px;padding:0 12px;font-size:12px" data-i18n="batchShort">دفعة</button>
         <button class="tbtn" id="btnLut" style="min-height:34px;padding:0 12px;font-size:12px" data-i18n="lutImport">استيراد LUT</button>
         <button class="tbtn" id="btnFav" style="min-height:34px;padding:0 12px;font-size:12px">★ <span data-i18n="favs">المفضلة</span></button>
       </div>
@@ -446,7 +438,6 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border:0;border-radiu
 
 <input type="file" id="filePick" accept="image/*,.heic,.HEIC,.heif,.HEIF,.hif,.HIF,.cr3,.CR3,.nef,.NEF,.arw,.ARW,.dng,.DNG,.raf,.RAF,.rw2,.RW2" hidden>
 <input type="file" id="fileCam" accept="image/*" capture="environment" hidden>
-<input type="file" id="batchInput" accept="image/*,.heic,.HEIC,.heif,.HEIF,.hif,.HIF" multiple hidden>
 <input type="file" id="lutInput" accept=".cube,.CUBE,.3dl,.3DL" hidden>
 
 <div class="modal" id="expModal" hidden>
@@ -520,50 +511,6 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border:0;border-radiu
     <div class="mfoot">
       <button class="cancel" id="camClose" data-i18n="close">إغلاق</button>
       <button class="go" id="camShot" data-i18n="shoot">التقاط</button>
-    </div>
-  </div>
-</div>
-
-<div class="modal" id="batchModal" hidden>
-  <div class="mcard mcard-wide">
-    <div id="batchStep1">
-      <h2 data-i18n="batchTitle">دفعة صور</h2>
-      <p class="note" data-i18n="batchNote">تختار صور، بعدها تختار المزاج وتشوفه على صورتك، وبعدها تنزلهن بملف واحد.</p>
-      <div class="mrow">
-        <button class="btn" id="batchPick" style="width:100%;justify-content:center" data-i18n="batchChoose">اختر الصور</button>
-        <div class="kv"><span data-i18n="batchCount">عدد الصور</span><var id="batchCount">0</var></div>
-      </div>
-      <div class="mrow">
-        <div class="mlab"><span data-i18n="preset">المقاس</span></div>
-        <div class="seg" id="batchSeg">
-          <button data-size="full" class="on" data-i18n="pFull">كامل</button>
-          <button data-size="ig" data-i18n="pIG">إنستقرام ٤:٥</button>
-        </div>
-      </div>
-      <div class="mfoot">
-        <button class="cancel" id="batchClose" data-i18n="cancel">إلغاء</button>
-        <button class="go" id="batchNext" disabled data-i18n="batchNext">متابعة</button>
-      </div>
-    </div>
-    <div id="batchStep2" hidden>
-      <h2 data-i18n="batchPickLook">اختر المزاج</h2>
-      <p class="note" data-i18n="batchPickNote">المعاينة على أول صورة اخترتها. نفس المزاج ينطبق على كل الصور.</p>
-      <canvas id="batchPrev" class="batchprev"></canvas>
-      <div class="lookgrid" id="batchLooks"></div>
-      <div class="mrow">
-        <div class="mlab"><span data-i18n="batchHow">طريقة التنزيل</span></div>
-        <div class="seg" id="batchOutSeg">
-          <button data-out="files" class="on" data-i18n="batchFiles">صور منفصلة</button>
-          <button data-out="zip" data-i18n="batchZip">ملف ZIP</button>
-        </div>
-      </div>
-      <p class="note" id="batchMultiNote" hidden data-i18n="batchMultiNote">المتصفح راح يسألك إذا تسمح بتنزيل أكثر من ملف — اضغط سماح، وبعدها ينزّل الكل.</p>
-      <div class="bar" id="batchBar" hidden><i id="batchFill"></i></div>
-      <p class="note" id="batchStatus" hidden></p>
-      <div class="mfoot">
-        <button class="cancel" id="batchBack" data-i18n="batchBack">رجوع</button>
-        <button class="go" id="batchGo" data-i18n="batchDownload">تنزيل</button>
-      </div>
     </div>
   </div>
 </div>
@@ -775,10 +722,6 @@ const T={
   rawPrev:"معاينة الكاميرا · ملف RAW",lutImport:"استيراد LUT",lutAdded:"أضفنا الـLUT",lutBad:"ما قدرنا نقرأ ملف الـLUT",
   cropTitle:"قص وتدوير",angle:"الزاوية",zoom:"التكبير",offX:"إزاحة أفقية",offY:"إزاحة رأسية",
   curveTitle:"منحنى الألوان",curveReset:"إعادة ضبط",curveOn:"مفعّل",curveOff:"مغلق",
-  batchHow:"طريقة التنزيل",batchFiles:"صور منفصلة",batchZip:"ملف ZIP",
-  batchMultiNote:"المتصفح راح يسألك إذا تسمح بتنزيل أكثر من ملف — اضغط سماح، وبعدها ينزّل الكل.",
-  batchNext:"متابعة",batchBack:"رجوع",batchPickLook:"اختر المزاج",batchDownload:"تنزيل",
-  batchPickNote:"المعاينة على أول صورة اخترتها. نفس المزاج ينطبق على كل الصور.",
   fbTitle:"شنو رأيك؟",fbHint:"اكتب ملاحظتك — تفيدنا نطوّر الاستوديو.",fbPh:"رأيك…",fbSend:"إرسال",
   fbThanks:"شكراً على رأيك",fbCopied:"انسخنا كلامك ✓ — الصقه برسالة على إنستغرام",fbCopyFail:"ما قدرنا ننسخ — حدّد النص وانسخه بيدك",fbEmpty:"اكتب رأيك أول",fbOpening:"نفتح إنستغرام…",
   expTitle:"تصدير",preset:"المقاس",pFull:"كامل",pIG:"إنستقرام ٤:٥",pStory:"ستوري ٩:١٦",pSquare:"مربع",
@@ -797,12 +740,9 @@ const T={
   aboutCredit:"تم بناء هذا الاستوديو بالتعاون مع Matt Greenberg، صاحب fujilab — وصفاته الـ٤٧ وملفاته الـ١٥ مستخدمة بإذنه، والباقي شغلنا.",
   srcFoot:"٦٢ مزاج من fujilab + الأصل، كل واحد ببطاقة مستقلة ومعاينة حقيقية من صورتك.",
   holdTip:"اضغط مطوّلاً على الصورة لترى الأصل",search:"دوّر على مزاج…",theme:"الوضع",
-  liveCam:"كاميرا مباشرة",batch:"دفعة صور",batchShort:"دفعة",camTitle:"كاميرا مباشرة",
+  liveCam:"كاميرا مباشرة",camTitle:"كاميرا مباشرة",
   camHint:"شوف المزاج على المشهد قبل ما تصوّر",shoot:"التقاط",
   camFail:"ما قدرنا نفتح الكاميرا. تحتاج إذن الكاميرا من المتصفح.",noCam:"هذا المتصفح ما يدعم الكاميرا المباشرة.",
-  batchTitle:"دفعة صور",batchNote:"تختار صور، نطبّق نفس المزاج والإعدادات عليهن كلهن، وتنزلهن بملف واحد.",
-  batchChoose:"اختر الصور",batchCount:"عدد الصور",batchLook:"المزاج المطبّق",batchStart:"ابدأ",
-  batchWorking:"جاري معالجة {i} من {n}…",batchDone:"تم تنزيل {n} صورة",
   useLook:"استخدم هذا المزاج",needPhoto:"افتح صورة أولاً حتى تشوف المعاينة الكبيرة"
  },
  en:{
@@ -826,10 +766,6 @@ const T={
   rawPrev:"Camera preview · RAW file",lutImport:"Import LUT",lutAdded:"LUT added",lutBad:"Could not read that LUT file",
   cropTitle:"Crop & rotate",angle:"Angle",zoom:"Zoom",offX:"Shift X",offY:"Shift Y",
   curveTitle:"Tone curve",curveReset:"Reset",curveOn:"On",curveOff:"Off",
-  batchHow:"Download as",batchFiles:"Separate photos",batchZip:"One ZIP file",
-  batchMultiNote:"Your browser will ask permission to download multiple files — allow it and they all download.",
-  batchNext:"Next",batchBack:"Back",batchPickLook:"Choose the look",batchDownload:"Download",
-  batchPickNote:"The preview is your first chosen photo. The same look applies to every photo.",
   fbTitle:"What do you think?",fbHint:"Tell us — it helps us improve the studio.",fbPh:"Your thoughts…",fbSend:"Send",
   fbThanks:"Thanks for the feedback",fbCopied:"Copied ✓ — paste it in an Instagram message",fbCopyFail:"Couldn't copy — select the text and copy it yourself",fbEmpty:"Write something first",fbOpening:"Opening Instagram…",
   expTitle:"Export",preset:"Size",pFull:"Full",pIG:"Instagram 4:5",pStory:"Story 9:16",pSquare:"Square",
@@ -848,12 +784,9 @@ const T={
   aboutCredit:"This studio was built in collaboration with Matt Greenberg, author of fujilab. His 47 recipes and 15 LUT files are used with his permission; the rest is our own work.",
   srcFoot:"62 moods from fujilab plus Original, each on its own card with a real preview of your photo.",
   holdTip:"Press and hold the photo to see the original",search:"Search a mood…",theme:"Theme",
-  liveCam:"Live camera",batch:"Batch",batchShort:"Batch",camTitle:"Live camera",
+  liveCam:"Live camera",camTitle:"Live camera",
   camHint:"See the mood on the scene before you shoot",shoot:"Capture",
   camFail:"Could not open the camera. The browser needs camera permission.",noCam:"This browser has no live camera support.",
-  batchTitle:"Batch",batchNote:"Pick photos, the same mood and settings are applied to all of them, downloaded as one file.",
-  batchChoose:"Choose photos",batchCount:"Photos",batchLook:"Mood applied",batchStart:"Start",
-  batchWorking:"Processing {i} of {n}…",batchDone:"{n} photos downloaded",
   useLook:"Use this mood",needPhoto:"Open a photo first to see the large preview"
  }
 };
@@ -1873,7 +1806,6 @@ async function buildThumbs(){
 
 /* ---------------- export ---------------- */
 let expFmt="jpeg",expQ=92,expPreset="full",estTimer=0;
-let batchStep=1,batchLookId=null,batchBmp0=null,batchThumbCache={},batchOut="files";
 const frame=()=>new Promise(r=>requestAnimationFrame(()=>r()));
 const fmtSize=b=>b>=1048576?(b/1048576).toFixed(1)+" MB":Math.max(1,Math.round(b/1024))+" KB";
 const RATIO={full:0,ig:1080/1350,story:1080/1920,square:1};
@@ -2175,27 +2107,6 @@ function wire(){
   $("#expGo").onclick=()=>{$("#expModal").hidden=true;doExport();};
   $("#btnLang").onclick=()=>{LANG=LANG==="ar"?"en":"ar";applyLang();};
   $("#btnLiveCam").onclick=startCamera;
-  $("#btnBatch").onclick=openBatch;
-  $("#btnBatch2").onclick=openBatch;
-  $("#camClose").onclick=()=>{stopCamera();$("#camModal").hidden=true;};
-  $("#camShot").onclick=shoot;
-  $("#batchPick").onclick=()=>$("#batchInput").click();
-  $("#batchInput").addEventListener("change",e=>{
-    batchFiles=[...(e.target.files||[])].slice(0,40);e.target.value="";
-    batchBmp0=null;batchThumbCache={};batchStep=1;openBatch();
-  });
-  $$("#batchSeg button").forEach(b=>b.onclick=()=>{
-    batchSize=b.dataset.size;
-    $$("#batchSeg button").forEach(x=>x.classList.toggle("on",x===b));
-  });
-  $$("#batchOutSeg button").forEach(b=>b.onclick=()=>{
-    batchOut=b.dataset.out;
-    $$("#batchOutSeg button").forEach(x=>x.classList.toggle("on",x===b));
-  });
-  $("#batchNext").onclick=enterBatchStep2;
-  $("#batchBack").onclick=()=>{batchStep=1;$("#batchStep2").hidden=true;$("#batchStep1").hidden=false;};
-  $("#batchGo").onclick=runBatch;
-  $("#batchClose").onclick=()=>{$("#batchModal").hidden=true;};
   $("#lpClose").onclick=()=>{$("#lookModal").hidden=true;};
   $("#lpUse").onclick=()=>{setLook(lpId,true);$("#lookModal").hidden=true;};
   const lpBox=$("#lookModal .camstage");
@@ -2299,175 +2210,6 @@ async function shoot(){
   if(!blob){toast(t("fail"),3000);return;}
   stopCamera();$("#camModal").hidden=true;
   await openFile(new File([blob],"camera-"+Date.now()+".jpg",{type:"image/jpeg"}));
-}
-
-/* ---------------- batch ---------------- */
-let batchFiles=[],batchSize="full";
-function cropForRatio(w,h,ta){
-  const sa=w/h;let cw=1,ch=1;
-  if(sa>ta)cw=ta/sa;else ch=sa/ta;
-  return [(1-cw)/2,(1-ch)/2,cw,ch];
-}
-async function renderToBlob(bmp,tw,th,crop,q,lookId){
-  const cv=document.createElement("canvas");cv.width=tw;cv.height=th;
-  let r=null;try{r=makeRenderer(cv);}catch(e){}
-  if(!r)return null;
-  r.setImage(bmp);r.setLUT(lutFor(lookId||look));
-  const u={...uniforms(),split:0,crop:crop};
-  const bands=Math.max(1,Math.min(10,Math.round(tw*th/2.2e6)));
-  for(let i=0;i<bands;i++){
-    const y=Math.round(th*i/bands),hh=Math.round(th*(i+1)/bands)-y;
-    r.draw(u,y,hh);
-    await frame();
-  }
-  return await new Promise(res=>cv.toBlob(res,"image/jpeg",q));
-}
-const CRC_T=(()=>{const tb=new Uint32Array(256);
-  for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;tb[n]=c>>>0;}
-  return tb;})();
-function crc32(u8){let c=0xFFFFFFFF;for(let i=0;i<u8.length;i++)c=CRC_T[(c^u8[i])&0xFF]^(c>>>8);return (c^0xFFFFFFFF)>>>0;}
-function makeZip(files){
-  const enc=new TextEncoder(),parts=[],central=[];let off=0;
-  for(const f of files){
-    const name=enc.encode(f.name),crc=crc32(f.data),len=f.data.length;
-    const lh=new DataView(new ArrayBuffer(30));
-    lh.setUint32(0,0x04034b50,true);lh.setUint16(4,20,true);lh.setUint16(6,0,true);lh.setUint16(8,0,true);
-    lh.setUint16(10,0,true);lh.setUint16(12,0x21,true);lh.setUint32(14,crc,true);
-    lh.setUint32(18,len,true);lh.setUint32(22,len,true);lh.setUint16(26,name.length,true);lh.setUint16(28,0,true);
-    parts.push(new Uint8Array(lh.buffer),name,f.data);
-    const cd=new DataView(new ArrayBuffer(46));
-    cd.setUint32(0,0x02014b50,true);cd.setUint16(4,20,true);cd.setUint16(6,20,true);cd.setUint16(8,0,true);
-    cd.setUint16(10,0,true);cd.setUint16(12,0x21,true);cd.setUint32(16,crc,true);cd.setUint32(20,len,true);
-    cd.setUint32(24,len,true);cd.setUint16(28,name.length,true);cd.setUint32(42,off,true);
-    central.push(new Uint8Array(cd.buffer),name);
-    off+=30+name.length+len;
-  }
-  const cdSize=central.reduce((a,b)=>a+b.length,0);
-  const end=new DataView(new ArrayBuffer(22));
-  end.setUint32(0,0x06054b50,true);end.setUint16(8,files.length,true);end.setUint16(10,files.length,true);
-  end.setUint32(12,cdSize,true);end.setUint32(16,off,true);
-  return new Blob([...parts,...central,new Uint8Array(end.buffer)],{type:"application/zip"});
-}
-function openBatch(){
-  $("#batchModal").hidden=false;
-  $("#batchStep1").hidden=false;$("#batchStep2").hidden=true;
-  $("#batchCount").textContent=String(batchFiles.length);
-  $("#batchNext").disabled=!batchFiles.length;
-  $("#batchBar").hidden=true;$("#batchStatus").hidden=true;
-}
-async function enterBatchStep2(){
-  if(!batchFiles.length)return;
-  $("#batchStep1").hidden=true;$("#batchStep2").hidden=false;
-  if(!batchLookId)batchLookId=look;
-  if(!batchBmp0){
-    try{batchBmp0=await decode(batchFiles[0]);}catch(e){batchBmp0=null;}
-  }
-  renderBatchGrid();
-  drawBatchPreview();
-  renderBatchThumbs();
-}
-function renderBatchGrid(){
-  const box=$("#batchLooks");if(!box)return;box.innerHTML="";
-  for(const L of LOOKS){
-    const b=document.createElement("button");
-    b.className="lookcard"+(L.id===batchLookId?" on":"");
-    b.dataset.id=L.id;
-    b.innerHTML='<span class="thumb"><img alt="" hidden><span class="none"></span></span>'+
-      '<span class="nm">'+(L.nm||L[LANG])+'</span>';
-    b.onclick=()=>{batchLookId=L.id;renderBatchGrid();drawBatchPreview();};
-    box.append(b);
-    if(batchThumbCache[L.id]){
-      const img=b.querySelector("img");img.src=batchThumbCache[L.id];img.hidden=false;
-      const nn=b.querySelector(".none");if(nn)nn.style.display="none";
-    }
-  }
-}
-async function renderBatchThumbs(){
-  if(!batchBmp0)return;
-  const cv=document.createElement("canvas");cv.width=cv.height=104;
-  let r=null;try{r=makeRenderer(cv);}catch(e){}
-  if(!r)return;
-  r.setImage(batchBmp0);
-  const crop=squareCrop(batchBmp0.width,batchBmp0.height);
-  for(const L of LOOKS){
-    r.setLUT(lutFor(L.id));
-    r.draw({...baseU((L.g||0)/100,L.gs,L.vg),crop},0,0);
-    let url=null;try{url=cv.toDataURL("image/jpeg",.7);}catch(e){}
-    if(!url)continue;
-    batchThumbCache[L.id]=url;
-    const card=$('#batchLooks .lookcard[data-id="'+L.id+'"]');
-    if(card){const img=card.querySelector("img");img.src=url;img.hidden=false;const nn=card.querySelector(".none");if(nn)nn.style.display="none";}
-    await new Promise(res=>setTimeout(res,0));
-  }
-}
-function drawBatchPreview(){
-  const cv=$("#batchPrev");
-  if(!cv||!batchBmp0)return;
-  const ar=batchBmp0.width/batchBmp0.height;
-  const W=Math.min(560,Math.max(260,(cv.parentElement&&cv.parentElement.clientWidth||480)-40));
-  cv.width=Math.round(W);cv.height=Math.max(1,Math.round(W/ar));
-  let r=null;try{r=makeRenderer(cv);}catch(e){}
-  if(!r)return;
-  r.setImage(batchBmp0);
-  r.setLUT(lutFor(batchLookId||look));
-  r.draw({...baseU(0),crop:[0,0,1,1]});
-}
-async function runBatch(){
-  if(!batchFiles.length)return;
-  $("#batchGo").disabled=true;$("#batchBar").hidden=false;$("#batchStatus").hidden=false;
-  const n=batchFiles.length,entries=[];
-  for(let i=0;i<n;i++){
-    $("#batchFill").style.width=Math.round((i/n)*100)+"%";
-    $("#batchStatus").textContent=tpl("batchWorking",{i:i+1,n:n});
-    await frame();
-    let bmp=null;
-    try{bmp=await decode(batchFiles[i]);}catch(e){continue;}
-    let tw,th,crop;
-    if(batchSize==="ig"){tw=1080;th=1350;crop=cropForRatio(bmp.width,bmp.height,tw/th);}
-    else{
-      const cap=Math.min(1,4000/Math.max(bmp.width,bmp.height));
-      tw=Math.max(1,Math.round(bmp.width*cap));th=Math.max(1,Math.round(bmp.height*cap));crop=[0,0,1,1];
-    }
-    const blob=await renderToBlob(bmp,tw,th,crop,.92,batchLookId||look);
-    if(blob){
-      const buf=new Uint8Array(await blob.arrayBuffer());
-      entries.push({name:"film-studio-"+String(i+1).padStart(2,"0")+".jpg",data:buf});
-    }
-  }
-  $("#batchFill").style.width="100%";
-  if(!entries.length){$("#batchStatus").textContent=t("fail");$("#batchGo").disabled=false;return;}
-  const L2=LOOKS.find(x=>x.id===(batchLookId||look))||LOOKS[0];
-  const slug=(L2.nm||L2[LANG]||"look").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"").slice(0,28)||"look";
-  if(batchOut==="files"){
-    let firstTime=false;
-    try{firstTime=localStorage.getItem("fs_batch_multi")!=="1";}catch(e){}
-    if(firstTime){
-      const note=$("#batchMultiNote");if(note)note.hidden=false;
-      toast(t("batchMultiNote"),6000);
-      try{localStorage.setItem("fs_batch_multi","1");}catch(e){}
-    }
-    for(let i=0;i<entries.length;i++){
-      const blob=new Blob([entries[i].data],{type:"image/jpeg"});
-      const a=document.createElement("a");
-      a.href=URL.createObjectURL(blob);
-      a.download="film-studio-"+slug+"-"+String(i+1).padStart(2,"0")+".jpg";
-      document.body.append(a);a.click();a.remove();
-      const href=a.href;
-      setTimeout(()=>URL.revokeObjectURL(href),60000);
-      $("#batchStatus").textContent=tpl("batchWorking",{i:i+1,n:entries.length});
-      await new Promise(r=>setTimeout(r,420));
-    }
-  }else{
-    const zip=makeZip(entries);
-    const a=document.createElement("a");
-    a.href=URL.createObjectURL(zip);
-    a.download="film-studio-batch-"+Date.now()+".zip";
-    document.body.append(a);a.click();a.remove();
-    setTimeout(()=>URL.revokeObjectURL(a.href),30000);
-  }
-  $("#batchStatus").textContent=tpl("batchDone",{n:entries.length});
-  $("#batchGo").disabled=false;
-  toast(tpl("batchDone",{n:entries.length}),4000);
 }
 
 /* ---------------- one page per look ---------------- */
