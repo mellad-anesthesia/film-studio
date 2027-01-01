@@ -414,6 +414,23 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border:0;border-radiu
       <div class="prov" id="prov"></div>
     </div>
 
+    <div class="panel" id="aiPanel">
+      <div class="phead">
+        <h2 data-i18n="aiTitle">إيديت سينما بالذكاء الاصطناعي</h2>
+        <span class="spacer"></span>
+        <span class="sub" id="aiLeft"></span>
+      </div>
+      <p class="note" data-i18n="aiSub">ياخذ صورتك ويعيد رسمها بمزاج سينمائي ذهبي: خطوط ضوء، توهج، وحبيبات.</p>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px;align-items:center">
+        <button class="btn gold" id="btnAi" data-i18n="aiBtn">طبّق إيديت سينما</button>
+        <a class="btn" id="aiDl" hidden download="film-studio-ai.jpg" data-i18n="aiDownload">تنزيل الإيديت</a>
+      </div>
+      <p class="note" id="aiMsg" hidden></p>
+      <div id="aiOutWrap" hidden style="margin-top:14px">
+        <img id="aiOut" alt="" style="width:100%;border-radius:14px;border:1px solid var(--line2);display:block">
+      </div>
+    </div>
+
     <div class="panel">
       <div class="phead">
         <h2 data-i18n="tuneTitle">التحكم</h2>
@@ -752,7 +769,10 @@ const T={
   liveCam:"كاميرا مباشرة",camTitle:"كاميرا مباشرة",
   camHint:"شوف المزاج على المشهد قبل ما تصوّر",shoot:"التقاط",
   camFail:"ما قدرنا نفتح الكاميرا. تحتاج إذن الكاميرا من المتصفح.",noCam:"هذا المتصفح ما يدعم الكاميرا المباشرة.",
-  useLook:"استخدم هذا المزاج",needPhoto:"افتح صورة أولاً حتى تشوف المعاينة الكبيرة"
+  useLook:"استخدم هذا المزاج",needPhoto:"افتح صورة أولاً حتى تشوف المعاينة الكبيرة",
+  aiTitle:"إيديت سينما بالذكاء الاصطناعي",aiSub:"ياخذ صورتك ويعيد رسمها بمزاج سينمائي ذهبي: خطوط ضوء، توهج، وحبيبات. الطلب يمر بخدمة وسيطة، فما أكو مفتاح بالصفحة.",
+  aiBtn:"طبّق إيديت سينما",aiWorking:"جاري التعديل… ثواني",aiDone:"هذا الإيديت. نزّله أو جرّبه على صورة ثانية.",
+  aiDownload:"تنزيل الإيديت",aiLeft:"باقي لك {n} اليوم",aiNeedPhoto:"افتح صورة أولاً",aiFail:"ما قدرنا نوصل للخدمة. جرّب مرة ثانية."
  },
  en:{
   brand:"Film Studio",kicker:"a film mood for your photos · in the browser",h1a:"Your photos, in a",h1b:"film mood",
@@ -796,7 +816,10 @@ const T={
   liveCam:"Live camera",camTitle:"Live camera",
   camHint:"See the mood on the scene before you shoot",shoot:"Capture",
   camFail:"Could not open the camera. The browser needs camera permission.",noCam:"This browser has no live camera support.",
-  useLook:"Use this mood",needPhoto:"Open a photo first to see the large preview"
+  useLook:"Use this mood",needPhoto:"Open a photo first to see the large preview",
+  aiTitle:"Cinematic AI edit",aiSub:"It takes your photo and repaints it in a golden cinematic mood: light streaks, glow, grain. The request goes through a small proxy, so no key sits in the page.",
+  aiBtn:"Apply cinematic edit",aiWorking:"Editing… a few seconds",aiDone:"Here it is. Download it, or try another photo.",
+  aiDownload:"Download the edit",aiLeft:"{n} left today",aiNeedPhoto:"Open a photo first",aiFail:"Could not reach the service. Try again."
  }
 };
 let LANG=(()=>{try{return localStorage.getItem("fs_lang")||"ar"}catch(e){return "ar"}})();
@@ -2344,6 +2367,39 @@ initTheme();applyLang();wire();renderGrid();stripPreview();readHash();
   }catch(e){}
 })();
 setLook(look,true);syncSliders();
+
+/* ---------------- cinematic AI edit (proxy) ---------------- */
+const AI_URL="https://film-studio-ai.pages.dev/edit";
+let aiBusy=false;
+function aiSourceDataUrl(){
+  if(!bitmap)return null;
+  const max=1024,sc=Math.min(1,max/Math.max(srcW,srcH));
+  const w=Math.max(1,Math.round(srcW*sc)),h=Math.max(1,Math.round(srcH*sc));
+  const cv=document.createElement("canvas");cv.width=w;cv.height=h;
+  const cx=cv.getContext("2d");cx.drawImage(bitmap,0,0,w,h);
+  return cv.toDataURL("image/jpeg",0.9);
+}
+async function aiEdit(){
+  if(aiBusy)return;
+  if(!bitmap){toast(t("aiNeedPhoto"),2600);return;}
+  const btn=$("#btnAi"),msg=$("#aiMsg"),wrap=$("#aiOutWrap"),out=$("#aiOut"),dl=$("#aiDl");
+  aiBusy=true;btn.disabled=true;const old=btn.textContent;btn.textContent=t("aiWorking");
+  msg.hidden=false;msg.textContent=t("aiWorking");wrap.hidden=true;dl.hidden=true;
+  try{
+    const img=aiSourceDataUrl();
+    const r=await fetch(AI_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({image:img})});
+    let j=null;try{j=await r.json()}catch(e){}
+    if(!r.ok||!j||!j.image){
+      msg.textContent=(j&&j.error&&j.error.message)||t("aiFail");
+    }else{
+      out.src=j.image;wrap.hidden=false;dl.href=j.image;dl.hidden=false;
+      msg.textContent=t("aiDone");
+      if(j.remaining&&typeof j.remaining.day==="number")$("#aiLeft").textContent=tpl("aiLeft",{n:j.remaining.day});
+    }
+  }catch(e){msg.textContent=t("aiFail");}
+  btn.disabled=false;btn.textContent=old;aiBusy=false;
+}
+document.addEventListener("DOMContentLoaded",()=>{const b=$("#btnAi");if(b)b.addEventListener("click",aiEdit);});
 </script>
 </body>
 </html>
