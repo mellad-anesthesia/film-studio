@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0a0a0b">
 <title>استوديو الأفلام — Film Studio</title>
-<meta name="description" content="استوديو صور عربي داخل المتصفح: ٦٢ مزاج فيلم من fujilab، مقارنة قبل/بعد، تصدير بالحجم الكامل.">
+<meta name="description" content="استوديو صور عربي داخل المتصفح: ٦٣ مزاج فيلم — ٦٢ من fujilab ومزاج «ايديت سينما» من إعدادنا — مقارنة قبل/بعد، تصدير بالحجم الكامل.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230a0a0b'/%3E%3Ccircle cx='16' cy='16' r='8' fill='none' stroke='%23e0b060' stroke-width='2'/%3E%3Ccircle cx='16' cy='16' r='2.6' fill='%23e0b060'/%3E%3C/svg%3E">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -329,7 +329,7 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border:0;border-radiu
         <b>Matt Greenberg</b><span class="sep">·</span><span>fujilab</span>
       </span></div>
       <h1><span data-i18n="h1a">صورك، بمزاج</span> <em data-i18n="h1b">الفيلم</em></h1>
-      <p class="lede" data-i18n="lede">٦٢ مزاج فيلم من fujilab، إعداد يدوي كامل، مقارنة قبل/بعد بالسحب، وتصدير بالحجم الكامل. صورتك ما تطلع من جهازك.</p>
+      <p class="lede" data-i18n="lede">٦٣ مزاج فيلم — ٦٢ من fujilab ومزاج «ايديت سينما» من إعدادنا — إعداد يدوي كامل، مقارنة قبل/بعد بالسحب، وتصدير بالحجم الكامل. صورتك ما تطلع من جهازك.</p>
       <div class="drop" id="dropZone">
         <div class="ic">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
@@ -355,7 +355,7 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border:0;border-radiu
       </div>
       <div class="strip-preview" id="stripPreview" aria-hidden="true"></div>
       <div class="feats">
-        <div class="feat"><b data-i18n="f1t">٦٢ مزاج فيلم</b><span data-i18n="f1s">كل مزاج ببطاقة مستقلة، بمعاينة حقيقية لصورتك ومصدره مكتوب</span></div>
+        <div class="feat"><b data-i18n="f1t">٦٣ مزاج فيلم</b><span data-i18n="f1s">كل مزاج ببطاقة مستقلة، بمعاينة حقيقية لصورتك ومصدره مكتوب</span></div>
         <div class="feat"><b data-i18n="f2t">تحكم بسيط</b><span data-i18n="f2s">شريط واحد لكل إعداد — بلا قوائم متداخلة</span></div>
         <div class="feat"><b data-i18n="f3t">قبل / بعد</b><span data-i18n="f3s">اسحب الفاصل على الصورة، أو اضغط مطوّلاً لترى الأصل</span></div>
         <div class="feat"><b data-i18n="f4t">تصدير كامل</b><span data-i18n="f4s">بالحجم الكامل افتراضياً مع تقدير الحجم، ومقاس إنستقرام ١٠٨٠×١٣٥٠</span></div>
@@ -397,7 +397,7 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border:0;border-radiu
     <div class="panel">
       <div class="phead">
         <h2 data-i18n="looksTitle">المزاجات</h2>
-        <span class="sub" id="lookCount">٦٢</span>
+        <span class="sub" id="lookCount">٦٣</span>
         <span class="spacer"></span>
         <button class="tbtn" id="btnLut" style="min-height:34px;padding:0 12px;font-size:12px" data-i18n="lutImport">استيراد LUT</button>
         <button class="tbtn" id="btnFav" style="min-height:34px;padding:0 12px;font-size:12px">★ <span data-i18n="favs">المفضلة</span></button>
@@ -678,6 +678,15 @@ FJRECIPES.forEach(r=>{
     sw:"#8a8f96",g:r.a.grain||0,gs:+(gs.toFixed(1)),vg:r.a.vignette||0,p:null,lut:null,
     ins:["وصفة من fujilab — Matthew Greenberg","Recipe from fujilab — Matthew Greenberg"]});
 });
+/* ---- ايديت سينما (Cinema Edit): our own look. The grade is baked into a
+   33³ LUT from p, like every other generated look here; halation, the light
+   leak and the light streaks are spatial, so they ride in the shader as fx. ---- */
+LOOKS.push({id:"cinemaedit",cat:"",ar:"ايديت سينما",en:"Cinema Edit",sw:"#e0a94e",g:48,gs:1.15,vg:34,
+  sub:{ar:"توهج ذهبي حالم",en:"Golden dream"},
+  fx:{hal:1,halR:26,leak:.7,streak:1},
+  p:{contrast:1.08,temp:.27,sat:.98,lift:.024,gamma:1.0,satHi:.35,
+     highTint:[.085,.05,-.022],shadowTint:[.024,.008,-.016]},
+  ins:["مزاج من إعدادنا — توهج ذهبي، هالة، ليك لايت، وخطوط ضوء","Our own edit — golden glow, halation, light leak, light streaks"]});
 let fujiStarted=false;
 async function loadFuji(){
   if(fujiStarted)return;fujiStarted=true;
@@ -703,9 +712,9 @@ async function loadFuji(){
 const T={
  ar:{
   brand:"استوديو الأفلام",kicker:"مزاج فيلم لصورك · داخل المتصفح",h1a:"صورك، بمزاج",h1b:"الفيلم",
-  lede:"٦٢ مزاج فيلم من fujilab، إعداد يدوي كامل، مقارنة قبل/بعد بالسحب، وتصدير بالحجم الكامل. صورتك ما تطلع من جهازك.",
+  lede:"٦٣ مزاج فيلم — ٦٢ من fujilab ومزاج «ايديت سينما» من إعدادنا — إعداد يدوي كامل، مقارنة قبل/بعد بالسحب، وتصدير بالحجم الكامل. صورتك ما تطلع من جهازك.",
   dropTitle:"اسحب صورة هنا",pick:"اختر صورة",camera:"الكاميرا",
-  f1t:"٦٢ مزاج فيلم",f1s:"كل مزاج ببطاقة مستقلة، بمعاينة حقيقية لصورتك ومصدره مكتوب",
+  f1t:"٦٣ مزاج فيلم",f1s:"كل مزاج ببطاقة مستقلة، بمعاينة حقيقية لصورتك ومصدره مكتوب",
   f2t:"تحكم بسيط",f2s:"شريط واحد لكل إعداد — بلا قوائم متداخلة",
   f3t:"قبل / بعد",f3s:"اسحب الفاصل على الصورة، أو اضغط مطوّلاً لترى الأصل",
   f4t:"تصدير كامل",f4s:"بالحجم الكامل افتراضياً مع تقدير الحجم، ومقاس إنستقرام ١٠٨٠×١٣٥٠",
@@ -736,9 +745,9 @@ const T={
   capped:"الجهاز يحد أقصى حجم: {w}×{h}",copied:"تم نسخ رابط الوصفة",copyFail:"ما قدرنا ننسخ الرابط",
   noFav:"ما عندك مزاجات مفضلة بعد — اضغط ★ على أي مزاج.",
   favOn:"أضفنا {n} للمفضلة",favOff:"شلنا {n} من المفضلة",applyLook:"المزاج: {n}",
-  aboutHead:"كل مزاج في هذا الاستوديو من إعداد Matt Greenberg (fujilab): ٤٧ وصفة و١٥ ملف LUT، مستخدمة بإذنه، ومعاها خيار الصورة الأصلية بدون أي مزاج. وما أكو أي انتماء لشركات الأفلام. الأسماء المذكورة تحت هي وصف لنوع المظهر فقط.",
+  aboutHead:"٦٢ مزاج في هذا الاستوديو من إعداد Matt Greenberg (fujilab): ٤٧ وصفة و١٥ ملف LUT، مستخدمة بإذنه، ومعاها مزاج «ايديت سينما» من إعدادنا (توهج ذهبي، هالة، ليك لايت، وخطوط ضوء)، وخيار الصورة الأصلية بدون أي مزاج. وما أكو أي انتماء لشركات الأفلام. الأسماء المذكورة تحت هي وصف لنوع المظهر فقط.",
   aboutCredit:"تم بناء هذا الاستوديو بالتعاون مع Matt Greenberg، صاحب fujilab — وصفاته الـ٤٧ وملفاته الـ١٥ مستخدمة بإذنه، والباقي شغلنا.",
-  srcFoot:"٦٢ مزاج من fujilab + الأصل، كل واحد ببطاقة مستقلة ومعاينة حقيقية من صورتك.",
+  srcFoot:"٦٣ مزاج: ٦٢ من fujilab + ايديت سينما، والأصل — كل واحد ببطاقة مستقلة ومعاينة حقيقية من صورتك.",
   holdTip:"اضغط مطوّلاً على الصورة لترى الأصل",search:"دوّر على مزاج…",theme:"الوضع",
   liveCam:"كاميرا مباشرة",camTitle:"كاميرا مباشرة",
   camHint:"شوف المزاج على المشهد قبل ما تصوّر",shoot:"التقاط",
@@ -747,9 +756,9 @@ const T={
  },
  en:{
   brand:"Film Studio",kicker:"a film mood for your photos · in the browser",h1a:"Your photos, in a",h1b:"film mood",
-  lede:"62 film moods from fujilab, full manual control, drag-to-compare before and after, and full-resolution export. Your photo never leaves your device.",
+  lede:"63 film moods — 62 from fujilab plus our own Cinema Edit — full manual control, drag-to-compare before and after, and full-resolution export. Your photo never leaves your device.",
   dropTitle:"Drop a photo here",pick:"Choose photo",camera:"Camera",
-  f1t:"62 film moods",f1s:"One card per mood, previewed on your own photo, with its source written on it",
+  f1t:"63 film moods",f1s:"One card per mood, previewed on your own photo, with its source written on it",
   f2t:"Simple controls",f2s:"One slider per control, nothing nested",
   f3t:"Before / after",f3s:"Drag the divider on the photo, or press and hold to see the original",
   f4t:"Full export",f4s:"Full resolution by default with a size estimate, plus Instagram 1080×1350",
@@ -780,9 +789,9 @@ const T={
   capped:"This device caps it at {w}×{h}",copied:"Recipe link copied",copyFail:"Could not copy the link",
   noFav:"No favourites yet — tap ★ on any mood.",
   favOn:"Added {n} to favourites",favOff:"Removed {n} from favourites",applyLook:"Mood: {n}",
-  aboutHead:"Every mood here is Matt Greenberg's (fujilab): 47 recipes and 15 LUT files, used with his permission, plus the option to keep the photo untouched. There is no affiliation with any film company. The names below describe the kind of look only.",
+  aboutHead:"62 moods here are Matt Greenberg's (fujilab): 47 recipes and 15 LUT files, used with his permission. There is also our own Cinema Edit (golden glow, halation, light leak, light streaks) and the option to keep the photo untouched. There is no affiliation with any film company. The names below describe the kind of look only.",
   aboutCredit:"This studio was built in collaboration with Matt Greenberg, author of fujilab. His 47 recipes and 15 LUT files are used with his permission; the rest is our own work.",
-  srcFoot:"62 moods from fujilab plus Original, each on its own card with a real preview of your photo.",
+  srcFoot:"63 moods: 62 from fujilab plus Cinema Edit, and Original — each on its own card with a real preview of your photo.",
   holdTip:"Press and hold the photo to see the original",search:"Search a mood…",theme:"Theme",
   liveCam:"Live camera",camTitle:"Live camera",
   camHint:"See the mood on the scene before you shoot",shoot:"Capture",
@@ -970,6 +979,7 @@ uniform float u_vibrance,u_sat,u_grain,u_grainSize,u_vignette,u_rolloff,u_chrome
 uniform vec2 u_res;uniform float u_seed,u_split,u_splitPos;uniform vec4 u_crop;
 uniform float u_angle,u_aspect;
 uniform sampler2D u_curve;uniform float u_curveOn;uniform vec2 u_band;
+uniform float u_hal,u_halR,u_leak,u_streak;
 float luma(vec3 c){return dot(c,vec3(.299,.587,.114));}
 float hash(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
 void main(){
@@ -1029,6 +1039,44 @@ void main(){
     vec2 d=uv-0.5;d.x*=u_aspect;float v=1.0-u_vignette*1.05*dot(d,d)*1.9;
     col*=clamp(v,0.0,1.0);
   }
+  /* ---- ايديت سينما: halation, thin golden streaks, and a top-corner light leak.
+     All three are spatial, so they stay in the shader instead of the 3D LUT.
+     Radii are per 1000px of height, so a thumbnail and a full export match. ---- */
+  if(u_hal>0.001||u_leak>0.001||u_streak>0.001){
+    float sc=u_res.y/1000.0;
+    vec2 px=vec2(u_crop.z,u_crop.w)/u_res*sc;
+    if(u_hal>0.001){
+      vec3 gl=vec3(0.0);
+      for(int i=0;i<8;i++){
+        float a=float(i)*0.7853982;
+        vec2 o=vec2(cos(a),sin(a))*u_halR;
+        vec3 s1=texture(u_img,clamp(iuv+o*px,0.0,1.0)).rgb;
+        vec3 s2=texture(u_img,clamp(iuv+o*2.4*px,0.0,1.0)).rgb;
+        gl+=s1*max(0.0,luma(s1)-0.54)+0.55*s2*max(0.0,luma(s2)-0.62);
+      }
+      col+=(gl/8.0)*vec3(1.0,0.55,0.26)*u_hal*2.8;
+    }
+    if(u_streak>0.001){
+      float st=0.0;float wsum=0.0;
+      for(int i=1;i<=6;i++){
+        float d=float(i);
+        float off=d*d*1.5;
+        float w=1.0/(1.0+d*0.5);
+        vec3 lf=texture(u_img,clamp(iuv-vec2(off*px.x,0.0),0.0,1.0)).rgb;
+        vec3 rt=texture(u_img,clamp(iuv+vec2(off*px.x,0.0),0.0,1.0)).rgb;
+        float bl=max(0.0,luma(lf)-0.80)/0.20,br=max(0.0,luma(rt)-0.80)/0.20;
+        st+=w*(bl*bl+br*br);wsum+=2.0*w;
+      }
+      col+=vec3(1.0,0.78,0.34)*(st/max(wsum,0.001))*u_streak*3.2;
+    }
+    if(u_leak>0.001){
+      vec2 d=vec2((uv.x-1.0)*u_aspect,uv.y-1.0);
+      float r2=dot(d,d);
+      float lk=exp(-r2*5.5)+0.28*exp(-r2*1.4);
+      col+=vec3(1.0,0.60,0.22)*lk*u_leak*0.42;
+      col=mix(col,vec3(1.0,0.87,0.64),clamp(lk*u_leak*0.14,0.0,1.0));
+    }
+  }
   if(u_split>0.5&&uv.x<u_splitPos) col=c;
   fragColor=vec4(clamp(col,0.0,1.0),1.0);
 }`;
@@ -1043,7 +1091,7 @@ function makeRenderer(canvas){
   if(!gl.getProgramParameter(prog,gl.LINK_STATUS))throw new Error(gl.getProgramInfoLog(prog));
   gl.useProgram(prog);gl.bindVertexArray(gl.createVertexArray());
   const U=n=>gl.getUniformLocation(prog,n),names={};
-  ["u_img","u_lut","u_lutSize","u_hasLut","u_intensity","u_exposure","u_temp","u_tint","u_contrast","u_high","u_shadow","u_white","u_black","u_vibrance","u_sat","u_grain","u_grainSize","u_vignette","u_rolloff","u_chrome","u_chromeBlue","u_fade","u_res","u_seed","u_split","u_splitPos","u_crop","u_angle","u_aspect","u_curve","u_curveOn","u_band"].forEach(n=>names[n]=U(n));
+  ["u_img","u_lut","u_lutSize","u_hasLut","u_intensity","u_exposure","u_temp","u_tint","u_contrast","u_high","u_shadow","u_white","u_black","u_vibrance","u_sat","u_grain","u_grainSize","u_vignette","u_rolloff","u_chrome","u_chromeBlue","u_fade","u_res","u_seed","u_split","u_splitPos","u_crop","u_angle","u_aspect","u_curve","u_curveOn","u_band","u_hal","u_halR","u_leak","u_streak"].forEach(n=>names[n]=U(n));
   const imgTex=gl.createTexture(),lutTex=gl.createTexture(),curveTex=gl.createTexture();
   let curveVer=-1;
   let hasLut=0;
@@ -1243,6 +1291,12 @@ const LBL={ar:{exposure:"التعريض",contrast:"التباين",temp:"الد�
   shadows:"Shadows",saturation:"Saturation",fade:"Fade",grain:"Grain",vignette:"Vignette",intensity:"Mood strength",
   white:"Whites",black:"Blacks",vibrance:"Vibrance",rolloff:"Highlight rolloff",chrome:"Color chrome",chromeBlue:"Chrome blue",grainSize:"Grain size"}};
 const adj={};CTL.forEach(c=>adj[c.k]=c.def);
+/* ايديت سينما extras that live in the shader, not in the 3D LUT:
+   halation around highlights, a light leak from the top corner, and
+   horizontal golden streaks dragging sideways off bright edges. */
+const FX0={hal:0,halR:24,leak:0,streak:0};
+let FX={...FX0};
+const setFX=id=>{const L=LOOKS.find(x=>x.id===id);FX=L&&L.fx?{...FX0,...L.fx}:{...FX0};};
 let look="none",splitOn=false,splitPos=.5,holdOn=false,favOnly=false,catSel="",query="";
 const CROP={angle:0,zoom:100,ox:0,oy:0,aspect:"free"};
 const ASPECTS={free:null,"1:1":1,"4:5":0.8,"3:2":1.5,"16:9":16/9};
@@ -1260,6 +1314,7 @@ function uniforms(){
    rolloff:adj.rolloff/100,chrome:adj.chrome/100,chromeBlue:adj.chromeBlue/100,
    angle:CROP.angle*Math.PI/180,aspect:(pw/ph)||1,
    fade:adj.fade/100,intensity:adj.intensity/100,seed:7.0,crop:cropRect(),
+   hal:FX.hal,halR:FX.halR,leak:FX.leak,streak:FX.streak,
    split:(splitOn||holdOn)?1:0,splitPos:holdOn?1.001:splitPos};
 }
 function draw(){
@@ -1377,7 +1432,7 @@ function renderGrid(){
       ((L.p||L.lut)?"":"<span>"+t("orig")+"</span>")+'</span><span class="favdot">★</span>'+
       '<span class="infodot" role="button" aria-label="look page">i</span></span>'+
       '<span class="nm">'+(L.nm||L[LANG])+'</span>'+
-      ((L.p||L.lut)?'<span class="sub">'+L[LANG]+'</span>':'')+
+      ((L.p||L.lut)?'<span class="sub">'+((L.sub&&L.sub[LANG])||L[LANG])+'</span>':'')+
       '<span class="src">'+srcLine(L)+'</span>';
     b.onclick=()=>setLook(L.id);
     const info=b.querySelector(".infodot");
@@ -1392,7 +1447,7 @@ function renderGrid(){
 function updateProv(){
   const L=LOOKS.find(x=>x.id===look)||LOOKS[0],el=$("#prov");
   const custom=!!L.lut&&!L.file&&!L.fjp;
-  el.innerHTML="<b>"+(L.nm||L[LANG])+"</b>"+((L.p||custom||L.file||L.fjp)?'<span class="sub">'+L[LANG]+'</span>':'')+srcLine(L)+
+  el.innerHTML="<b>"+(L.nm||L[LANG])+"</b>"+((L.p||custom||L.file||L.fjp)?'<span class="sub">'+((L.sub&&L.sub[LANG])||L[LANG])+'</span>':'')+srcLine(L)+
     (custom?"<br><span class=\"src\">"+(LANG==="ar"?"LUT من ملف استوردته أنت — يبقى على جهازك":"A LUT from a file you imported — it stays on your device")+"</span>":"")+
     (L.p&&!custom?"<br><span class=\"src\">"+
     (LANG==="ar"?"مبني بالكود داخل الصفحة — بدون ملف LUT جاهز":"Generated in code in this page — no ready-made LUT file")+"</span>":"");
@@ -1401,9 +1456,11 @@ function setLook(id,silent){
   look=id;
   $$(".lookcard").forEach(b=>b.classList.toggle("on",b.dataset.id===id));
   const L=LOOKS.find(x=>x.id===id);
+  setFX(id);
   if(L&&L.g!==undefined&&els.grain){adj.grain=L.g;els.grain.inp.value=L.g;els.grain.val.textContent=els.grain.c.f(L.g);}
   if(L&&L.gs&&els.grainSize){adj.grainSize=L.gs;els.grainSize.inp.value=L.gs;els.grainSize.val.textContent=els.grainSize.c.f(L.gs);}
   if(L&&L.vg!==undefined&&els.vignette){adj.vignette=L.vg;els.vignette.inp.value=L.vg;els.vignette.val.textContent=els.vignette.c.f(L.vg);}
+  if(L&&L.ro!==undefined&&els.rolloff){adj.rolloff=L.ro;els.rolloff.inp.value=L.ro;els.rolloff.val.textContent=els.rolloff.c.f(L.ro);}
   if(renderer)renderer.setLUT(lutFor(id));
   $("#badgeLook").textContent=L?(L.nm||L[LANG]):"—";
   updateProv();queue();
@@ -1751,10 +1808,11 @@ function squareCrop(w,h){
   if(w>h){const cw=h/w;return [(1-cw)/2,0,cw,1];}
   const ch=w/h;return [0,(1-ch)/2,1,ch];
 }
-function baseU(grain,gs,vg){
+function baseU(grain,gs,vg,fx){
   return {exposure:0,temp:0,tint:0,contrast:1,high:0,shadow:0,white:0,black:0,vibrance:0,sat:1,
     grain:grain||0,grainSize:gs||1.6,vignette:(vg||0)/100,rolloff:0,chrome:0,chromeBlue:0,fade:0,intensity:1,
-    seed:7.0,split:0,splitPos:1};
+    seed:7.0,split:0,splitPos:1,
+    hal:(fx&&fx.hal)||0,halR:(fx&&fx.halR)||24,leak:(fx&&fx.leak)||0,streak:(fx&&fx.streak)||0};
 }
 async function openFile(file){
   if(!file)return;
@@ -1796,7 +1854,7 @@ async function buildThumbs(){
   for(let i=0;i<list.length;i++){
     const L=list[i];
     r.setLUT(lutFor(L.id));
-    r.draw(baseU((L.g||0)/100,L.gs,L.vg),0,0);
+    r.draw(baseU((L.g||0)/100,L.gs,L.vg,L.fx),0,0);
     try{L.thumbSrc=cv.toDataURL("image/jpeg",.72);}catch(e){L.thumbSrc=null;}
     const card=$('.lookcard[data-id="'+L.id+'"]');
     if(card&&L.thumbSrc){
@@ -1988,7 +2046,7 @@ function readHash(){
   if(!h.startsWith("#r="))return;
   try{
     const o=JSON.parse(decodeURIComponent(escape(atob(h.slice(3)))));
-    if(o.l&&LOOKS.some(L=>L.id===o.l))look=o.l;
+    if(o.l&&LOOKS.some(L=>L.id===o.l)){look=o.l;setFX(o.l);}
     if(o.a)for(const k in o.a)if(k in adj)adj[k]=+o.a[k];
     const L=LOOKS.find(x=>x.id===look);
     if(L&&L.g!==undefined)adj.grain=L.g;
@@ -2154,7 +2212,7 @@ function camChips(){
     b.className="cat"+(L.id===look?" on":"");
     b.textContent=L.nm||L[LANG];
     b.onclick=()=>{
-      look=L.id;
+      look=L.id;setFX(L.id);
       if(camR)camR.setLUT(lutFor(L.id));
       [...row.children].forEach(x=>x.classList.toggle("on",x===b));
     };
@@ -2240,7 +2298,7 @@ function drawLookPage(){
   lpR=makeRenderer(cv);if(!lpR)return;
   const L=LOOKS.find(x=>x.id===lpId)||LOOKS[0];
   lpR.setImage(bitmap);lpR.setLUT(lutFor(lpId));
-  lpR.draw({...baseU((L.g||0)/100),split:1,splitPos:lpPos,crop:[0,0,1,1]});
+  lpR.draw({...baseU((L.g||0)/100,L.gs,L.vg,L.fx),split:1,splitPos:lpPos,crop:[0,0,1,1]});
   const box=cv.parentElement,cr=cv.getBoundingClientRect(),br=box.getBoundingClientRect();
   const ln=$("#lpSplit");
   if(cr.width){
